@@ -1,0 +1,5 @@
+name: Simulation-RoS2
+description: This is a hands-on ROS 2 workshop with VENTUNO Q as a required part of the system. The board runs ROS 2 Jazzy on its Linux processor, controls a
+ports: []
+bricks: []
+icon: 😀

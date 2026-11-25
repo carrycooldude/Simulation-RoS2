@@ -1,0 +1,78 @@
+# Troubleshooting
+
+First identify where the failing process runs. Execute commands only in the named terminal.
+
+## PowerShell: export is not recognized
+PowerShell uses assignments:
+
+    $env:GZ_PARTITION = "ventunoq_demo_ros2"
+    $env:GZ_RELAY = "<VENTUNO_Q_IP>"
+    $env:GZ_IP = "<LAPTOP_IP>"
+
+Bash export belongs in the VQ terminal.
+
+## Bash: Set-Location is not recognized
+That is PowerShell syntax. On VENTUNO Q use:
+
+    cd ~/ros2_ws
+    export GZ_PARTITION=ventunoq_demo_ros2
+
+## Gazebo opens but the world is missing
+Check the VQ server terminal remains open; GZ_PARTITION matches on both sides; laptop GZ_RELAY is the VQ IP; VQ GZ_RELAY is the laptop IP; GZ_IP is each machine's own LAN IP; the network allows peer discovery; and the GUI was launched from the correct Pixi environment.
+
+The server runs on the VQ. gz sim -g starts the laptop GUI client only.
+
+## DynamicFactory cannot parse a gz-msgs descriptor
+Likely mixed Gazebo/protobuf/plugin installations. Close the GUI and run it only from the Gazebo Harmonic Pixi environment. Keep all packages in the same environment and confirm Gazebo Sim 8.x. Windows Gazebo support is experimental.
+
+## Gazebo clock is paused
+On the VQ:
+
+    export GZ_PARTITION=ventunoq_demo_ros2
+    gz service -s /world/diff_drive/control --reqtype gz.msgs.WorldControl --reptype gz.msgs.Boolean --timeout 1000 --req 'pause: false'
+    gz topic -e -t /stats -n 1
+
+Expected: paused is false and iterations advance.
+
+## ROS topics appear unpublished
+On a new VQ shell:
+
+    source /opt/ros/jazzy/setup.bash
+    source ~/ros2_ws/install/setup.bash
+    export ROS_DOMAIN_ID=0
+    export ROS_LOCALHOST_ONLY=0
+    ros2 node list
+    ros2 topic list | grep -E 'cmd_vel|odometry|classification'
+
+If only /arduino_proxy appears, the Gazebo launch is not running or the shell cannot see the graph. Check Terminal A and source both environments.
+
+## No classification message
+Check simulation clock; simulated camera topic; /edgeimpulse_detector node; detector's configured image topic; model file/read permission; detector logs for model-load success; and matching ROS_DOMAIN_ID/workspace. The prepared labels are clear and obstacle.
+
+## Command publishes but rover/odometry does not change
+Inspect:
+
+    ros2 node info /ventunoq_classification_drive
+    ros2 topic info /arduino/cmd_vel --verbose
+    ros2 topic info /model/vehicle_blue/cmd_vel --verbose
+
+Motion input is /arduino/cmd_vel, not /workshop/cmd_vel. The classifier must currently report clear, the controller must run, and the world must be unpaused. Compare odometry before and after a short command.
+
+## Classification says obstacle
+This is the intended gate. Move training_obstacle using the set_pose command in WORKSHOP.md, wait for a fresh clear result, then try a short command.
+
+## App Lab starts the wrong Python node
+Stop the App Lab app. The current Demo-RoS2 project contains legacy vision_to_cmd_vel.py expecting /edgeimpulse_detector/detections. The verified graph uses /edgeimpulse_detector/classification and /ventunoq_classification_drive. Use the organizer's cleaned App Lab copy. App Lab Run does not start Gazebo GUI.
+
+## Proxy does not show /workshop/cmd_vel
+Check selected board, library, Router service, arduino_proxy, running sketch, exact topic/type, and sketch Serial Monitor. Inspect:
+
+    docker logs --tail 30 ventunoq-arduino-ros-proxy
+
+A proxy log subscription proves the route is registered; check the sketch is running and its command freshness timeout has not expired.
+
+## timeout exits with status 124
+Expected when timeout stops the timed publisher. It does not by itself indicate a ROS failure. Check odometry/classification after the command.
+
+## Could not determine topic type after it previously worked
+Server/bridge may have stopped or the CLI shell may use another domain. Re-source ROS/workspace, set ROS_DOMAIN_ID=0, and inspect ros2 node list first.
