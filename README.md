@@ -45,5 +45,8 @@ App Lab Run launches the App Lab app on the board. It does not start the Gazebo 
 
 The App Lab snapshot includes a legacy `vision_to_cmd_vel.py` demo and an `App.run()` starter. The verified Gazebo controller runs as a ROS 2 package on the VENTUNO Q; the RouterBridge sketch is a separate MCU LED exercise. See `AppLab/Demo-RoS2/SOURCE_NOTES.md` before choosing an entry point.
 
-## Board-side source status
-The complete App Lab project export and both model artifacts are included. The VENTUNO Q ROS/Gazebo workspace under `~/ros2_ws/src/ventunoq_workshop` is separate from App Lab and is not included in this snapshot; the workbook therefore assumes the organizer has prepared the board-side Jazzy/Gazebo workspace. Add that source package and its provisioning scripts before treating this repository as a clean-from-zero build of the complete simulation.
+## Ubuntu-side source and setup limits
+The transferred VENTUNO Q workspace, three ROS 2 packages, Gazebo world, and board launch/setup scripts are now included under `Ubuntu/`. See [Ubuntu/README.md](Ubuntu/README.md) for the package map and rebuild notes.
+
+This is the source from the prepared board, but it is not yet a completely clean-from-zero installer: the captured setup script contains an older controller generator that can overwrite the included current source, and the Dockerfile/build context for a brand-new Arduino RouterBridge proxy image was not in the archive. The prepared VQ already had that proxy image/container. Review those two items before advertising a fresh-board setup as one-command reproducible.
+

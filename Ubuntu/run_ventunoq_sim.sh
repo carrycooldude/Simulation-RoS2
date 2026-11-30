@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+set -euo pipefail
+set +u
+source /opt/ros/jazzy/setup.bash
+source "$HOME/ros2_ws/install/setup.bash"
+set -u
+export GZ_CONFIG_PATH="/usr/share/gz${GZ_CONFIG_PATH:+:$GZ_CONFIG_PATH}"
+PLUGIN_COMPAT="$HOME/.local/lib/gz-plugin-compat"
+mkdir -p "$PLUGIN_COMPAT"
+ln -sfn /usr/lib/aarch64-linux-gnu/gz-physics-7/engine-plugins/libgz-physics7-dartsim-plugin.so.7 "$PLUGIN_COMPAT/libgz-physics-dartsim-plugin.so"
+ln -sfn /usr/lib/aarch64-linux-gnu/gz-rendering-8/engine-plugins/libgz-rendering8-ogre2.so.8 "$PLUGIN_COMPAT/libgz-rendering-ogre2.so"
+export GZ_SIM_PHYSICS_ENGINE_PATH="$PLUGIN_COMPAT:/usr/lib/aarch64-linux-gnu/gz-physics-7/engine-plugins${GZ_SIM_PHYSICS_ENGINE_PATH:+:$GZ_SIM_PHYSICS_ENGINE_PATH}"
+export GZ_SIM_RENDER_ENGINE_PATH="$PLUGIN_COMPAT:/usr/lib/aarch64-linux-gnu/gz-rendering-8/engine-plugins${GZ_SIM_RENDER_ENGINE_PATH:+:$GZ_SIM_RENDER_ENGINE_PATH}"
+OGRE_MEDIA="$HOME/ros-rendering-vendor/opt/ros/jazzy/opt/gz_rendering_vendor/share/gz/gz-rendering8/ogre2/media"
+if [[ -d "$OGRE_MEDIA/Hlms/Unlit/GLSL" ]]; then
+  export OGRE2_RESOURCE_PATH="/usr/lib/OGRE-Next${OGRE2_RESOURCE_PATH:+:$OGRE2_RESOURCE_PATH}"
+  export GZ_RENDERING_RESOURCE_PATH="${OGRE_MEDIA%/ogre2/media}${GZ_RENDERING_RESOURCE_PATH:+:$GZ_RENDERING_RESOURCE_PATH}"
+fi
+export ROS_DOMAIN_ID=0
+export GZ_PARTITION=ventunoq_demo_ros2
+# Advertise from the board LAN address and relay Gazebo discovery to the SSH client.
+if [[ -n "${SSH_CLIENT:-}" ]]; then
+  GZ_REMOTE_HOST="${SSH_CLIENT%% *}"
+  if [[ "$GZ_REMOTE_HOST" != *:* ]]; then
+    export GZ_IP="${GZ_IP:-$(ip -4 route get "$GZ_REMOTE_HOST" 2>/dev/null | awk '{print $5; exit}')}"
+    export GZ_RELAY="${GZ_RELAY:-$GZ_REMOTE_HOST}"
+  fi
+fi
+if [[ -z "${GZ_IP:-}" ]]; then
+  export GZ_IP="$(ip -4 route show default | awk '{print $9; exit}')"
+fi
+PROXY_NAME=ventunoq-arduino-ros-proxy
+PROXY_IMAGE=ventunoq/arduino-router-ros-proxy:jazzy
+ROUTER_GID="$(getent group arduino-router | cut -d: -f3)"
+if ! docker image inspect "$PROXY_IMAGE" >/dev/null 2>&1; then
+  docker build --network=host -f "$HOME/ros2_ws/docker/arduino-router-proxy.Dockerfile" \
+    -t "$PROXY_IMAGE" "$HOME/ros2_ws/docker"
+fi
+if ! docker ps --format '{{.Names}}' | grep -qx "$PROXY_NAME"; then
+  if docker container ls -a --format '{{.Names}}' | grep -qx "$PROXY_NAME"; then
+    docker start "$PROXY_NAME" >/dev/null
+  else
+    docker run -d --name "$PROXY_NAME" --restart unless-stopped \
+      --network host --user 1000:1000 --group-add "$ROUTER_GID" \
+      -e HOME=/tmp -e ROS_DOMAIN_ID=0 -e ROS_AUTOMATIC_DISCOVERY_RANGE=SUBNET \
+      -v /var/run/arduino-router.sock:/var/run/arduino-router.sock \
+      -v "$HOME/ros2_ws:/home/arduino/ros2_ws:ro" \
+      "$PROXY_IMAGE" \
+      bash -lc 'source /opt/ros/jazzy/setup.bash; source /home/arduino/ros2_ws/install/setup.bash; exec ros2 run arduino_router_ros arduino_proxy' >/dev/null
+  fi
+fi
+exec ros2 launch ventunoq_workshop ventunoq_sim.launch.py
