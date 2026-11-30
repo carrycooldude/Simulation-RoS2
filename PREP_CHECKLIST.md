@@ -13,6 +13,9 @@ A preconfigured board is recommended. Installing everything live is not suitable
 - [ ] Ubuntu 24.04 arm64 boots and SSH works.
 - [ ] ROS 2 Jazzy sources from /opt/ros/jazzy/setup.bash.
 - [ ] Workspace exists at ~/ros2_ws and install/setup.bash sources.
+- [ ] Ubuntu/ros2_ws/src is copied into ~/ros2_ws/src and the ventunoq_workshop, edgeimpulse_ros, and arduino_router_ros packages build.
+- [ ] Ubuntu APT dependencies are installed from Ubuntu/README.md; edge_impulse_linux and arduino-router-bridge Python SDKs are available to the ROS Python interpreter.
+- [ ] If preparing a fresh board, the Arduino Router proxy image/build context is available; review the captured installer so it cannot overwrite the current classification controller.
 - [ ] Gazebo Harmonic server and ROS-Gazebo bridge packages are installed.
 - [ ] ~/run_ventunoq_sim.sh launches worlds/ventuno_q_diff_drive.sdf.
 - [ ] World includes blue/green diff-drive vehicles, simulated camera, and training_obstacle.

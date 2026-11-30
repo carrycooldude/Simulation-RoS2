@@ -15,6 +15,20 @@ Beginner-first workshop kit for the Demo-RoS2 simulated rover. The Arduino VENTU
 - The RouterBridge sketch subscribes to /workshop/cmd_vel and uses the built-in LED to show a fresh nonzero command. This is a separate MCU I/O demonstration; it does not drive Gazebo in the current sketch.
 - The simulated camera comes from the Gazebo world; no physical camera, arm, or rover is required.
 
+## ROS packages and Arduino bridge layers
+The VENTUNO Q workspace contains three ROS 2 packages:
+
+- ventunoq_workshop — Gazebo world, launch pipeline, and classification-gated rover controller.
+- edgeimpulse_ros — Edge Impulse image inference node. Its package name is edgeimpulse_ros, not edgeimpulse_router_ros.
+- arduino_router_ros — Arduino Linux-side ROS proxy that exposes MCU Router RPC endpoints to ROS 2.
+
+Arduino_RouterBridge_ROS is a separate MCU sketch library. It works with the Linux-side arduino_router_ros proxy. Here it controls an indicator LED; simulated rover motion is handled by the ventunoq_workshop safety controller.
+
+## Ubuntu / Debian package prerequisites
+The tested target is Ubuntu 24.04 Noble arm64 on VENTUNO Q, with ROS 2 Jazzy and Gazebo Harmonic. The ROS 2 Jazzy packages documented here are Ubuntu .deb packages installed through APT; Debian itself is not a tested target.
+
+See [Ubuntu/README.md](Ubuntu/README.md) for the grouped package list, pip SDKs, and workspace build steps. Follow [WORKSHOP.md](WORKSHOP.md) for the facilitator and participant sequence.
+
 ## Model, NPU, and participant access
 The logs confirm that the VENTUNO Q ran Edge Impulse inference. They do not prove NPU utilization. Do not call this NPU-accelerated without an NPU-capable export/runtime and a measurement.
 
@@ -49,4 +63,3 @@ The App Lab snapshot includes a legacy `vision_to_cmd_vel.py` demo and an `App.r
 The transferred VENTUNO Q workspace, three ROS 2 packages, Gazebo world, and board launch/setup scripts are now included under `Ubuntu/`. See [Ubuntu/README.md](Ubuntu/README.md) for the package map and rebuild notes.
 
 This is the source from the prepared board, but it is not yet a completely clean-from-zero installer: the captured setup script contains an older controller generator that can overwrite the included current source, and the Dockerfile/build context for a brand-new Arduino RouterBridge proxy image was not in the archive. The prepared VQ already had that proxy image/container. Review those two items before advertising a fresh-board setup as one-command reproducible.
-

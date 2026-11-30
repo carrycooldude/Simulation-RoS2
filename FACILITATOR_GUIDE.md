@@ -16,6 +16,15 @@ Participants follow WORKSHOP.md without prior ROS, Linux, Gazebo, or ML knowledg
 | 70–80 min | Check proxy and MCU LED | RouterBridge path responds |
 | 80–90 min | Review architecture and limitations | Participants explain compute/display split |
 
+## Package roles
+
+- ventunoq_workshop: simulation world, launch wiring, and safe command gate.
+- edgeimpulse_ros: Edge Impulse inference node. The package's exact name is edgeimpulse_ros.
+- arduino_router_ros: Linux-side Arduino Router ROS proxy node.
+- Arduino_RouterBridge_ROS: MCU sketch library used by the App Lab project; it is distinct from the Linux ROS package.
+
+The Ubuntu APT and Python dependency list is in Ubuntu/README.md. The participant workbook includes the facilitator fresh-board install path. Review the captured board installer before using it on a new image.
+
 ## State the topology accurately
 1. VENTUNO Q Linux: ROS 2 Jazzy, Gazebo physics/server, simulated camera pipeline, Edge Impulse ROS inference, safety controller.
 2. VENTUNO Q MCU: Arduino sketch and RouterBridge subscriber; current sketch toggles the onboard LED.
