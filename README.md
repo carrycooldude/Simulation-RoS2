@@ -37,7 +37,7 @@ Plus a Windows laptop; see [Before you begin](docs/guide/before-you-begin.md).
 | [Home](docs/index.md) | Overview, architecture, why ROS 2 on VENTUNO Q is easy |
 | [About the workshop](docs/workshop.md) | Audience, outcomes, agenda, software stack |
 | [Participant guide](docs/guide/before-you-begin.md) | Steps 0–12, from connecting to the rover safety gate |
-| [Manual setup](docs/manual-setup.md) | The installer's commands, typed by hand |
+| [Manual ROS 2 installation](docs/manual-setup.md) | Install ROS 2 by hand, one command at a time (linked from Step 1) |
 | [Troubleshooting](docs/troubleshooting.md) | Known problems and fixes |
 | [Resources](docs/resources.md) | Reference guide, ROS 2 cheat sheet, further reading |
 | [Prep checklist](organizers/prep-checklist.md) · [Facilitator guide](organizers/facilitator-guide.md) | For organizers (on GitHub only, not on the site) |

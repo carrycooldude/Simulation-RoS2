@@ -1,6 +1,6 @@
-# Manual setup
+# Manual ROS 2 installation
 
-These are the commands the [installer](guide/install-ros2.md) runs, if you would rather type them yourself. They come from Arduino's [Getting Started with ROS 2 on VENTUNO Q](https://docs.arduino.cc/tutorials/ventuno-q/getting-started-ros2/). Run them on the VENTUNO Q over SSH.
+Install ROS 2 Jazzy on the VENTUNO Q by hand, one command at a time, instead of using the [one-command installer](guide/install-ros2.md). These are the same commands the installer runs. They come from Arduino's [Getting Started with ROS 2 on VENTUNO Q](https://docs.arduino.cc/tutorials/ventuno-q/getting-started-ros2/). Run them on the VENTUNO Q over SSH.
 
 ## 1. Update the system
 
@@ -92,3 +92,7 @@ ros2 run demo_nodes_cpp listener
 ```
 
 Expected: `I heard: [Hello World: 1]`, and so on. Stop both with `Ctrl+C`.
+
+---
+
+Back to [Step 1: Install ROS 2](guide/install-ros2.md)

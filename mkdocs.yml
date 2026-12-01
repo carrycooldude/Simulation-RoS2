@@ -51,7 +51,6 @@ nav:
       - "Steps 4-10: Rover simulation": guide/simulation.md
       - "Step 11: GPIO control over ROS 2": guide/routerbridge.md
       - "Step 12: Wrap-up": guide/wrap-up.md
-  - Manual setup: manual-setup.md
   - Troubleshooting: troubleshooting.md
   - Resources: resources.md
 
@@ -79,7 +78,12 @@ markdown_extensions:
 extra_css:
   - assets/extra.css
 
+# Reached from Step 1 only, not listed in the side panel.
+not_in_nav: |
+  /manual-setup.md
+
 extra:
+  generator: false
   social:
     - icon: fontawesome/brands/github
       link: https://github.com/carrycooldude/Simulation-RoS2

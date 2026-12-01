@@ -36,7 +36,7 @@ It installs ROS 2 Jazzy on the board's Ubuntu and checks that it works. It print
 | 8/9 Add a browser display | Starts a virtual screen you can open at `http://<board-ip>:6080` | Lets you see turtlesim without a monitor | (extra) |
 | 9/9 Test it | Runs the talker/listener demo and checks a message arrives | Proves ROS 2 works | Verifying the Installation |
 
-Want to type each command yourself instead? See [Manual setup](../manual-setup.md).
+Prefer to install ROS 2 by hand, one command at a time? See [Manual ROS 2 installation](../manual-setup.md).
 
 ## Expected result
 

@@ -38,7 +38,7 @@ Read the last lines on screen; the script names the problem. The full log is `~/
 - `No internet/DNS on the board`: join Wi-Fi with `sudo nmtui`, check with `ping -c 3 packages.ros.org`, then rerun.
 - `Run this script as the normal user`: do not put `sudo` in front of it.
 - An apt error mentioning `qcom-adreno-common1`: the script already retries with `sudo apt --fix-broken install`. If it still fails, run that command by hand, then `sudo apt-get check`, then rerun.
-- `unmet dependencies ... libasound2-dev`: the ALSA packages are newer than ROS 2 Jazzy expects. Rerun the script; stage 3/9 aligns and holds them. See [Manual setup](manual-setup.md#2-align-the-alsa-packages).
+- `unmet dependencies ... libasound2-dev`: the ALSA packages are newer than ROS 2 Jazzy expects. Rerun the script; stage 3/9 aligns and holds them. See [Manual ROS 2 installation](manual-setup.md#2-align-the-alsa-packages).
 - `Could not get lock /var/lib/dpkg/lock`: another update is running in the background. Wait a few minutes and rerun.
 
 ### ros2: command not found
