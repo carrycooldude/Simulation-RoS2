@@ -6,7 +6,7 @@ A preconfigured board is recommended. Installing everything live is not suitable
 - [ ] Participant kit per group: 1x VENTUNO Q and 1x power adapter. No monitor, keyboard, or mouse; everything is done headless over SSH.
 - [ ] Spare USB-C data cables for the USB/ADB fallback, and adb (Android SDK Platform-Tools) on participant laptops.
 - [ ] Windows laptop with admin rights, plus a spare.
-- [ ] VQ and laptop on the same LAN; verify peer-to-peer traffic is allowed.
+- [ ] VENTUNO Q and laptop on the same LAN; verify peer-to-peer traffic is allowed.
 - [ ] Projector and backup power/network cables.
 - [ ] Share event IPs and SSH access privately; do not print a shared password.
 - [ ] Assign each group a unique number from 1 to 101 (`<GROUP_ID>`). Participants use it as `ROS_DOMAIN_ID` and in `GZ_PARTITION=ventunoq_group<GROUP_ID>`. Never give two boards on the same LAN the same number.
@@ -38,7 +38,7 @@ A preconfigured board is recommended. Installing everything live is not suitable
 - [ ] Cold boot, launch, clear/obstacle test, movement, and Ctrl+C shutdown all work.
 - [ ] No stale duplicate Gazebo/controller processes remain.
 
-## Fresh VQ software setup (only when building a new board image)
+## Fresh VENTUNO Q software setup (only when building a new board image)
 Participants use a prepared VENTUNO Q. Use this section only to build a fresh image. The supported target is Ubuntu 24.04 Noble arm64, ROS 2 Jazzy, Gazebo Harmonic. These are Ubuntu APT .deb package names; Debian itself is not validated for this workshop.
 
 1. SSH to the board. Configure the official [ROS 2 Jazzy Ubuntu APT source](https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html) and [Gazebo Harmonic APT source](https://gazebosim.org/docs/harmonic/install_ubuntu/).
@@ -82,7 +82,7 @@ install -m 755 ~/Simulation-RoS2/models/demo-ros2-ventunoq-simulation-linux-aarc
 
 The launch file loads /home/arduino/ros2_ws/models/edgeimpulse/ventunoq_obstacle_cpu.eim by default; set VENTUNOQ_EI_MODEL to use another path. Confirm the detector log reports a successful model load.
 
-The checked-in Ubuntu/setup_ventunoq_ros_gazebo.sh is the copy captured from the prepared board. It still generates an older detections-based controller, so it can overwrite the classification controller above; do not run it on a fresh board without reviewing it first. The archive also did not include the Docker build context for a new RouterBridge proxy image. A prepared VQ with the existing proxy image/container is still required for the Arduino MCU exercise. Full details are in [Ubuntu/README.md](https://github.com/carrycooldude/Simulation-RoS2/blob/main/Ubuntu/README.md).
+The checked-in Ubuntu/setup_ventunoq_ros_gazebo.sh is the copy captured from the prepared board. It still generates an older detections-based controller, so it can overwrite the classification controller above; do not run it on a fresh board without reviewing it first. The archive also did not include the Docker build context for a new RouterBridge proxy image. A prepared VENTUNO Q with the existing proxy image/container is still required for the Arduino MCU exercise. Full details are in [Ubuntu/README.md](https://github.com/carrycooldude/Simulation-RoS2/blob/main/Ubuntu/README.md).
 
 ## Edge Impulse model: offline participant path
 Participants do not train a model or sign in to Studio during this workbook. The organizer must supply a working artifact or preloaded board.
@@ -93,11 +93,11 @@ Recommended model prep:
 3. Collect examples from the same simulated camera viewpoint with training_obstacle both present and absent. Label them obstacle and clear. Keep train/test samples separated and include changes in lighting/position.
 4. Configure image input to match the camera and selected model input. The observed project model reported 96x96 RGB.
 5. Train, run model testing, inspect confusion between clear and obstacle, then improve data if results are weak.
-6. In Deployment, choose Linux .eim, select an ARM64-compatible Linux build for the VQ, and download the artifact.
+6. In Deployment, choose Linux .eim, select an ARM64-compatible Linux build for the VENTUNO Q, and download the artifact.
 7. Copy the file to the board, set the detector's model_path to its absolute path, and relaunch.
 8. Test offline: disconnect internet, confirm model loads and classifications continue.
 
-The exact export/runtime must match VQ and Edge Impulse Linux SDK. A generic Linux .eim export does not prove NPU use. Edge Impulse documents full hardware acceleration for supported Linux targets, but the runtime and target must be verified on this board.
+The exact export/runtime must match VENTUNO Q and Edge Impulse Linux SDK. A generic Linux .eim export does not prove NPU use. Edge Impulse documents full hardware acceleration for supported Linux targets, but the runtime and target must be verified on this board.
 
 Two exported Linux ARM64 .eim variants are included under models/. Select the artifact compatible with the VENTUNO Q's installed Edge Impulse runtime, verify that the detector loads it, and record its SHA-256. Keep Studio credentials, API keys, and private data out of participant files.
 
@@ -127,5 +127,5 @@ Pin versions of the RouterBridge library, router ROS proxy, ROS, and App Lab. Th
 - [ ] Record board image date, versions, checksums, IP placeholders, and model labels.
 - [ ] Update VENTUNO_Q_IP, LAPTOP_IP, and GROUP_ID per venue.
 - [ ] Copy the updated Ubuntu/run_ventunoq_sim.sh to ~/run_ventunoq_sim.sh on every board. It honours ROS_DOMAIN_ID/GZ_PARTITION from the shell and recreates the proxy container for that domain.
-- [ ] Share the GitHub Pages link with participants, print the quick start, and keep the [troubleshooting page](../troubleshooting.md) open for the facilitator.
+- [ ] Share the GitHub Pages link with participants, print the quick start, and keep the [troubleshooting page](../docs/troubleshooting.md) open for the facilitator.
 - [ ] Run a cold-boot rehearsal without internet and without AI assistant access.

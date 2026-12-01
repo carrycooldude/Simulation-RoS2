@@ -49,14 +49,11 @@ nav:
       - "Step 2: Turtlesim": guide/turtlesim.md
       - "Step 3: App Lab sketch": guide/app-lab.md
       - "Steps 4-10: Rover simulation": guide/simulation.md
-      - "Step 11: RouterBridge": guide/routerbridge.md
+      - "Step 11: GPIO control over ROS 2": guide/routerbridge.md
       - "Step 12: Wrap-up": guide/wrap-up.md
   - Manual setup: manual-setup.md
   - Troubleshooting: troubleshooting.md
   - Resources: resources.md
-  - Organizers:
-      - Prep checklist: organizers/prep-checklist.md
-      - Facilitator guide: organizers/facilitator-guide.md
 
 # Only syntax that also renders on GitHub is used in docs/:
 # GitHub alerts (> [!NOTE]) via github-callouts, mermaid fences, task lists, tables.

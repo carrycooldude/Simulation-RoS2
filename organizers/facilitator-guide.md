@@ -1,23 +1,24 @@
 # Facilitator Guide
 
 ## Workshop promise
-Participants follow the [participant guide](../guide/before-you-begin.md) with basic ROS 2 knowledge at most; every command is written out, and no Edge AI, Arduino, Gazebo, or AI coding assistant experience is needed. The organizer supplies a prepared VENTUNO Q image and model.
+Participants follow the [participant guide](../docs/guide/before-you-begin.md) with basic ROS 2 knowledge at most; every command is written out, and no Edge AI, Arduino, Gazebo, or AI coding assistant experience is needed. The organizer supplies a prepared VENTUNO Q image and model.
 
 ## Suggested agenda
 
-ROSCon India 2026 workshop day, Wednesday 2 December, 14:00–17:30 (3.5 hours). Times assume the install script takes about 20 minutes; measure it on the venue network in rehearsal and adjust. Use the waiting time to teach ROS 2 concepts.
+ROSCon India 2026 workshop day, Wednesday 2 December, 14:00–17:30 (3.5 hours): a presentation first, then the hands-on session. Times assume the install script takes about 20 minutes; measure it on the venue network in rehearsal and adjust.
 
 | Time | Part | Activity | Guide | Checkpoint |
 |---|---|---|---|---|
-| 14:00–14:15 | 1. Set up | Welcome, kit check, power on, connect over SSH or USB | [Step 0](../guide/connect.md) | Two board terminals open |
-| 14:15–14:40 | 1. Set up | Start the ROS 2 install script; explain the VENTUNO Q and ROS 2 while it runs | [Step 1](../guide/install-ros2.md) | Script ends with "installed and working" |
-| 14:40–15:00 | 1. Set up | Turtlesim in the browser: topics, services, pose | [Step 2](../guide/turtlesim.md) | Turtle moves after the Twist command |
-| 15:00–15:15 | 2. Arduino App Lab | Inspect the sketch and RouterBridge library | [Step 3](../guide/app-lab.md) | Find `/workshop/cmd_vel` |
-| 15:15–15:35 | 3. Simulation and Edge AI | Start the board simulation; open the laptop Gazebo view | [Steps 4–6](../guide/simulation.md) | World appears and clock advances |
-| 15:35–15:50 | 3. Simulation and Edge AI | ROS graph and Edge Impulse classification | [Steps 7–8](../guide/simulation.md#step-7-check-the-ros-graph) | `clear` and `obstacle` labels appear |
-| 15:50–16:30 | 3. Simulation and Edge AI | Clear the path, drive, prove the obstacle gate | [Steps 9–10](../guide/simulation.md#step-9-clear-the-path-and-move-the-simulated-rover) | Rover moves only when clear |
-| 16:30–17:00 | 4. ROS 2 to the MCU | Proxy log, light the LED from ROS 2 | [Step 11](../guide/routerbridge.md) | LED responds to `/workshop/cmd_vel` |
-| 17:00–17:30 | 5. Wrap-up | Stop, review what ran where, NPU discussion, questions | [Step 12](../guide/wrap-up.md) | Participants explain the compute/display split |
+| 14:00–14:30 | 1. Presentation | The VENTUNO Q (App Lab and SBC use), ROS 2, Edge AI with Edge Impulse, the Arduino ROS bridge vs micro-ROS | | Groups seated with their kits |
+| 14:30–14:40 | 2. Set up | Kit check, power on, connect over SSH or USB | [Step 0](../docs/guide/connect.md) | Two board terminals open |
+| 14:40–15:00 | 2. Set up | Run the ROS 2 install script; recap ROS 2 concepts while it runs | [Step 1](../docs/guide/install-ros2.md) | Script ends with "installed and working" |
+| 15:00–15:15 | 2. Set up | Turtlesim in the browser: topics, services, pose | [Step 2](../docs/guide/turtlesim.md) | Turtle moves after the Twist command |
+| 15:15–15:30 | 3. Arduino App Lab | Inspect the sketch and RouterBridge library | [Step 3](../docs/guide/app-lab.md) | Find `/workshop/cmd_vel` |
+| 15:30–15:50 | 4. Simulation and Edge AI | Start the board simulation; open the laptop Gazebo view | [Steps 4–6](../docs/guide/simulation.md) | World appears and clock advances |
+| 15:50–16:05 | 4. Simulation and Edge AI | ROS graph and Edge Impulse classification | [Steps 7–8](../docs/guide/simulation.md#step-7-check-the-ros-graph) | `clear` and `obstacle` labels appear |
+| 16:05–16:40 | 4. Simulation and Edge AI | Clear the path, drive, prove the obstacle gate | [Steps 9–10](../docs/guide/simulation.md#step-9-clear-the-path-and-move-the-simulated-rover) | Rover moves only when clear |
+| 16:40–17:05 | 5. ROS 2 to the microcontroller | GPIO control over ROS 2: proxy log, drive the built-in LED | [Step 11](../docs/guide/routerbridge.md) | LED responds to `/workshop/cmd_vel` |
+| 17:05–17:30 | 6. Wrap-up | Stop, review what ran where, NPU discussion, questions | [Step 12](../docs/guide/wrap-up.md) | Participants explain the compute/display split |
 
 ## Package roles
 
@@ -34,11 +35,11 @@ The Ubuntu APT and Python dependency list is in [Ubuntu/README.md](https://githu
 3. Laptop: Gazebo GUI client, SSH terminal, App Lab UI.
 4. Rover input is /arduino/cmd_vel; classifier is /edgeimpulse_detector/classification; Gazebo drive output is /model/vehicle_blue/cmd_vel.
 5. Sketch exercise is on /workshop/cmd_vel. It does not currently drive the simulated rover.
-6. Inference was observed on the VQ; logs alone do not show NPU use.
+6. Inference was observed on the VENTUNO Q; logs alone do not show NPU use.
 
 ## Cold-boot rehearsal
 Complete the [prep checklist](prep-checklist.md), then rehearse:
-1. Boot VQ headless (no monitor); obtain board and laptop IPs; connect over SSH and over USB (adb).
+1. Boot VENTUNO Q headless (no monitor); obtain board and laptop IPs; connect over SSH and over USB (adb).
 2. Run `Ubuntu/install_ros2_jazzy.sh` from a fresh clone of main and time it. Run turtlesim and drive it, both in the browser display (`http://<board-ip>:6080`) and headless.
 3. SSH in, source ROS/workspace, set `ROS_DOMAIN_ID=<GROUP_ID>` and `GZ_PARTITION=ventunoq_group<GROUP_ID>`. Rehearse with at least two boards on the venue LAN to confirm groups do not see each other.
 4. Start ~/run_ventunoq_sim.sh and keep terminal open.

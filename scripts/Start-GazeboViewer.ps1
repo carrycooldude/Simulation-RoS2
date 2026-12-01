@@ -28,5 +28,5 @@ $env:GZ_IP = $LaptopIp
 Write-Host "Gazebo GUI client on laptop $LaptopIp"
 Write-Host "Gazebo server relay on VENTUNO Q $VentunoQIp"
 Write-Host "Partition: $env:GZ_PARTITION"
-Write-Host "Starting the GUI client. Keep the VQ server running."
+Write-Host "Starting the GUI client. Keep the VENTUNO Q server running."
 & $PixiExe run gz sim -g
