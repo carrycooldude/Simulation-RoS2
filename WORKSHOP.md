@@ -200,7 +200,7 @@ Expected includes:
 - /arduino/cmd_vel
 - /model/vehicle_blue/cmd_vel
 - /model/vehicle_blue/odometry
-- /workshop/cmd_vel
+- /workshop/cmd_vel (only once the App Lab sketch is running and the proxy has registered it; it may be missing until Step 9)
 
 Inspect the controller:
 
@@ -209,7 +209,10 @@ Inspect the controller:
 Expected subscribers: /arduino/cmd_vel and /edgeimpulse_detector/classification.
 Expected publisher: /model/vehicle_blue/cmd_vel.
 
-That is the rover movement path. The controller limits motion and blocks it while class is obstacle.
+That is the rover movement path. The controller limits motion to 0.25 m/s and 0.8 rad/s and forwards a command only when all three are true:
+- the latest classification is less than 1 second old;
+- clear scores at least 0.55 (if neither clear nor obstacle reaches 0.55, the state is unknown and motion is blocked);
+- the command itself is less than 0.6 seconds old.
 
 ## Step 6 — Read classification
 
@@ -217,53 +220,69 @@ That is the rover movement path. The controller limits motion and blocks it whil
 
     timeout --signal=INT 6s ros2 topic echo --once /edgeimpulse_detector/classification
 
-Expected: results with class_id clear and obstacle, each with a score. Scores change frame to frame. A representative message had clear 0.82 and obstacle 0.18.
+Expected: results with class_id clear and obstacle, each with a score between 0 and 1. Scores change frame to frame.
+
+When the simulation starts, the red training_obstacle is in the rover camera's view, so obstacle is expected to be the higher score now. That is correct: the rover must not move yet.
 
 If no message arrives, check the simulation clock, camera topic, and detector log.
 
-## Step 7 — Move the simulated rover
+## Step 7 — Clear the path and move the simulated rover
 
-First check the classification. Send a short command only when the top class is clear.
+All commands in this step run in **VENTUNO Q — Terminal B**.
 
-### VENTUNO Q — Terminal B
+1. Move the obstacle out of the path:
 
-    timeout --signal=INT 3s ros2 topic pub --rate 10 /arduino/cmd_vel geometry_msgs/msg/Twist "{linear: {x: 0.15}, angular: {z: 0.0}}"
+        gz service -s /world/diff_drive/set_pose --reqtype gz.msgs.Pose --reptype gz.msgs.Boolean --timeout 1000 --req 'name: "training_obstacle" position { x: 3.5 y: 3.2 z: 0.3 }'
 
-The timeout stops publishing after three seconds. Exit code 124 is expected when timeout ends it. The safety controller caps speed and stops forwarding stale commands.
+    Expected reply: data: true. The red box moves in the Gazebo window.
 
-### VENTUNO Q — Terminal B
+2. Wait about two seconds, then read the classification again:
 
-    timeout --signal=INT 5s ros2 topic echo --once /model/vehicle_blue/odometry
+        timeout --signal=INT 6s ros2 topic echo --once /edgeimpulse_detector/classification
 
-Compare pose.pose.position.x before and after. It should change during motion.
+    Continue only when clear scores at least 0.55. A representative message had clear 0.82 and obstacle 0.18. If obstacle is still high after several tries, move the box further away by repeating command 1 with y: 8.0, then check again.
 
-Turn slowly, only while classification is clear:
+3. Record the rover's position before moving. Note the value of pose.pose.position.x:
+
+        timeout --signal=INT 5s ros2 topic echo --once /model/vehicle_blue/odometry
+
+4. Drive forward slowly for three seconds:
+
+        timeout --signal=INT 3s ros2 topic pub --rate 10 /arduino/cmd_vel geometry_msgs/msg/Twist "{linear: {x: 0.15}, angular: {z: 0.0}}"
+
+    The rover in the Gazebo window should roll forward. The timeout stops publishing after three seconds. Exit code 124 is expected when timeout ends it. The safety controller caps speed and stops forwarding stale commands.
+
+5. Read the position again with the command from item 3. pose.pose.position.x should have increased, typically by a few tenths of a metre.
+
+6. Send an explicit stop:
+
+        ros2 topic pub --once /arduino/cmd_vel geometry_msgs/msg/Twist "{linear: {x: 0.0}, angular: {z: 0.0}}"
+
+Optional: turn slowly, only while classification is clear. Turning changes what the camera sees, so reset the rover afterwards as shown in Step 8.
 
     timeout --signal=INT 2s ros2 topic pub --rate 10 /arduino/cmd_vel geometry_msgs/msg/Twist "{linear: {x: 0.0}, angular: {z: 0.25}}"
 
-Explicit stop:
-
-    ros2 topic pub --once /arduino/cmd_vel geometry_msgs/msg/Twist "{linear: {x: 0.0}, angular: {z: 0.0}}"
-
 ## Step 8 — Prove obstacle gating
 
-The world contains a red model named training_obstacle.
+### VENTUNO Q — Terminal B
 
-Move it away:
+1. Put the rover back at its start position facing forward. Do this if you drove or turned more than once, so the camera sees the obstacle where this step expects it:
 
-    gz service -s /world/diff_drive/set_pose --reqtype gz.msgs.Pose --reptype gz.msgs.Boolean --timeout 1000 --req 'name: "training_obstacle" position { x: 3.5 y: 3.2 z: 0.3 }'
+        gz service -s /world/diff_drive/set_pose --reqtype gz.msgs.Pose --reptype gz.msgs.Boolean --timeout 1000 --req 'name: "vehicle_blue" position { x: 0.0 y: 2.0 z: 0.325 } orientation { w: 1.0 }'
 
-Wait for clear:
+    Expected reply: data: true. Odometry does not reset; it keeps counting from its last value. That is fine, because you only compare before and after.
 
-    timeout --signal=INT 6s ros2 topic echo --once /edgeimpulse_detector/classification
+2. Put the obstacle back into the camera's view, ahead and to the right of the rover:
 
-Run the short drive command from Step 7 and watch odometry.
+        gz service -s /world/diff_drive/set_pose --reqtype gz.msgs.Pose --reptype gz.msgs.Boolean --timeout 1000 --req 'name: "training_obstacle" position { x: 3.5 y: 0.8 z: 0.3 }'
 
-Return the obstacle in front of the rover:
+3. Read the classification until obstacle scores at least 0.55:
 
-    gz service -s /world/diff_drive/set_pose --reqtype gz.msgs.Pose --reptype gz.msgs.Boolean --timeout 1000 --req 'name: "training_obstacle" position { x: 3.5 y: 0.8 z: 0.3 }'
+        timeout --signal=INT 6s ros2 topic echo --once /edgeimpulse_detector/classification
 
-Wait for obstacle. Send a short low-speed command only to demonstrate the gate; the rover should not advance. Confirm odometry remains steady.
+4. Record odometry x, send the same short drive command from Step 7 item 4, then record odometry x again. The rover should not advance; x should stay the same apart from tiny numerical drift.
+
+5. Move the obstacle away again (Step 7 item 1), wait for clear, and repeat the drive. The rover moves again. The only thing that changed is what the camera sees.
 
 This is a simulated teaching example, not a certified safety system.
 
@@ -271,9 +290,16 @@ This is a simulated teaching example, not a certified safety system.
 
 This verifies a separate path from the Gazebo motion topic.
 
-In App Lab, open the prepared Demo-RoS2 project and click Run and check the Sketch Serial Monitor for the RouterBridge subscriber-ready message.
+In App Lab, open the prepared Demo-RoS2 project and click Run. Open the Sketch Serial Monitor. Expected lines:
 
-On VQ, check proxy logs:
+    Subscribed to /workshop/cmd_vel
+    VENTUNO Q Arduino ROS drive subscriber ready
+
+If it keeps printing Waiting for the ROS 2 proxy, the proxy container is not running; tell the facilitator.
+
+### VENTUNO Q — Terminal B
+
+Check the proxy logs:
 
     docker logs --tail 20 ventunoq-arduino-ros-proxy
 
@@ -285,11 +311,14 @@ Send short nonzero commands to the sketch topic:
 
 The built-in LED should turn on while commands are fresh and nonzero, then turn off after the publisher stops or the sketch timeout expires. This verifies App Lab sketch + Arduino_RouterBridge_ROS + RouterBridge proxy.
 
-The current sketch does not publish to /arduino/cmd_vel and does not move the Gazebo rover. The gated movement in Step 7 is ROS to the VQ safety controller.
+The rover in Gazebo does not move during this step: the sketch listens on /workshop/cmd_vel, while the safety controller listens on /arduino/cmd_vel. The gated movement in Steps 7 and 8 is ROS to the VQ safety controller.
 
 ## Step 10 — Stop
 
-1. Send explicit zero Twist on /arduino/cmd_vel.
+1. In Terminal B, send an explicit stop:
+
+        ros2 topic pub --once /arduino/cmd_vel geometry_msgs/msg/Twist "{linear: {x: 0.0}, angular: {z: 0.0}}"
+
 2. Close the Gazebo GUI or press Ctrl+C in its PowerShell window.
 3. Press Ctrl+C in the VQ launch terminal.
 4. Leave the proxy in the state specified by the instructor.
