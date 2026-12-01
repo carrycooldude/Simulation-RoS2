@@ -16,8 +16,10 @@ if [[ -d "$OGRE_MEDIA/Hlms/Unlit/GLSL" ]]; then
   export OGRE2_RESOURCE_PATH="/usr/lib/OGRE-Next${OGRE2_RESOURCE_PATH:+:$OGRE2_RESOURCE_PATH}"
   export GZ_RENDERING_RESOURCE_PATH="${OGRE_MEDIA%/ogre2/media}${GZ_RENDERING_RESOURCE_PATH:+:$GZ_RENDERING_RESOURCE_PATH}"
 fi
-export ROS_DOMAIN_ID=0
-export GZ_PARTITION=ventunoq_demo_ros2
+# Each workshop group on a shared LAN needs its own ROS_DOMAIN_ID and GZ_PARTITION.
+export ROS_DOMAIN_ID="${ROS_DOMAIN_ID:-0}"
+export GZ_PARTITION="${GZ_PARTITION:-ventunoq_demo_ros2}"
+echo "Using ROS_DOMAIN_ID=$ROS_DOMAIN_ID GZ_PARTITION=$GZ_PARTITION"
 # Advertise from the board LAN address and relay Gazebo discovery to the SSH client.
 if [[ -n "${SSH_CLIENT:-}" ]]; then
   GZ_REMOTE_HOST="${SSH_CLIENT%% *}"
@@ -36,13 +38,21 @@ if ! docker image inspect "$PROXY_IMAGE" >/dev/null 2>&1; then
   docker build --network=host -f "$HOME/ros2_ws/docker/arduino-router-proxy.Dockerfile" \
     -t "$PROXY_IMAGE" "$HOME/ros2_ws/docker"
 fi
+# Recreate the proxy if it was created for a different ROS domain.
+if docker container ls -a --format '{{.Names}}' | grep -qx "$PROXY_NAME"; then
+  PROXY_DOMAIN="$(docker inspect -f '{{range .Config.Env}}{{println .}}{{end}}' "$PROXY_NAME" | sed -n 's/^ROS_DOMAIN_ID=//p')"
+  if [[ "$PROXY_DOMAIN" != "$ROS_DOMAIN_ID" ]]; then
+    echo "Recreating $PROXY_NAME for ROS_DOMAIN_ID=$ROS_DOMAIN_ID (was ${PROXY_DOMAIN:-unset})"
+    docker rm -f "$PROXY_NAME" >/dev/null
+  fi
+fi
 if ! docker ps --format '{{.Names}}' | grep -qx "$PROXY_NAME"; then
   if docker container ls -a --format '{{.Names}}' | grep -qx "$PROXY_NAME"; then
     docker start "$PROXY_NAME" >/dev/null
   else
     docker run -d --name "$PROXY_NAME" --restart unless-stopped \
       --network host --user 1000:1000 --group-add "$ROUTER_GID" \
-      -e HOME=/tmp -e ROS_DOMAIN_ID=0 -e ROS_AUTOMATIC_DISCOVERY_RANGE=SUBNET \
+      -e HOME=/tmp -e ROS_DOMAIN_ID="$ROS_DOMAIN_ID" -e ROS_AUTOMATIC_DISCOVERY_RANGE=SUBNET \
       -v /var/run/arduino-router.sock:/var/run/arduino-router.sock \
       -v "$HOME/ros2_ws:/home/arduino/ros2_ws:ro" \
       "$PROXY_IMAGE" \

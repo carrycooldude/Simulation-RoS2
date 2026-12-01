@@ -8,6 +8,8 @@ A preconfigured board is recommended. Installing everything live is not suitable
 - [ ] VQ and laptop on the same LAN; verify peer-to-peer traffic is allowed.
 - [ ] Projector and backup power/network cables.
 - [ ] Share event IPs and SSH access privately; do not print a shared password.
+- [ ] Assign each group a unique number from 1 to 101 (<GROUP_ID>). Participants use it as ROS_DOMAIN_ID and in GZ_PARTITION=ventunoq_group<GROUP_ID>. Never give two boards on the same LAN the same number.
+- [ ] If several participants share one board, decide who runs ~/run_ventunoq_sim.sh. Only one simulation may run per board; everyone else uses only Terminal B commands.
 
 ## Prepare the VENTUNO Q image
 - [ ] Ubuntu 24.04 arm64 boots and SSH works.
@@ -65,6 +67,7 @@ Pin versions of the RouterBridge library, router ROS proxy, ROS, and App Lab. Th
 - [ ] Copy this folder to the workshop repository/zip.
 - [ ] Add the actual .eim artifact only if redistribution is permitted.
 - [ ] Record board image date, versions, checksums, IP placeholders, and model labels.
-- [ ] Update VENTUNO_Q_IP and LAPTOP_IP per venue.
+- [ ] Update VENTUNO_Q_IP, LAPTOP_IP, and GROUP_ID per venue.
+- [ ] Copy the updated Ubuntu/run_ventunoq_sim.sh to ~/run_ventunoq_sim.sh on every board. It honours ROS_DOMAIN_ID/GZ_PARTITION from the shell and recreates the proxy container for that domain.
 - [ ] Print the quick start and retain TROUBLESHOOTING.md for the facilitator.
 - [ ] Run a cold-boot rehearsal without internet and without AI assistant access.

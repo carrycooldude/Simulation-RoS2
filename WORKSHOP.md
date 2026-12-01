@@ -53,6 +53,9 @@ Ask the facilitator for:
 - Laptop IP on workshop Wi-Fi/Ethernet.
 - SSH credentials or an already-open VQ shell.
 - Prepared Demo-RoS2 board image/model.
+- Your group number, written below as <GROUP_ID>. It keeps your group's ROS messages and Gazebo world separate from other groups on the same network.
+
+Wherever this workbook shows <GROUP_ID>, type your group number (for example 7), without the angle brackets. Use the same number in every terminal and on the laptop.
 
 Keep both computers on the same LAN. Guest Wi-Fi may block device-to-device traffic.
 
@@ -143,9 +146,9 @@ The checked-in Ubuntu/setup_ventunoq_ros_gazebo.sh is the copy captured from the
 
     source /opt/ros/jazzy/setup.bash
     source ~/ros2_ws/install/setup.bash
-    export ROS_DOMAIN_ID=0
+    export ROS_DOMAIN_ID=<GROUP_ID>
     export ROS_LOCALHOST_ONLY=0
-    export GZ_PARTITION=ventunoq_demo_ros2
+    export GZ_PARTITION=ventunoq_group<GROUP_ID>
 
 Check setup files:
 
@@ -154,7 +157,7 @@ Check setup files:
 
 Expected: both confirmation lines. If either file is missing, ask the instructor to restore the prepared image.
 
-ROS_LOCALHOST_ONLY may print a deprecation warning. ROS_DOMAIN_ID is for ROS discovery; GZ_PARTITION is for Gazebo Transport. They are separate.
+ROS_LOCALHOST_ONLY may print a deprecation warning. ROS_DOMAIN_ID is for ROS discovery; GZ_PARTITION is for Gazebo Transport. They are separate, and both must match in every terminal of your group. If two groups use the same values, one group's commands can move the other group's rover.
 
 ## Step 3 — Start Gazebo simulation on VENTUNO Q
 
@@ -182,7 +185,7 @@ Before the event, install Gazebo Harmonic for Windows using the official Gazebo 
 
 Set actual IPs:
 
-    $env:GZ_PARTITION = "ventunoq_demo_ros2"
+    $env:GZ_PARTITION = "ventunoq_group<GROUP_ID>"
     $env:GZ_RELAY = "<VENTUNO_Q_IP>"
     $env:GZ_IP = "<LAPTOP_IP>"
 
@@ -200,9 +203,9 @@ Optional: use scripts/Start-GazeboViewer.ps1 as described in its header.
 
     source /opt/ros/jazzy/setup.bash
     source ~/ros2_ws/install/setup.bash
-    export ROS_DOMAIN_ID=0
+    export ROS_DOMAIN_ID=<GROUP_ID>
     export ROS_LOCALHOST_ONLY=0
-    export GZ_PARTITION=ventunoq_demo_ros2
+    export GZ_PARTITION=ventunoq_group<GROUP_ID>
 
 List nodes:
 
@@ -270,7 +273,6 @@ The world contains a red model named training_obstacle.
 
 Move it away:
 
-    export GZ_PARTITION=ventunoq_demo_ros2
     gz service -s /world/diff_drive/set_pose --reqtype gz.msgs.Pose --reptype gz.msgs.Boolean --timeout 1000 --req 'name: "training_obstacle" position { x: 3.5 y: 3.2 z: 0.3 }'
 
 Wait for clear:

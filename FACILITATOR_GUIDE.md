@@ -36,7 +36,7 @@ The Ubuntu APT and Python dependency list is in Ubuntu/README.md. The participan
 ## Cold-boot rehearsal
 Complete PREP_CHECKLIST.md, then rehearse:
 1. Boot VQ; obtain board and laptop IPs.
-2. SSH in, source ROS/workspace, set ROS_DOMAIN_ID and GZ_PARTITION.
+2. SSH in, source ROS/workspace, set ROS_DOMAIN_ID=<GROUP_ID> and GZ_PARTITION=ventunoq_group<GROUP_ID>. Rehearse with at least two boards on the venue LAN to confirm groups do not see each other.
 3. Start ~/run_ventunoq_sim.sh and keep terminal open.
 4. Start the Windows GUI with matching partition and opposite relay IP.
 5. Confirm the world is visible and Gazebo clock advances.

@@ -42,7 +42,7 @@ The model seen in the board logs was carrycooldude/Demo-RoS2-VentunoQ-Simulation
 - scripts/Start-GazeboViewer.ps1 — optional Windows viewer launcher.
 
 ## Observed versions
-App Lab 0.12.0; Arduino_RouterBridge_ROS 0.0.2; Ubuntu 24.04.5 arm64; ROS 2 Jazzy; Gazebo Harmonic / gz-sim 8.x; ROS_DOMAIN_ID=0; GZ_PARTITION=ventunoq_demo_ros2.
+App Lab 0.12.0; Arduino_RouterBridge_ROS 0.0.2; Ubuntu 24.04.5 arm64; ROS 2 Jazzy; Gazebo Harmonic / gz-sim 8.x; ROS_DOMAIN_ID=0; GZ_PARTITION=ventunoq_demo_ros2 (single-board defaults; the workbook sets per-group values).
 
 Windows Gazebo support is experimental. Use matching Gazebo major versions and rehearse on the venue network.
 

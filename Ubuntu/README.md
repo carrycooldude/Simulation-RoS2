@@ -76,9 +76,11 @@ source ~/ros2_ws/install/setup.bash
 The board also needs a compatible model at the launch path above and a prepared Arduino RouterBridge MCU sketch and proxy image before launch.
 
 ~~~
-export ROS_DOMAIN_ID=0
-export GZ_PARTITION=ventunoq_demo_ros2
+export ROS_DOMAIN_ID=<GROUP_ID>
+export GZ_PARTITION=ventunoq_group<GROUP_ID>
 ~/run_ventunoq_sim.sh
 ~~~
+
+If unset, the script falls back to ROS_DOMAIN_ID=0 and GZ_PARTITION=ventunoq_demo_ros2. With several boards on one LAN, give every board a different value.
 
 For the laptop display, ROS checks, movement command, and obstacle-gating exercise, follow [WORKSHOP.md](../WORKSHOP.md).

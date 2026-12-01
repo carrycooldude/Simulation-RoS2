@@ -5,7 +5,7 @@ First identify where the failing process runs. Execute commands only in the name
 ## PowerShell: export is not recognized
 PowerShell uses assignments:
 
-    $env:GZ_PARTITION = "ventunoq_demo_ros2"
+    $env:GZ_PARTITION = "ventunoq_group<GROUP_ID>"
     $env:GZ_RELAY = "<VENTUNO_Q_IP>"
     $env:GZ_IP = "<LAPTOP_IP>"
 
@@ -15,7 +15,7 @@ Bash export belongs in the VQ terminal.
 That is PowerShell syntax. On VENTUNO Q use:
 
     cd ~/ros2_ws
-    export GZ_PARTITION=ventunoq_demo_ros2
+    export GZ_PARTITION=ventunoq_group<GROUP_ID>
 
 ## Gazebo opens but the world is missing
 Check the VQ server terminal remains open; GZ_PARTITION matches on both sides; laptop GZ_RELAY is the VQ IP; VQ GZ_RELAY is the laptop IP; GZ_IP is each machine's own LAN IP; the network allows peer discovery; and the GUI was launched from the correct Pixi environment.
@@ -28,7 +28,7 @@ Likely mixed Gazebo/protobuf/plugin installations. Close the GUI and run it only
 ## Gazebo clock is paused
 On the VQ:
 
-    export GZ_PARTITION=ventunoq_demo_ros2
+    export GZ_PARTITION=ventunoq_group<GROUP_ID>
     gz service -s /world/diff_drive/control --reqtype gz.msgs.WorldControl --reptype gz.msgs.Boolean --timeout 1000 --req 'pause: false'
     gz topic -e -t /stats -n 1
 
@@ -39,7 +39,7 @@ On a new VQ shell:
 
     source /opt/ros/jazzy/setup.bash
     source ~/ros2_ws/install/setup.bash
-    export ROS_DOMAIN_ID=0
+    export ROS_DOMAIN_ID=<GROUP_ID>
     export ROS_LOCALHOST_ONLY=0
     ros2 node list
     ros2 topic list | grep -E 'cmd_vel|odometry|classification'
@@ -75,4 +75,7 @@ A proxy log subscription proves the route is registered; check the sketch is run
 Expected when timeout stops the timed publisher. It does not by itself indicate a ROS failure. Check odometry/classification after the command.
 
 ## Could not determine topic type after it previously worked
-Server/bridge may have stopped or the CLI shell may use another domain. Re-source ROS/workspace, set ROS_DOMAIN_ID=0, and inspect ros2 node list first.
+Server/bridge may have stopped or the CLI shell may use another domain. Re-source ROS/workspace, set ROS_DOMAIN_ID=<GROUP_ID>, and inspect ros2 node list first.
+
+## Another group's nodes or rover appear in my graph
+Two groups are using the same ROS_DOMAIN_ID or GZ_PARTITION. Stop publishing, confirm your group number with the facilitator, set both values in every terminal and on the laptop, then restart ~/run_ventunoq_sim.sh. The script recreates the RouterBridge proxy container when its domain changes.
