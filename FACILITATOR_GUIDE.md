@@ -23,7 +23,7 @@ Participants follow WORKSHOP.md without prior ROS, Linux, Gazebo, or ML knowledg
 - arduino_router_ros: Linux-side Arduino Router ROS proxy node.
 - Arduino_RouterBridge_ROS: MCU sketch library used by the App Lab project; it is distinct from the Linux ROS package.
 
-The Ubuntu APT and Python dependency list is in Ubuntu/README.md. The participant workbook includes the facilitator fresh-board install path. Review the captured board installer before using it on a new image.
+The Ubuntu APT and Python dependency list is in Ubuntu/README.md. The fresh-board install path is in PREP_CHECKLIST.md. Review the captured board installer before using it on a new image.
 
 ## State the topology accurately
 1. VENTUNO Q Linux: ROS 2 Jazzy, Gazebo physics/server, simulated camera pipeline, Edge Impulse ROS inference, safety controller.

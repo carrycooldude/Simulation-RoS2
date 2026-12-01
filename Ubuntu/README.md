@@ -67,13 +67,15 @@ cd ~/Simulation-RoS2
 mkdir -p ~/ros2_ws/src
 cp -a Ubuntu/ros2_ws/src/. ~/ros2_ws/src/
 source /opt/ros/jazzy/setup.bash
+sudo rosdep init   # first time on this board only
+rosdep update
 cd ~/ros2_ws
 rosdep install --from-paths src --ignore-src -r -y --skip-keys ament_python
 colcon build --symlink-install
 source ~/ros2_ws/install/setup.bash
 ~~~
 
-The board also needs a compatible model at the launch path above and a prepared Arduino RouterBridge MCU sketch and proxy image before launch.
+The board also needs a compatible model at the launch path above, installed with the executable bit (for example `install -m 755 models/<variant>.eim ~/ros2_ws/models/edgeimpulse/ventunoq_obstacle_cpu.eim`), and a prepared Arduino RouterBridge MCU sketch and proxy image before launch.
 
 ~~~
 export ROS_DOMAIN_ID=<GROUP_ID>

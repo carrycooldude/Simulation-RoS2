@@ -27,6 +27,52 @@ A preconfigured board is recommended. Installing everything live is not suitable
 - [ ] Cold boot, launch, clear/obstacle test, movement, and Ctrl+C shutdown all work.
 - [ ] No stale duplicate Gazebo/controller processes remain.
 
+## Fresh VQ software setup (only when building a new board image)
+Participants use a prepared VENTUNO Q. Use this section only to build a fresh image. The supported target is Ubuntu 24.04 Noble arm64, ROS 2 Jazzy, Gazebo Harmonic. These are Ubuntu APT .deb package names; Debian itself is not validated for this workshop.
+
+1. SSH to the board. Configure the official [ROS 2 Jazzy Ubuntu APT source](https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html) and [Gazebo Harmonic APT source](https://gazebosim.org/docs/harmonic/install_ubuntu/).
+2. Install board packages:
+
+~~~bash
+sudo apt update
+sudo apt install -y curl software-properties-common git ros-dev-tools ros-jazzy-ros-base ros-jazzy-ros-gz-bridge ros-jazzy-ros-gz-image ros-jazzy-vision-msgs ros-jazzy-diagnostic-msgs ros-jazzy-diagnostic-updater python3-colcon-common-extensions python3-opencv python3-numpy python3-requests python3-msgpack python3-watchdog python3-pyaudio python3-pip gz-sim8-cli gz-tools2 libgz-sim8-plugins libgz-physics7-dartsim libgz-physics7-bullet libgz-rendering8-ogre2
+~~~
+
+3. Install the Edge Impulse and Arduino Router Python SDKs:
+
+~~~bash
+python3 -m pip install --user --break-system-packages edge_impulse_linux arduino-router-bridge
+~~~
+
+The APT list supplies pyaudio as python3-pyaudio. If installing pyaudio with pip instead, install portaudio19-dev first. See [Ubuntu/README.md](Ubuntu/README.md) for dependency roles, Debian support limits, and upstream package links.
+
+4. Initialise rosdep (once per board; skip `rosdep init` if /etc/ros/rosdep/sources.list.d already exists), clone the repo, and build the ROS workspace:
+
+~~~bash
+sudo rosdep init
+rosdep update
+git clone https://github.com/carrycooldude/Simulation-RoS2.git ~/Simulation-RoS2
+mkdir -p ~/ros2_ws/src
+cp -a ~/Simulation-RoS2/Ubuntu/ros2_ws/src/. ~/ros2_ws/src/
+source /opt/ros/jazzy/setup.bash
+cd ~/ros2_ws
+rosdep install --from-paths src --ignore-src -r -y --skip-keys ament_python
+colcon build --symlink-install
+source ~/ros2_ws/install/setup.bash
+install -m 755 ~/Simulation-RoS2/Ubuntu/run_ventunoq_sim.sh ~/run_ventunoq_sim.sh
+~~~
+
+5. Stage the model. The .eim file is an executable and is stored in git without the executable bit, so set it explicitly. Pick the variant that loads with the installed Edge Impulse runtime:
+
+~~~bash
+mkdir -p ~/ros2_ws/models/edgeimpulse
+install -m 755 ~/Simulation-RoS2/models/demo-ros2-ventunoq-simulation-linux-aarch64-v3-impulse.eim ~/ros2_ws/models/edgeimpulse/ventunoq_obstacle_cpu.eim
+~~~
+
+The launch file loads /home/arduino/ros2_ws/models/edgeimpulse/ventunoq_obstacle_cpu.eim by default; set VENTUNOQ_EI_MODEL to use another path. Confirm the detector log reports a successful model load.
+
+The checked-in Ubuntu/setup_ventunoq_ros_gazebo.sh is the copy captured from the prepared board. It still generates an older detections-based controller, so it can overwrite the classification controller above; do not run it on a fresh board without reviewing it first. The archive also did not include the Docker build context for a new RouterBridge proxy image. A prepared VQ with the existing proxy image/container is still required for the Arduino MCU exercise. Full details are in [Ubuntu/README.md](Ubuntu/README.md).
+
 ## Edge Impulse model: offline participant path
 Participants do not train a model or sign in to Studio during this workbook. The organizer must supply a working artifact or preloaded board.
 
@@ -49,6 +95,7 @@ Two exported Linux ARM64 .eim variants are included under models/. Select the ar
 - [ ] Arduino_RouterBridge_ROS library is installed; board target is VENTUNO Q.
 - [ ] Review sketch/sketch.ino and confirm /workshop/cmd_vel and its command timeout.
 - [ ] Clean workshop copy has a reviewed Python entrypoint. The current tree includes a legacy vision_to_cmd_vel.py; it expects /edgeimpulse_detector/detections and must not be launched for this workbook.
+- [ ] The prepared Demo-RoS2 project on each board is the clean copy, so participants can click Run without choosing an entrypoint.
 - [ ] Run/upload the clean App Lab app; serial monitor says RouterBridge subscriber is ready.
 - [ ] Router service and arduino_proxy start; proxy log reports /workshop/cmd_vel geometry_msgs/msg/Twist.
 - [ ] Send a short /workshop/cmd_vel and observe onboard LED.

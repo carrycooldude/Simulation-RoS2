@@ -96,49 +96,9 @@ Open Arduino App Lab, connect to the VENTUNO Q, and open Demo-RoS2.
 
 This sketch runs on the MCU. It demonstrates ROS message reception through RouterBridge and indicates it with the onboard LED. It is not a motor driver.
 
-The project contains an older vision_to_cmd_vel.py example that listens on a different Edge Impulse topic. It is not used in the verified demo. The organizer must provide a clean App Lab copy with a reviewed Python entrypoint before participants click Run. App Lab Run launches the app on the VQ; it does not launch Gazebo GUI on the laptop.
+If you see a file named vision_to_cmd_vel.py in the App Lab project, ignore it; it is an older example and is not used today. App Lab Run starts the app on the VENTUNO Q only. It does not open the Gazebo window on your laptop.
 
 If not asked to upload the sketch, leave the prepared board image unchanged and continue.
-
-## Fresh VQ software setup — facilitator path
-
-Participants should use a prepared VENTUNO Q. Facilitators building a fresh image can use this section first. The supported workshop target is Ubuntu 24.04 Noble arm64, ROS 2 Jazzy, Gazebo Harmonic. These are Ubuntu APT .deb package names; Debian itself is not validated for this workshop.
-
-1. Connect to the board from Step 0. Configure the official [ROS 2 Jazzy Ubuntu APT source](https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html) and [Gazebo Harmonic APT source](https://gazebosim.org/docs/harmonic/install_ubuntu/).
-2. Install board packages:
-
-~~~
-sudo apt update
-sudo apt install -y curl software-properties-common git ros-dev-tools ros-jazzy-ros-base ros-jazzy-ros-gz-bridge ros-jazzy-ros-gz-image ros-jazzy-vision-msgs ros-jazzy-diagnostic-msgs ros-jazzy-diagnostic-updater python3-colcon-common-extensions python3-opencv python3-numpy python3-requests python3-msgpack python3-watchdog python3-pyaudio python3-pip gz-sim8-cli gz-tools2 libgz-sim8-plugins libgz-physics7-dartsim libgz-physics7-bullet libgz-rendering8-ogre2
-~~~
-
-3. Install the Edge Impulse and Arduino Router Python SDKs:
-
-~~~
-python3 -m pip install --user --break-system-packages edge_impulse_linux arduino-router-bridge
-~~~
-
-The APT list supplies pyaudio as python3-pyaudio. If installing pyaudio with pip instead, install portaudio19-dev first. See [Ubuntu/README.md](Ubuntu/README.md) for dependency roles, Debian support limits, and upstream package links.
-
-4. Clone the repo and build the ROS workspace:
-
-~~~
-git clone https://github.com/carrycooldude/Simulation-RoS2.git ~/Simulation-RoS2
-mkdir -p ~/ros2_ws/src
-cp -a ~/Simulation-RoS2/Ubuntu/ros2_ws/src/. ~/ros2_ws/src/
-source /opt/ros/jazzy/setup.bash
-cd ~/ros2_ws
-rosdep install --from-paths src --ignore-src -r -y --skip-keys ament_python
-colcon build --symlink-install
-source ~/ros2_ws/install/setup.bash
-install -m 755 ~/Simulation-RoS2/Ubuntu/run_ventunoq_sim.sh ~/run_ventunoq_sim.sh
-~~~
-
-Place a compatible .eim model at /home/arduino/ros2_ws/models/edgeimpulse/ventunoq_obstacle_cpu.eim, or set VENTUNOQ_EI_MODEL to its actual location. Check compatibility with the Edge Impulse runtime before the workshop.
-
-The checked-in Ubuntu/setup_ventunoq_ros_gazebo.sh is the copy captured from the prepared board. It still generates an older detections-based controller, so it can overwrite the classification controller above; do not run it on a fresh board without reviewing it first. The archive also did not include the Docker build context for a new RouterBridge proxy image. A prepared VQ with the existing proxy image/container is still required for the Arduino MCU exercise. Full details are in [Ubuntu/README.md](Ubuntu/README.md).
-
----
 
 ## Step 2 — Source ROS 2 on the VQ
 
@@ -293,7 +253,7 @@ This is a simulated teaching example, not a certified safety system.
 
 This verifies a separate path from the Gazebo motion topic.
 
-Ask the instructor to confirm the clean App Lab project's Python entrypoint first. Run/upload that prepared App Lab project and check the Sketch Serial Monitor for the RouterBridge subscriber-ready message.
+In App Lab, open the prepared Demo-RoS2 project and click Run and check the Sketch Serial Monitor for the RouterBridge subscriber-ready message.
 
 On VQ, check proxy logs:
 

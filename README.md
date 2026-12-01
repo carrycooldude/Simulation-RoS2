@@ -27,7 +27,7 @@ Arduino_RouterBridge_ROS is a separate MCU sketch library. It works with the Lin
 ## Ubuntu / Debian package prerequisites
 The tested target is Ubuntu 24.04 Noble arm64 on VENTUNO Q, with ROS 2 Jazzy and Gazebo Harmonic. The ROS 2 Jazzy packages documented here are Ubuntu .deb packages installed through APT; Debian itself is not a tested target.
 
-See [Ubuntu/README.md](Ubuntu/README.md) for the grouped package list, pip SDKs, and workspace build steps. Follow [WORKSHOP.md](WORKSHOP.md) for the facilitator and participant sequence.
+See [Ubuntu/README.md](Ubuntu/README.md) for the grouped package list, pip SDKs, and workspace build steps. Build a fresh board with [PREP_CHECKLIST.md](PREP_CHECKLIST.md); participants follow [WORKSHOP.md](WORKSHOP.md).
 
 ## Model, NPU, and participant access
 The logs confirm that the VENTUNO Q ran Edge Impulse inference. They do not prove NPU utilization. Do not call this NPU-accelerated without an NPU-capable export/runtime and a measurement.
