@@ -187,7 +187,7 @@ Start the GUI client only:
 
 Expected: a window with the diff_drive world, ground, blue and green vehicles, and red training_obstacle. Confirm the simulation clock advances. The laptop window is the display; the server remains on VENTUNO Q.
 
-Optional shortcut: instead of the commands above, run the helper script from this repository folder:
+Optional shortcut, only if the facilitator copied this repository to your laptop: instead of the commands above, open PowerShell in the repository folder and run:
 
 ```powershell
 .\scripts\Start-GazeboViewer.ps1 -VentunoQIp <VENTUNO_Q_IP> -LaptopIp <LAPTOP_IP> -Partition ventunoq_group<GROUP_ID>
