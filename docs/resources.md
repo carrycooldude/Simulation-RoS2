@@ -89,4 +89,13 @@ The commands used in this workshop:
 
 ## Related projects
 
-- [unoq-ros2](https://github.com/salmanfarisvp/unoq-ros2): one-command ROS 2 Jazzy setup for the Arduino UNO Q (Docker based, browser display).
+ROS 2 projects built on the Arduino VENTUNO Q:
+
+| Project | What it is | ROS 2 | Links |
+|---|---|---|---|
+| Follow-Me Tracking on Arduino VENTUNO Q | Real-time person tracking (colour + depth) that drives a robot to follow a target, in simulation | Jazzy | [Project Hub](https://projecthub.arduino.cc/hangshen204652/follow-me-tracking-on-arduino-ventuno-q-e37bda) · [Code](https://github.com/qualcomm-qrb-ros/qrb_ros_samples/tree/main/robotics/simulation_follow_me) |
+| Face Recognition on Arduino VENTUNO Q | Face detection on the NPU, recognition on the CPU | Jazzy | [Project Hub](https://projecthub.arduino.cc/hangshen204652/face-recognition-on-arduino-ventuno-q-5d2516) · [Code](https://github.com/qualcomm-qrb-ros/qrb_ros_samples/tree/main/ai_vision/sample_face_recognition) |
+| VENTUNO Q Integration with JetArm | Hiwonder JetArm robot arm with face tracking and voice control, through ROS 2 and Arduino App Lab | Jazzy | [Project Hub](https://projecthub.arduino.cc/rmite/ventuno-q-integration-with-jetarm-85baa9) · [Code](https://github.com/robby-proj/jetarm-ventunoq) |
+| Qualcomm QRB ROS samples | Qualcomm's collection of ROS 2 sample packages for robotics and AI vision | Jazzy (moving to Lyrical) | [GitHub](https://github.com/qualcomm-qrb-ros/qrb_ros_samples) |
+
+Further reading: [Building smarter AMRs with the Arduino VENTUNO Q](https://www.wevolver.com/article/building-smarter-amrs-with-the-arduino-ventuno-q-board) (Wevolver), on designing mobile robots with ROS 2 on the board's Linux side and motor control on the microcontroller.
