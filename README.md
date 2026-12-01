@@ -1,10 +1,10 @@
-# ROS 2 on Arduino VENTUNO Q: Gazebo + Edge Impulse workshop
+# Creating robots with the Arduino VENTUNO Q and ROS 2
 
-Hands-on, beginner-first ROS 2 workshop for the Arduino VENTUNO Q, prepared for ROSCon India. Install ROS 2 with one command, drive turtlesim in your browser, then run a simulated rover whose camera is classified on the board by an Edge Impulse model, so it only drives when the path is clear. **Headless: SSH or USB-C only, no monitor.**
+Hands-on workshop at [ROSCon India 2026](https://rosconindia.in/), presented by Arduino and Qualcomm Developer Relations: Wednesday 2 December 2026, 14:00–17:30, JN Tata Auditorium, IISc Bengaluru. [Session overview (PDF)](https://drive.google.com/file/d/1EdZmidR9OcRPYOWFnlLY1VjoRfJmmGNi/view).
+
+Build a small robot application on the VENTUNO Q: ROS 2 on the board, a Gazebo rover whose camera is classified by an on-board Edge Impulse model, a safety controller that only drives when the path is clear, and ROS 2 messages to the board's microcontroller through the Arduino ROS bridge library.
 
 **Workshop site: https://carrycooldude.github.io/Simulation-RoS2/**
-
-![Turtlesim drawing a circle](docs/assets/turtlesim/01-circle.gif)
 
 ## Install ROS 2 on the VENTUNO Q
 
@@ -14,7 +14,7 @@ Over SSH on the board:
 curl -fsSL https://raw.githubusercontent.com/carrycooldude/Simulation-RoS2/main/Ubuntu/install_ros2_jazzy.sh | bash
 ```
 
-One script performs every step of Arduino's [Getting Started with ROS 2 on VENTUNO Q](https://docs.arduino.cc/tutorials/ventuno-q/getting-started-ros2/): system update, ALSA alignment, ROS 2 Jazzy desktop, turtlesim, colcon, rosdep. It also adds a browser display for GUI apps at `http://<board-ip>:6080` and finishes with a talker/listener self-test. No Docker, no custom image.
+What it does, in nine stages (following Arduino's [Getting Started with ROS 2 on VENTUNO Q](https://docs.arduino.cc/tutorials/ventuno-q/getting-started-ros2/)): checks the board, updates the system, fixes the audio libraries ROS 2 depends on, sets a UTF-8 locale, adds the ROS 2 package source, installs ROS 2 Jazzy with turtlesim and build tools, loads ROS 2 in every new terminal, adds a browser display for GUI apps at `http://<board-ip>:6080`, and tests the install with a talker/listener. Details: [Step 1: Install ROS 2](docs/guide/install-ros2.md).
 
 ## Kit
 

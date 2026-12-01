@@ -22,19 +22,19 @@ Type the board password once when `sudo` asks. Then leave it running: the script
 
 ## What the script does
 
-It prints nine numbered stages. Each matches a section of the Arduino tutorial:
+It installs ROS 2 Jazzy on the board's Ubuntu and checks that it works. It prints nine numbered stages:
 
-| Stage | What it does | Arduino tutorial section |
-|---|---|---|
-| 1/9 | Checks the board is arm64 Ubuntu 24.04 and online | Software Requirements |
-| 2/9 | `apt update` and `upgrade` (repairs the known `qcom-adreno-common1` error automatically) | Setting Up the System, Troubleshooting |
-| 3/9 | Sets the ALSA audio packages to the Ubuntu 24.04 version and holds them | Aligning the ALSA Packages |
-| 4/9 | Makes sure the locale is UTF-8 | Installing ROS 2 Jazzy |
-| 5/9 | Adds the official ROS 2 apt repository and key | Installing ROS 2 Jazzy |
-| 6/9 | Installs `ros-jazzy-desktop`, turtlesim, colcon, and rosdep | Installing ROS 2 Jazzy, Installing Turtlesim, Installing Colcon |
-| 7/9 | Adds `source /opt/ros/jazzy/setup.bash` to `~/.bashrc` | Making the Environment Persistent |
-| 8/9 | Starts a browser display for GUI apps at `http://<board-ip>:6080` | (extra: replaces the monitor) |
-| 9/9 | Runs the talker/listener demo to prove ROS 2 works | Verifying the Installation |
+| Stage | What it does | Why | Arduino tutorial section |
+|---|---|---|---|
+| 1/9 Check the board | Confirms a VENTUNO Q (arm64) on Ubuntu 24.04 with internet | ROS 2 Jazzy is built for Ubuntu 24.04 | Software Requirements |
+| 2/9 Update the system | Installs the latest Ubuntu updates; fixes the known `qcom-adreno-common1` update error | Avoids version conflicts during the install | Setting Up the System, Troubleshooting |
+| 3/9 Fix the audio libraries | Sets the ALSA packages to the Ubuntu 24.04 version and holds them there | The board's newer ALSA would block the ROS 2 install | Aligning the ALSA Packages |
+| 4/9 Set language settings | Makes sure the system locale is UTF-8 | Required by ROS 2 | Installing ROS 2 Jazzy |
+| 5/9 Add the ROS 2 package source | Adds the official ROS 2 apt repository and its signing key | Tells Ubuntu where to download ROS 2 from | Installing ROS 2 Jazzy |
+| 6/9 Install ROS 2 | Installs `ros-jazzy-desktop`, turtlesim, colcon, and rosdep | The longest stage | Installing ROS 2 Jazzy, Installing Turtlesim, Installing Colcon |
+| 7/9 Load ROS 2 automatically | Adds `source /opt/ros/jazzy/setup.bash` to `~/.bashrc` | New terminals can use `ros2` straight away | Making the Environment Persistent |
+| 8/9 Add a browser display | Starts a virtual screen you can open at `http://<board-ip>:6080` | Lets you see turtlesim without a monitor | (extra) |
+| 9/9 Test it | Runs the talker/listener demo and checks a message arrives | Proves ROS 2 works | Verifying the Installation |
 
 Want to type each command yourself instead? See [Manual setup](../manual-setup.md).
 

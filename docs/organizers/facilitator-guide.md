@@ -1,24 +1,23 @@
 # Facilitator Guide
 
 ## Workshop promise
-Participants follow the [participant guide](../guide/before-you-begin.md) without prior ROS, Linux, Gazebo, or ML knowledge and without an AI coding assistant. The organizer supplies a prepared VENTUNO Q image and model.
+Participants follow the [participant guide](../guide/before-you-begin.md) with basic ROS 2 knowledge at most; every command is written out, and no Edge AI, Arduino, Gazebo, or AI coding assistant experience is needed. The organizer supplies a prepared VENTUNO Q image and model.
 
 ## Suggested agenda
 
-Times assume the install script takes about 20 minutes. Measure it on the venue network in rehearsal and adjust; use the waiting time to teach ROS 2 concepts.
+ROSCon India 2026 workshop day, Wednesday 2 December, 14:00–17:30 (3.5 hours). Times assume the install script takes about 20 minutes; measure it on the venue network in rehearsal and adjust. Use the waiting time to teach ROS 2 concepts.
 
-| Time | Activity | Workbook | Checkpoint |
-|---|---|---|---|
-| 0–10 min | Kit check, power on, connect headless over SSH or USB | [Step 0](../guide/connect.md) | Two board terminals open |
-| 10–30 min | Start the ROS 2 install script; explain MPU/MCU, ROS 2 nodes/topics while it runs | [Step 1](../guide/install-ros2.md) | Script ends with "installed and working" |
-| 30–45 min | Run turtlesim headless, drive it, read its pose | [Step 2](../guide/turtlesim.md) | Pose changes after the Twist command |
-| 45–55 min | Inspect App Lab sketch and RouterBridge library | [Step 3](../guide/app-lab.md) | Find /workshop/cmd_vel |
-| 55–70 min | Start the VQ simulation; open Windows GUI | [Steps 4–6](../guide/simulation.md) | World appears and clock advances |
-| 70–80 min | Inspect ROS graph and Edge Impulse result | [Steps 7–8](../guide/simulation.md#step-7-check-the-ros-graph) | clear and obstacle labels appear |
-| 80–95 min | Clear path, publish safe command, compare odometry | [Step 9](../guide/simulation.md#step-9-clear-the-path-and-move-the-simulated-rover) | X position changes only when clear |
-| 95–105 min | Move obstacle and demonstrate gate | [Step 10](../guide/simulation.md#step-10-prove-the-obstacle-gate) | Obstacle blocks motion |
-| 105–115 min | Check proxy and MCU LED | [Step 11](../guide/routerbridge.md) | RouterBridge path responds |
-| 115–125 min | Stop, review architecture and limitations | [Step 12](../guide/wrap-up.md) | Participants explain compute/display split |
+| Time | Part | Activity | Guide | Checkpoint |
+|---|---|---|---|---|
+| 14:00–14:15 | 1. Set up | Welcome, kit check, power on, connect over SSH or USB | [Step 0](../guide/connect.md) | Two board terminals open |
+| 14:15–14:40 | 1. Set up | Start the ROS 2 install script; explain the VENTUNO Q and ROS 2 while it runs | [Step 1](../guide/install-ros2.md) | Script ends with "installed and working" |
+| 14:40–15:00 | 1. Set up | Turtlesim in the browser: topics, services, pose | [Step 2](../guide/turtlesim.md) | Turtle moves after the Twist command |
+| 15:00–15:15 | 2. Arduino App Lab | Inspect the sketch and RouterBridge library | [Step 3](../guide/app-lab.md) | Find `/workshop/cmd_vel` |
+| 15:15–15:35 | 3. Simulation and Edge AI | Start the board simulation; open the laptop Gazebo view | [Steps 4–6](../guide/simulation.md) | World appears and clock advances |
+| 15:35–15:50 | 3. Simulation and Edge AI | ROS graph and Edge Impulse classification | [Steps 7–8](../guide/simulation.md#step-7-check-the-ros-graph) | `clear` and `obstacle` labels appear |
+| 15:50–16:30 | 3. Simulation and Edge AI | Clear the path, drive, prove the obstacle gate | [Steps 9–10](../guide/simulation.md#step-9-clear-the-path-and-move-the-simulated-rover) | Rover moves only when clear |
+| 16:30–17:00 | 4. ROS 2 to the MCU | Proxy log, light the LED from ROS 2 | [Step 11](../guide/routerbridge.md) | LED responds to `/workshop/cmd_vel` |
+| 17:00–17:30 | 5. Wrap-up | Stop, review what ran where, NPU discussion, questions | [Step 12](../guide/wrap-up.md) | Participants explain the compute/display split |
 
 ## Package roles
 

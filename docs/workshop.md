@@ -1,65 +1,70 @@
 # About the workshop
 
-**ROS 2 on Arduino VENTUNO Q: simulation, perception, and safe control**, a hands-on workshop prepared for ROSCon India.
+**Creating robots with the Arduino VENTUNO Q and ROS 2**, a hands-on workshop at [ROSCon India 2026](https://rosconindia.in/), presented by Arduino and Qualcomm Developer Relations.
 
-## In one sentence
+## The event
 
-Install ROS 2 on a headless VENTUNO Q with one command, then build up to a simulated rover that only drives when an on-board Edge Impulse model says the path is clear.
+ROSCon India 2026 is the fourth edition of the conference for the ROS community in India, held 2–4 December 2026 at JN Tata Auditorium, IISc Bengaluru. Day one (2 December) is a workshop day with parallel workshops; 3–4 December are conference days with keynotes, ROS talks, panels, a startup showcase, and an exhibit floor. See [rosconindia.in](https://rosconindia.in/) for the programme and tickets.
 
-## Who it is for
-
-- Beginners to ROS 2, robotics, or embedded Linux. No prior ROS, Linux, Gazebo, or machine-learning experience is required.
-- Developers who want to see a complete robot software loop (simulation, perception, control, microcontroller I/O) on one small board.
-- No AI coding assistant and no Edge Impulse account are needed.
-
-## What you will learn
-
-By the end you can:
-
-- Connect to an embedded Linux board without a display, over SSH or USB-C (ADB).
-- Install ROS 2 Jazzy on the VENTUNO Q and verify it.
-- Use the core ROS 2 tools: nodes, topics, services, `ros2 topic pub/echo`, `ros2 node info`.
-- Watch ROS 2 GUI apps from a headless board in a web browser.
-- Run a Gazebo simulation on the board and view it from a laptop.
-- Read an Edge Impulse classifier's output as ROS 2 messages.
-- Explain how a safety controller gates velocity commands on perception, and test it.
-- Send ROS 2 messages to the board's microcontroller through Arduino RouterBridge.
-- Say what the logs do and do not prove, for example about NPU use.
-
-## Format
+## Session details
 
 | | |
 |---|---|
-| Length | About 2 hours |
-| Style | Guided hands-on, one board per group |
-| Board access | Headless: SSH over the network, or USB-C |
-| Laptop | Windows, with SSH, Arduino App Lab, Gazebo Harmonic GUI |
-| Network | Board and laptop on the same Wi-Fi/Ethernet; internet for the ROS 2 install |
+| Date | Wednesday 2 December 2026, afternoon session 14:00–17:30 |
+| Venue | JN Tata Auditorium, IISc Bengaluru |
+| Length | Three and a half hours |
+| Presented by | Arduino / Qualcomm Developer Relations |
+| Format | Hands-on: boards are provided and shared in small groups; you work from your own laptop |
+| Flyer | [Session overview (PDF)](https://drive.google.com/file/d/1EdZmidR9OcRPYOWFnlLY1VjoRfJmmGNi/view) |
 
-## Kit
+## What the session covers
+
+- Using the VENTUNO Q through **Arduino App Lab**, and as a single-board computer in its own right.
+- Bringing the board up under **ROS 2**.
+- Running **Edge AI** on it, with Arduino and Edge Impulse.
+- Wiring the two together with the new **Arduino ROS bridge library** and the Edge Impulse ROS nodes: an alternative to micro-ROS for driving a microcontroller from ROS 2.
+
+## Schedule
+
+| Part | Guide | About |
+|---|---|---|
+| 1. Set up: connect, install ROS 2, turtlesim | [Steps 0–2](guide/connect.md) | 60 min |
+| 2. Arduino App Lab: the microcontroller sketch | [Step 3](guide/app-lab.md) | 15 min |
+| 3. Simulation and Edge AI: Gazebo rover, classifier, safety gate | [Steps 4–10](guide/simulation.md) | 75 min |
+| 4. ROS 2 to the microcontroller with the Arduino ROS bridge | [Step 11](guide/routerbridge.md) | 30 min |
+| 5. Wrap-up and questions | [Step 12](guide/wrap-up.md) | 30 min |
+
+Times are approximate; the ROS 2 install time depends on the venue network.
+
+## Who it is for
+
+- Roboticists and developers with basic ROS 2 knowledge (nodes, topics, building a workspace). Every command is written out in this guide, so newer users can follow along too.
+- No Edge AI or Arduino background is needed.
+
+## What to bring
+
+- A laptop set up as in the [laptop checklist](guide/before-you-begin.md#laptop-checklist), including **Arduino App Lab** installed before you arrive.
+- You do not need to bring a board. Each group gets a kit:
 
 | Item | Qty |
 |---|---|
 | Arduino VENTUNO Q | 1 |
 | Power adapter for the VENTUNO Q | 1 |
 
-The board comes with the workshop simulation workspace and the Edge Impulse model preloaded by the organizers. Each group gets a **group number**, used to keep groups' ROS 2 traffic separate on the shared network.
+## What you will learn
 
-## Agenda
+- What the Arduino VENTUNO Q is, and how to use it through Arduino App Lab and as a single-board computer.
+- Installing ROS 2 Jazzy on the board and using the core tools: nodes, topics, services.
+- Running a Gazebo simulation on the board and viewing it from your laptop.
+- Using an Edge Impulse model inside ROS 2, and gating robot motion on its result.
+- Driving a microcontroller from ROS 2 with the Arduino ROS bridge library, instead of micro-ROS.
 
-The ROS 2 install time depends on the venue network; the organizers measure it in rehearsal.
+## Who is running it
 
-| Time | Activity | Guide |
-|---|---|---|
-| 0–10 min | Kit check, power on, connect headless | [Step 0](guide/connect.md) |
-| 10–30 min | Install ROS 2 with one script; ROS 2 concepts while it runs | [Step 1](guide/install-ros2.md) |
-| 30–45 min | Turtlesim: topics, services, browser display | [Step 2](guide/turtlesim.md) |
-| 45–55 min | Arduino App Lab sketch and RouterBridge library | [Step 3](guide/app-lab.md) |
-| 55–70 min | Start the Gazebo simulation, open the laptop view | [Steps 4–6](guide/simulation.md) |
-| 70–80 min | ROS graph and Edge Impulse classification | [Steps 7–8](guide/simulation.md#step-7-check-the-ros-graph) |
-| 80–105 min | Drive the rover, prove the obstacle gate | [Steps 9–10](guide/simulation.md#step-9-clear-the-path-and-move-the-simulated-rover) |
-| 105–115 min | ROS 2 to the microcontroller LED | [Step 11](guide/routerbridge.md) |
-| 115–125 min | Stop, review, discussion | [Step 12](guide/wrap-up.md) |
+| | |
+|---|---|
+| **Shivay Lamba** | Lead Engineer, Developer Relations, Qualcomm Technologies, India |
+| **Kartikey Rawat** | Senior Engineer, Developer Relations, Qualcomm Technologies, India |
 
 ## Software stack
 
@@ -68,17 +73,14 @@ The ROS 2 install time depends on the venue network; the organizers measure it i
 | Board OS | Ubuntu 24.04 arm64 |
 | ROS 2 | Jazzy Jalisco (LTS) |
 | Simulator | Gazebo Harmonic (Gazebo Sim 8) |
-| Perception | Edge Impulse Linux `.eim` model via `edgeimpulse_ros` |
-| MCU bridge | Arduino RouterBridge, `arduino_router_ros`, `Arduino_RouterBridge_ROS` |
+| Edge AI | Edge Impulse Linux `.eim` model via `edgeimpulse_ros` |
+| Microcontroller bridge | `arduino_router_ros`, `Arduino_RouterBridge_ROS` |
 | IDE | Arduino App Lab |
 
-## Safety and honesty notes
+## Notes
 
 - The rover, camera, and obstacle are simulated. The safety controller is a teaching example, not a certified safety system.
-- Inference runs on the VENTUNO Q, but this workshop does not demonstrate NPU acceleration. See [What ran where](guide/wrap-up.md#what-ran-where-and-what-we-did-not-prove).
-
-## Source and license notes
-
-All workshop material, scripts and the ROS 2 workspace are in the [GitHub repository](https://github.com/carrycooldude/Simulation-RoS2). It includes third-party ROS packages (`edgeimpulse_ros`, `arduino_router_ros`) with their upstream licenses.
+- Inference runs on the VENTUNO Q, but this workshop does not measure NPU acceleration. See [What ran where](guide/wrap-up.md#what-ran-where-and-what-we-did-not-prove).
+- All material, scripts, and the ROS 2 workspace are in the [GitHub repository](https://github.com/carrycooldude/Simulation-RoS2).
 
 Next: [Before you begin](guide/before-you-begin.md)
