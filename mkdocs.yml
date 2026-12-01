@@ -85,9 +85,8 @@ extra:
       link: https://github.com/carrycooldude/Simulation-RoS2
 
 copyright: >
-  Based on Arduino's
-  <a href="https://docs.arduino.cc/tutorials/ventuno-q/getting-started-ros2/">Getting Started with ROS 2 on VENTUNO Q</a>.
-  Not affiliated with Arduino or Open Source Robotics Foundation.
+  Official workshop at <a href="https://rosconindia.in/">ROSCon India 2026</a>,
+  presented by <a href="https://www.arduino.cc/">Arduino</a> and <a href="https://www.qualcomm.com/">Qualcomm</a>.
 
 validation:
   omitted_files: warn
