@@ -1,3 +1,7 @@
+<p align="center">
+  <a href="https://rosconindia.in/"><img src="docs/assets/roscon-india-2026-logo.png" alt="ROSCon India 2026, Bengaluru" width="180"></a>
+</p>
+
 # Creating robots with the Arduino VENTUNO Q and ROS 2
 
 Hands-on workshop at [ROSCon India 2026](https://rosconindia.in/), presented by Arduino and Qualcomm Developer Relations: Wednesday 2 December 2026, 14:00–17:30, JN Tata Auditorium, IISc Bengaluru. [Session overview (PDF)](https://drive.google.com/file/d/1EdZmidR9OcRPYOWFnlLY1VjoRfJmmGNi/view).
@@ -90,4 +94,4 @@ App Lab 0.12.0; Arduino_RouterBridge_ROS 0.0.2; Ubuntu 24.04.5 arm64; ROS 2 Jazz
 
 ## Credits
 
-Based on Arduino's [VENTUNO Q ROS 2 tutorial](https://docs.arduino.cc/tutorials/ventuno-q/getting-started-ros2/). Site layout and turtlesim GIFs adapted from [unoq-ros2](https://github.com/salmanfarisvp/unoq-ros2). ROS is a trademark of Open Source Robotics Foundation; this project is not affiliated with Arduino or OSRF.
+Based on Arduino's [VENTUNO Q ROS 2 tutorial](https://docs.arduino.cc/tutorials/ventuno-q/getting-started-ros2/). Site layout and turtlesim GIFs adapted from [unoq-ros2](https://github.com/salmanfarisvp/unoq-ros2). ROS is a trademark of Open Source Robotics Foundation; this project is not affiliated with Arduino or OSRF. The ROSCon India 2026 logo belongs to [ROSCon India](https://rosconindia.in/) and is used to identify the event.

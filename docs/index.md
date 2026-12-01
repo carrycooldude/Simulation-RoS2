@@ -1,3 +1,7 @@
+<p align="center">
+  <a href="https://rosconindia.in/"><img src="assets/roscon-india-2026-logo.png" alt="ROSCon India 2026, Bengaluru" width="180"></a>
+</p>
+
 # Creating robots with the Arduino VENTUNO Q and ROS 2
 
 Hands-on workshop at **[ROSCon India 2026](https://rosconindia.in/)**, presented by Arduino and Qualcomm Developer Relations.
@@ -91,4 +95,4 @@ Everything is computed on the board. The laptop is where you type and watch.
 
 ---
 
-ROS is a trademark of Open Source Robotics Foundation. Arduino and VENTUNO are trademarks of Arduino S.r.l. This guide is community material and is not endorsed by either.
+ROS is a trademark of Open Source Robotics Foundation. Arduino and VENTUNO are trademarks of Arduino S.r.l. This guide is community material and is not endorsed by either. The ROSCon India 2026 logo belongs to [ROSCon India](https://rosconindia.in/) and is used to identify the event.

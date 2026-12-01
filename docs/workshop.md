@@ -1,3 +1,7 @@
+<p align="center">
+  <a href="https://rosconindia.in/"><img src="assets/roscon-india-2026-logo.png" alt="ROSCon India 2026, Bengaluru" width="180"></a>
+</p>
+
 # About the workshop
 
 **Creating robots with the Arduino VENTUNO Q and ROS 2**, a hands-on workshop at [ROSCon India 2026](https://rosconindia.in/), presented by Arduino and Qualcomm Developer Relations.
