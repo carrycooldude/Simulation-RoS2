@@ -1,0 +1,17 @@
+/* Colours for GitHub alert types that Material does not style by default. */
+.md-typeset .admonition.important,
+.md-typeset details.important {
+  border-color: #8957e5;
+}
+.md-typeset .important > .admonition-title,
+.md-typeset .important > summary {
+  background-color: rgba(137, 87, 229, 0.1);
+}
+.md-typeset .admonition.caution,
+.md-typeset details.caution {
+  border-color: #da3633;
+}
+.md-typeset .caution > .admonition-title,
+.md-typeset .caution > summary {
+  background-color: rgba(218, 54, 51, 0.1);
+}

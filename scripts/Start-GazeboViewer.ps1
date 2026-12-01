@@ -5,6 +5,8 @@ param(
     [Parameter(Mandatory = $true)]
     [string]$LaptopIp,
 
+    [string]$Partition = 'ventunoq_demo_ros2',
+
     [string]$GazeboProject = (Join-Path $env:USERPROFILE 'gz-harmonic-gui'),
     [string]$PixiExe = (Join-Path $env:USERPROFILE '.pixi\bin\pixi.exe')
 )
@@ -19,12 +21,12 @@ if (-not (Test-Path -LiteralPath (Join-Path $GazeboProject 'pixi.toml'))) {
 }
 
 Set-Location -LiteralPath $GazeboProject
-$env:GZ_PARTITION = 'ventunoq_demo_ros2'
+$env:GZ_PARTITION = $Partition
 $env:GZ_RELAY = $VentunoQIp
 $env:GZ_IP = $LaptopIp
 
 Write-Host "Gazebo GUI client on laptop $LaptopIp"
 Write-Host "Gazebo server relay on VENTUNO Q $VentunoQIp"
 Write-Host "Partition: $env:GZ_PARTITION"
-Write-Host "Starting the GUI client. Keep the VQ server running."
+Write-Host "Starting the GUI client. Keep the VENTUNO Q server running."
 & $PixiExe run gz sim -g

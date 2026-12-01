@@ -1,0 +1,99 @@
+site_name: ROS 2 on Arduino VENTUNO Q
+site_description: Hands-on ROS 2 workshop on the Arduino VENTUNO Q. One-command ROS 2 install, turtlesim in the browser, and a Gazebo rover gated by an Edge Impulse model, all headless over SSH.
+site_url: https://carrycooldude.github.io/Simulation-RoS2/
+repo_url: https://github.com/carrycooldude/Simulation-RoS2
+repo_name: carrycooldude/Simulation-RoS2
+edit_uri: edit/main/docs/
+# Pages are page.html, not page/index.html, so relative links and image paths
+# work the same on GitHub and on the site.
+use_directory_urls: false
+
+theme:
+  name: material
+  icon:
+    logo: material/robot-outline
+    repo: fontawesome/brands/github
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: teal
+      accent: teal
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: teal
+      accent: teal
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.sections
+    - navigation.footer
+    - navigation.top
+    - toc.follow
+    - search.highlight
+    - content.code.copy
+    - content.action.edit
+
+nav:
+  - Home: index.md
+  - About the workshop: workshop.md
+  - Participant guide:
+      - Before you begin: guide/before-you-begin.md
+      - "Step 0: Connect (headless)": guide/connect.md
+      - "Step 1: Install ROS 2": guide/install-ros2.md
+      - "Step 2: Turtlesim": guide/turtlesim.md
+      - "Step 3: App Lab sketch": guide/app-lab.md
+      - "Steps 4-10: Rover simulation": guide/simulation.md
+      - "Step 11: IO control over ROS 2": guide/routerbridge.md
+      - "Step 12: Wrap-up": guide/wrap-up.md
+  - Troubleshooting: troubleshooting.md
+  - Resources: resources.md
+
+# Only syntax that also renders on GitHub is used in docs/:
+# GitHub alerts (> [!NOTE]) via github-callouts, mermaid fences, task lists, tables.
+markdown_extensions:
+  - github-callouts
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tasklist:
+      custom_checkbox: true
+
+extra_css:
+  - assets/extra.css
+
+# Reached from Step 1 only, not listed in the side panel.
+not_in_nav: |
+  /manual-setup.md
+
+extra:
+  generator: false
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/carrycooldude/Simulation-RoS2
+
+copyright: >
+  Official workshop at <a href="https://rosconindia.in/">ROSCon India 2026</a>,
+  presented by <a href="https://www.arduino.cc/">Arduino</a> and <a href="https://www.qualcomm.com/">Qualcomm</a>.
+
+validation:
+  omitted_files: warn
+  absolute_links: warn
+  unrecognized_links: warn
+  anchors: warn

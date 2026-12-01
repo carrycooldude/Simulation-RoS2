@@ -1,5 +1,5 @@
 name: Simulation-RoS2
-description: This is a hands-on ROS 2 workshop with VENTUNO Q as a required part of the system. The board runs ROS 2 Jazzy on its Linux processor, controls a
+description: ROSCon India 2026 workshop App for the Arduino VENTUNO Q. The sketch subscribes to the ROS 2 topic /workshop/cmd_vel through the Arduino ROS bridge and drives the built-in LED (IO control over ROS 2).
 ports: []
 bricks: []
 icon: 😀
