@@ -59,22 +59,36 @@ Wherever this workbook shows <GROUP_ID>, type your group number (for example 7),
 
 Keep both computers on the same LAN. Guest Wi-Fi may block device-to-device traffic.
 
-Use these terminals:
-- Terminal A: VENTUNO Q shell, for simulation launch.
-- Terminal B: a second VENTUNO Q shell, for ROS checks and movement.
-- PowerShell: laptop commands only.
+### Laptop checklist
+The facilitator prepares these before the session. Check they are present; do not install anything during the workshop.
+- Windows PowerShell with the ssh command (built into Windows 10/11).
+- Arduino App Lab, able to connect to the VENTUNO Q.
+- Gazebo Harmonic (Gazebo Sim 8.x) in a Pixi project at %USERPROFILE%\gz-harmonic-gui, set up with the [official Gazebo Windows instructions](https://gazebosim.org/docs/harmonic/install_windows/).
+- Windows Firewall allows Gazebo on the workshop network. If Windows shows a firewall prompt when Gazebo starts, choose Allow for private networks.
+
+To find your laptop IP, run ipconfig in PowerShell and use the IPv4 Address of the adapter connected to the workshop network.
+
+### Terminals
+You will use three windows on the laptop:
+- Terminal A: a PowerShell window with an SSH session to the VENTUNO Q. Used only to start the simulation; it stays busy.
+- Terminal B: a second PowerShell window with its own SSH session to the VENTUNO Q. Used for all ROS checks and movement commands.
+- Laptop PowerShell: a third, plain PowerShell window (no SSH) for the Gazebo display.
+
+Each heading in this workbook names the window to use. Once a window shows a prompt like arduino@...$, you are on the VENTUNO Q and commands are Bash.
 
 PowerShell environment variables use $env:NAME. VQ Bash variables use export NAME=value. Do not mix command types.
 
 ## Step 0 — Connect to VENTUNO Q
 
-### LAPTOP — Windows PowerShell
+### Terminal A and Terminal B — open two PowerShell windows on the laptop
 
-Replace the username/address as provided by the instructor:
+In each window, connect to the board. Replace the username/address as provided by the instructor:
 
     ssh arduino@<VENTUNO_Q_IP>
 
-Type the board password. Characters may not appear as you type.
+The first time, SSH asks "Are you sure you want to continue connecting (yes/no)?". Type yes and press Enter. Then type the board password. Characters do not appear as you type.
+
+### VENTUNO Q — Terminal A
 
 Check the board:
 
@@ -83,6 +97,8 @@ Check the board:
     lsb_release -ds
 
 Expected: the instructor's hostname, aarch64, Ubuntu 24.04.
+
+The board IP for later steps is the address you used in the ssh command. If you connected by hostname, hostname -I prints it.
 
 ## Step 1 — Inspect Demo-RoS2 in App Lab
 
@@ -137,9 +153,7 @@ If the script exits or cannot load a model, stop and use TROUBLESHOOTING.md. Do 
 
 ## Step 4 — Display simulation on laptop
 
-Before the event, install Gazebo Harmonic for Windows using the official Gazebo instructions and create a Pixi project with Gazebo Sim 8.x.
-
-### LAPTOP — new Windows PowerShell window
+### Laptop PowerShell — the third window, not connected by SSH
 
     Set-Location "$env:USERPROFILE\gz-harmonic-gui"
 
@@ -155,7 +169,11 @@ Start the GUI client only:
 
 Expected: a window with the diff_drive world, ground, blue and green vehicles, and red training_obstacle. Confirm the simulation clock advances. The laptop window is the display; the server remains on VENTUNO Q.
 
-Optional: use scripts/Start-GazeboViewer.ps1 as described in its header.
+Optional shortcut: instead of the commands above, run the helper script from this repository folder:
+
+    .\scripts\Start-GazeboViewer.ps1 -VentunoQIp <VENTUNO_Q_IP> -LaptopIp <LAPTOP_IP> -Partition ventunoq_group<GROUP_ID>
+
+If PowerShell refuses to run scripts, prefix the command with: powershell -ExecutionPolicy Bypass -File
 
 ## Step 5 — Check ROS graph
 
@@ -213,7 +231,7 @@ First check the classification. Send a short command only when the top class is 
 
 The timeout stops publishing after three seconds. Exit code 124 is expected when timeout ends it. The safety controller caps speed and stops forwarding stale commands.
 
-### VENTUNO Q — Terminal C, or Terminal B after motion
+### VENTUNO Q — Terminal B
 
     timeout --signal=INT 5s ros2 topic echo --once /model/vehicle_blue/odometry
 
