@@ -20,17 +20,25 @@ fi
 export ROS_DOMAIN_ID="${ROS_DOMAIN_ID:-0}"
 export GZ_PARTITION="${GZ_PARTITION:-ventunoq_demo_ros2}"
 echo "Using ROS_DOMAIN_ID=$ROS_DOMAIN_ID GZ_PARTITION=$GZ_PARTITION"
+# Print the value after "src" in `ip route` output (its field position varies).
+route_src() { awk '{for (i = 1; i < NF; i++) if ($i == "src") { print $(i + 1); exit }}'; }
 # Advertise from the board LAN address and relay Gazebo discovery to the SSH client.
 if [[ -n "${SSH_CLIENT:-}" ]]; then
   GZ_REMOTE_HOST="${SSH_CLIENT%% *}"
-  if [[ "$GZ_REMOTE_HOST" != *:* ]]; then
-    export GZ_IP="${GZ_IP:-$(ip -4 route get "$GZ_REMOTE_HOST" 2>/dev/null | awk '{print $5; exit}')}"
+  if [[ "$GZ_REMOTE_HOST" == 127.* || "$GZ_REMOTE_HOST" == "::1" ]]; then
+    # SSH over USB (adb forward) arrives from localhost: the laptop's LAN IP is unknown.
+    [[ -n "${GZ_RELAY:-}" ]] || echo "WARNING: connected through localhost (USB?). Set GZ_RELAY=<LAPTOP_IP> for the Gazebo display." >&2
+  elif [[ "$GZ_REMOTE_HOST" != *:* ]]; then
+    export GZ_IP="${GZ_IP:-$(ip -4 route get "$GZ_REMOTE_HOST" 2>/dev/null | route_src)}"
     export GZ_RELAY="${GZ_RELAY:-$GZ_REMOTE_HOST}"
   fi
 fi
 if [[ -z "${GZ_IP:-}" ]]; then
-  export GZ_IP="$(ip -4 route show default | awk '{print $9; exit}')"
+  # Source address the board uses for its default route (no packet is sent).
+  DEFAULT_SRC="$(ip -4 route get 1.1.1.1 2>/dev/null | route_src || true)"
+  [[ -z "$DEFAULT_SRC" ]] || export GZ_IP="$DEFAULT_SRC"
 fi
+echo "Using GZ_IP=${GZ_IP:-unset} GZ_RELAY=${GZ_RELAY:-unset}"
 PROXY_NAME=ventunoq-arduino-ros-proxy
 PROXY_IMAGE=ventunoq/arduino-router-ros-proxy:jazzy
 ROUTER_GID="$(getent group arduino-router | cut -d: -f3)"
