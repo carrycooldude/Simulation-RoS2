@@ -1,9 +1,36 @@
 # Participant Workbook
 
 ## Goal
-See a simulated rover on the laptop, see Edge Impulse classify the scene on the VENTUNO Q, send a short ROS 2 velocity command, and observe that the rover moves only when the classifier reports a clear scene. Then verify the Arduino RouterBridge sketch path on the MCU.
+Install ROS 2 on the VENTUNO Q with a single script and drive the turtlesim turtle. Then see a simulated rover on the laptop, see Edge Impulse classify the scene on the VENTUNO Q, send a short ROS 2 velocity command, and observe that the rover moves only when the classifier reports a clear scene. Finally, verify the Arduino RouterBridge sketch path on the MCU.
 
-No physical arm, rover, or camera is needed. No ROS experience, AI coding assistant, or participant Edge Impulse login is needed. The instructor must provide a preconfigured VENTUNO Q and model.
+No physical arm, rover, or camera is needed. No ROS experience, AI coding assistant, or participant Edge Impulse login is needed. The board comes with the workshop simulation workspace and Edge Impulse model preloaded by the instructor.
+
+## What is in your kit
+
+| Item | Qty |
+|---|---|
+| Arduino VENTUNO Q | 1 |
+| Power adapter for the VENTUNO Q | 1 |
+
+You also need your own Windows laptop with the software in the [Laptop checklist](#laptop-checklist). To connect over USB instead of the network, you also need a USB-C data cable.
+
+## No display needed: everything runs over SSH
+
+There is **no monitor, keyboard, or mouse** for the VENTUNO Q in this workshop. You work on the board entirely from your laptop:
+
+- **SSH over the network (recommended):** the laptop and board are on the same Wi-Fi/Ethernet. This is required later for the Gazebo display.
+- **USB-C cable:** plug the board into the laptop and use ADB, either as a direct shell or as SSH carried over the USB cable. Use this if the network is not set up yet.
+
+Everything you type in a VENTUNO Q terminal is sent over that connection. Graphical programs run headless on the board; you watch results as ROS messages in the terminal (turtlesim) or in a Gazebo window drawn by the laptop (rover).
+
+## ROS 2 on VENTUNO Q is a standard install
+
+The VENTUNO Q runs Ubuntu 24.04 arm64, which is an officially supported platform for ROS 2 Jazzy. Setting up ROS 2 needs:
+
+- **One script** that installs the official ROS 2 packages with apt.
+- **No** cross-compiling, custom OS image, Docker container, or display.
+
+The script, Ubuntu/install_ros2_jazzy.sh, performs every step of Arduino's [Getting Started with ROS 2 on VENTUNO Q](https://docs.arduino.cc/tutorials/ventuno-q/getting-started-ros2/) tutorial for you and checks the result.
 
 ## System map
 
@@ -64,6 +91,7 @@ Keep both computers on the same LAN. Guest Wi-Fi may block device-to-device traf
 ### Laptop checklist
 The facilitator prepares these before the session. Check they are present; do not install anything during the workshop.
 - Windows PowerShell with the ssh command (built into Windows 10/11).
+- Only for the USB-C option: Android SDK Platform-Tools (adb), from the [official download page](https://developer.android.com/tools/releases/platform-tools), with adb on the PATH.
 - Arduino App Lab, able to connect to the VENTUNO Q.
 - Gazebo Harmonic (Gazebo Sim 8.x) in a Pixi project at %USERPROFILE%\gz-harmonic-gui, set up with the [official Gazebo Windows instructions](https://gazebosim.org/docs/harmonic/install_windows/).
 - Windows Firewall allows Gazebo on the workshop network. If Windows shows a firewall prompt when Gazebo starts, choose Allow for private networks.
@@ -80,17 +108,54 @@ Each heading in this workbook names the window to use. Once a window shows a pro
 
 PowerShell environment variables use $env:NAME. VQ Bash variables use export NAME=value. Do not mix command types.
 
-## Step 0 — Connect to VENTUNO Q
+## Step 0 — Connect to VENTUNO Q (headless)
 
-### Terminal A and Terminal B — open two PowerShell windows on the laptop
+Plug the power adapter into the VENTUNO Q and wait about a minute for it to boot. There is no screen: all access is from the laptop. Choose **one** of the two options below. You need two terminals on the board (Terminal A and Terminal B), so repeat the connection in a second PowerShell window.
 
-In each window, connect to the board. Replace the username/address as provided by the instructor:
+### Option A — SSH over Wi-Fi/Ethernet (recommended)
+
+#### Laptop PowerShell — do this in both Terminal A and Terminal B
+
+Replace the username/address as provided by the instructor:
 
 ```powershell
 ssh arduino@<VENTUNO_Q_IP>
 ```
 
+If the facilitator gives you a board name instead of an IP, use ssh arduino@<boardname>.local.
+
 The first time, SSH asks "Are you sure you want to continue connecting (yes/no)?". Type yes and press Enter. Then type the board password. Characters do not appear as you type.
+
+### Option B — over the USB-C cable
+
+Connect the VENTUNO Q to the laptop with a USB-C data cable.
+
+#### Laptop PowerShell
+
+Check that the laptop sees the board:
+
+```powershell
+adb devices
+```
+
+Expected: one line ending in device. If it says unauthorized or nothing is listed, see TROUBLESHOOTING.md.
+
+Then either open a direct shell on the board:
+
+```powershell
+adb shell
+```
+
+or carry SSH over the USB cable (gives the same login and prompt as Option A):
+
+```powershell
+adb forward tcp:2222 tcp:22
+ssh -p 2222 arduino@localhost
+```
+
+Run the ssh line in both Terminal A and Terminal B; the adb forward line is needed only once.
+
+The USB cable carries your terminal, but the board still needs a network: Step 1 downloads ROS 2 from the internet, and from Step 6 the Gazebo display needs the board and laptop on the same network. If the board is not on Wi-Fi yet, join it from the USB shell with sudo nmtui (Activate a connection, pick the workshop network), then note its address with hostname -I.
 
 ### VENTUNO Q — Terminal A
 
@@ -104,9 +169,142 @@ lsb_release -ds
 
 Expected: the instructor's hostname, aarch64, Ubuntu 24.04.
 
-The board IP for later steps is the address you used in the ssh command. If you connected by hostname, hostname -I prints it.
+The board IP for later steps is the address you used in the ssh command. If you connected by hostname or USB, hostname -I prints it.
 
-## Step 1 — Inspect Demo-RoS2 in App Lab
+## Step 1 — Set up ROS 2 with one script
+
+This is the whole ROS 2 installation: one script, run over SSH, no display. It follows Arduino's [Getting Started with ROS 2 on VENTUNO Q](https://docs.arduino.cc/tutorials/ventuno-q/getting-started-ros2/) tutorial step by step.
+
+### VENTUNO Q — Terminal A
+
+Get the workshop files (downloads them the first time, updates them otherwise). If git is not found, run sudo apt install -y git first:
+
+```bash
+if [ -d ~/Simulation-RoS2 ]; then git -C ~/Simulation-RoS2 pull --ff-only; else git clone https://github.com/carrycooldude/Simulation-RoS2.git ~/Simulation-RoS2; fi
+```
+
+Run the installer:
+
+```bash
+bash ~/Simulation-RoS2/Ubuntu/install_ros2_jazzy.sh
+```
+
+Type the board password once when sudo asks. Then leave it running: the script needs no further input. It needs internet on the board and can take several minutes, depending on the network. The facilitator will tell you how long it took in rehearsal.
+
+The script prints eight numbered stages. Each matches a section of the Arduino tutorial:
+
+| Stage | What it does | Arduino tutorial section |
+|---|---|---|
+| 1/8 | Checks the board is arm64 Ubuntu 24.04 and online | Software Requirements |
+| 2/8 | apt update and upgrade (repairs the known qcom-adreno-common1 error automatically) | Setting Up the System, Troubleshooting |
+| 3/8 | Sets the ALSA audio packages to the Ubuntu 24.04 version and holds them | Aligning the ALSA Packages |
+| 4/8 | Makes sure the locale is UTF-8 | Installing ROS 2 Jazzy |
+| 5/8 | Adds the official ROS 2 apt repository and key | Installing ROS 2 Jazzy |
+| 6/8 | Installs ros-jazzy-desktop, turtlesim, colcon, and rosdep | Installing ROS 2 Jazzy, Installing Turtlesim, Installing Colcon |
+| 7/8 | Adds source /opt/ros/jazzy/setup.bash to ~/.bashrc | Making the Environment Persistent |
+| 8/8 | Runs the talker/listener demo to prove ROS 2 works | Verifying the Installation |
+
+Expected ending:
+
+```text
+ROS 2 Jazzy is installed and working on <your board name>.
+```
+
+If it stops with ERROR, read the message: it says what to fix. Then run the same command again; finished stages are skipped. The full log is in ~/ros2_install.log.
+
+Load ROS 2 into this terminal and check it:
+
+```bash
+source ~/.bashrc
+printenv ROS_DISTRO
+```
+
+Expected: jazzy. Run source ~/.bashrc in Terminal B as well. New terminals load ROS 2 automatically from now on.
+
+## Step 2 — Run turtlesim over SSH
+
+turtlesim is ROS 2's classic first example: a turtle on a 2D canvas that moves when you publish velocity commands. Normally it opens a window. Here the board has no display, so we run it headless and watch the turtle through its ROS topics instead.
+
+### VENTUNO Q — Terminal A
+
+```bash
+export ROS_DOMAIN_ID=<GROUP_ID>
+export QT_QPA_PLATFORM=offscreen
+ros2 run turtlesim turtlesim_node
+```
+
+QT_QPA_PLATFORM=offscreen tells the turtlesim window to draw into memory instead of a screen. Without it, turtlesim fails over SSH because there is no display to open.
+
+Expected:
+
+```text
+[INFO] [turtlesim]: Starting turtlesim with node name /turtlesim
+[INFO] [turtlesim]: Spawning turtle [turtle1] at x=[5.544445], y=[5.544445], theta=[0.000000]
+```
+
+Leave it running.
+
+### VENTUNO Q — Terminal B
+
+Use the same group number:
+
+```bash
+export ROS_DOMAIN_ID=<GROUP_ID>
+```
+
+1. See the ROS graph:
+
+    ```bash
+    ros2 node list
+    ros2 topic list
+    ```
+
+    Expected: /turtlesim, and topics including /turtle1/cmd_vel and /turtle1/pose.
+
+2. Read where the turtle is:
+
+    ```bash
+    ros2 topic echo --once /turtle1/pose
+    ```
+
+    Expected: x and y about 5.54, theta 0.0.
+
+3. Drive the turtle in a circle for three seconds:
+
+    ```bash
+    timeout --signal=INT 3s ros2 topic pub --rate 1 /turtle1/cmd_vel geometry_msgs/msg/Twist "{linear: {x: 2.0}, angular: {z: 1.8}}"
+    ```
+
+    Exit code 124 is expected when timeout stops the publisher.
+
+4. Read the pose again with the command from item 2. x, y, and theta have changed: the turtle moved, even though nobody can see it.
+
+5. Put the turtle back with a ROS service call, then confirm the pose is about 5.54, 5.54 again:
+
+    ```bash
+    ros2 service call /reset std_srvs/srv/Empty {}
+    ros2 topic echo --once /turtle1/pose
+    ```
+
+6. Optional: let the built-in demo drive a square for 20 seconds, then read the pose again with the command from item 2:
+
+    ```bash
+    timeout --signal=INT 20s ros2 run turtlesim draw_square
+    ```
+
+7. See what the node offers:
+
+    ```bash
+    ros2 node info /turtlesim
+    ```
+
+    It subscribes to /turtle1/cmd_vel (geometry_msgs/msg/Twist) and publishes /turtle1/pose. You will use the same Twist message to drive the simulated rover in Step 9.
+
+Stop turtlesim with Ctrl+C in Terminal A before continuing; Terminal A is needed for the rover simulation.
+
+Optional, only if you want to see the turtle window: use an SSH client with a built-in X server (for example MobaXterm) with X11 forwarding enabled, and start turtlesim without the QT_QPA_PLATFORM line. This depends on the board's SSH settings and is not needed for the workshop.
+
+## Step 3 — Inspect Demo-RoS2 in App Lab
 
 Open Arduino App Lab, connect to the VENTUNO Q, and open Demo-RoS2.
 
@@ -122,7 +320,7 @@ If you see a file named vision_to_cmd_vel.py in the App Lab project, ignore it; 
 
 If not asked to upload the sketch, leave the prepared board image unchanged and continue.
 
-## Step 2 — Source ROS 2 on the VQ
+## Step 4 — Source ROS 2 on the VQ
 
 ### VENTUNO Q — Terminal A
 
@@ -145,7 +343,7 @@ Expected: both confirmation lines. If either file is missing, ask the instructor
 
 ROS_LOCALHOST_ONLY may print a deprecation warning. ROS_DOMAIN_ID is for ROS discovery; GZ_PARTITION is for Gazebo Transport. They are separate, and both must match in every terminal of your group. If two groups use the same values, one group's commands can move the other group's rover.
 
-## Step 3 — Start Gazebo simulation on VENTUNO Q
+## Step 5 — Start Gazebo simulation on VENTUNO Q
 
 The prepared board image includes ~/run_ventunoq_sim.sh. It starts headless Gazebo, ROS-Gazebo bridges, simulated camera, Edge Impulse node, and safety controller.
 
@@ -163,7 +361,7 @@ Expected logs: diff_drive world loaded; camera bridge active; Edge Impulse model
 
 If the script exits or cannot load a model, stop and use TROUBLESHOOTING.md. Do not repair packages during the workshop.
 
-## Step 4 — Display simulation on laptop
+## Step 6 — Display simulation on laptop
 
 ### Laptop PowerShell — the third window, not connected by SSH
 
@@ -195,7 +393,7 @@ Optional shortcut, only if the facilitator copied this repository to your laptop
 
 If PowerShell refuses to run scripts, prefix the command with: powershell -ExecutionPolicy Bypass -File
 
-## Step 5 — Check ROS graph
+## Step 7 — Check ROS graph
 
 ### VENTUNO Q — Terminal B
 
@@ -226,7 +424,7 @@ Expected includes:
 - /arduino/cmd_vel
 - /model/vehicle_blue/cmd_vel
 - /model/vehicle_blue/odometry
-- /workshop/cmd_vel (only once the App Lab sketch is running and the proxy has registered it; it may be missing until Step 9)
+- /workshop/cmd_vel (only once the App Lab sketch is running and the proxy has registered it; it may be missing until Step 11)
 
 Inspect the controller:
 
@@ -242,7 +440,7 @@ That is the rover movement path. The controller limits motion to 0.25 m/s and 0.
 - clear scores at least 0.55 (if neither clear nor obstacle reaches 0.55, the state is unknown and motion is blocked);
 - the command itself is less than 0.6 seconds old.
 
-## Step 6 — Read classification
+## Step 8 — Read classification
 
 ### VENTUNO Q — Terminal B
 
@@ -256,7 +454,7 @@ When the simulation starts, the red training_obstacle is in the rover camera's v
 
 If no message arrives, check the simulation clock, camera topic, and detector log.
 
-## Step 7 — Clear the path and move the simulated rover
+## Step 9 — Clear the path and move the simulated rover
 
 All commands in this step run in **VENTUNO Q — Terminal B**.
 
@@ -298,13 +496,13 @@ All commands in this step run in **VENTUNO Q — Terminal B**.
     ros2 topic pub --once /arduino/cmd_vel geometry_msgs/msg/Twist "{linear: {x: 0.0}, angular: {z: 0.0}}"
     ```
 
-Optional: turn slowly, only while classification is clear. Turning changes what the camera sees, so reset the rover afterwards as shown in Step 8.
+Optional: turn slowly, only while classification is clear. Turning changes what the camera sees, so reset the rover afterwards as shown in Step 10.
 
 ```bash
 timeout --signal=INT 2s ros2 topic pub --rate 10 /arduino/cmd_vel geometry_msgs/msg/Twist "{linear: {x: 0.0}, angular: {z: 0.25}}"
 ```
 
-## Step 8 — Prove obstacle gating
+## Step 10 — Prove obstacle gating
 
 ### VENTUNO Q — Terminal B
 
@@ -328,13 +526,13 @@ timeout --signal=INT 2s ros2 topic pub --rate 10 /arduino/cmd_vel geometry_msgs/
     timeout --signal=INT 6s ros2 topic echo --once /edgeimpulse_detector/classification
     ```
 
-4. Record odometry x, send the same short drive command from Step 7 item 4, then record odometry x again. The rover should not advance; x should stay the same apart from tiny numerical drift.
+4. Record odometry x, send the same short drive command from Step 9 item 4, then record odometry x again. The rover should not advance; x should stay the same apart from tiny numerical drift.
 
-5. Move the obstacle away again (Step 7 item 1), wait for clear, and repeat the drive. The rover moves again. The only thing that changed is what the camera sees.
+5. Move the obstacle away again (Step 9 item 1), wait for clear, and repeat the drive. The rover moves again. The only thing that changed is what the camera sees.
 
 This is a simulated teaching example, not a certified safety system.
 
-## Step 9 — Verify Arduino RouterBridge sketch
+## Step 11 — Verify Arduino RouterBridge sketch
 
 This verifies a separate path from the Gazebo motion topic.
 
@@ -365,9 +563,9 @@ timeout --signal=INT 3s ros2 topic pub --rate 10 /workshop/cmd_vel geometry_msgs
 
 The built-in LED should turn on while commands are fresh and nonzero, then turn off after the publisher stops or the sketch timeout expires. This verifies App Lab sketch + Arduino_RouterBridge_ROS + RouterBridge proxy.
 
-The rover in Gazebo does not move during this step: the sketch listens on /workshop/cmd_vel, while the safety controller listens on /arduino/cmd_vel. The gated movement in Steps 7 and 8 is ROS to the VQ safety controller.
+The rover in Gazebo does not move during this step: the sketch listens on /workshop/cmd_vel, while the safety controller listens on /arduino/cmd_vel. The gated movement in Steps 9 and 10 is ROS to the VQ safety controller.
 
-## Step 10 — Stop
+## Step 12 — Stop
 
 1. In Terminal B, send an explicit stop:
 

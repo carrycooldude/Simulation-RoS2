@@ -69,7 +69,7 @@ ros2 topic info /model/vehicle_blue/cmd_vel --verbose
 Motion input is /arduino/cmd_vel, not /workshop/cmd_vel. The classifier must currently report clear, the controller must run, and the world must be unpaused. Compare odometry before and after a short command.
 
 ## Classification says obstacle
-This is the intended gate. Move training_obstacle using WORKSHOP.md Step 7 item 1, wait for a fresh clear result (clear at least 0.55), then try a short command. If the rover was driven or turned several times, reset it with Step 8 item 1 first.
+This is the intended gate. Move training_obstacle using WORKSHOP.md Step 9 item 1, wait for a fresh clear result (clear at least 0.55), then try a short command. If the rover was driven or turned several times, reset it with Step 10 item 1 first.
 
 ## App Lab starts the wrong Python node
 Stop the App Lab app. The current Demo-RoS2 project contains legacy vision_to_cmd_vel.py expecting /edgeimpulse_detector/detections. The verified graph uses /edgeimpulse_detector/classification and /ventunoq_classification_drive. Use the organizer's cleaned App Lab copy. App Lab Run does not start Gazebo GUI.
