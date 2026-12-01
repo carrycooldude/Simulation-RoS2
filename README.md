@@ -46,8 +46,8 @@ App Lab 0.12.0; Arduino_RouterBridge_ROS 0.0.2; Ubuntu 24.04.5 arm64; ROS 2 Jazz
 
 Windows Gazebo support is experimental. Use matching Gazebo major versions and rehearse on the venue network.
 
-## Fix before public distribution
-The Demo-RoS2 App Lab project also contains a legacy vision_to_cmd_vel.py expecting /edgeimpulse_detector/detections. The verified demo uses /edgeimpulse_detector/classification and /ventunoq_classification_drive. Do not launch the legacy file for this workshop. Prepare a clean App Lab copy and review its Python entrypoint before clicking Run.
+## App Lab project notes (organizers)
+The Demo-RoS2 App Lab project also contains a legacy vision_to_cmd_vel.py expecting /edgeimpulse_detector/detections. The verified demo uses /edgeimpulse_detector/classification and /ventunoq_classification_drive. Do not launch the legacy file for this workshop. Preload each board with a clean App Lab copy whose Python entrypoint has been reviewed (see PREP_CHECKLIST.md).
 
 App Lab Run launches the App Lab app on the board. It does not start the Gazebo GUI on Windows. The Gazebo server launcher runs on the VENTUNO Q; the GUI launcher runs on the laptop.
 

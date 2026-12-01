@@ -323,6 +323,12 @@ The rover in Gazebo does not move during this step: the sketch listens on /works
 3. Press Ctrl+C in the VQ launch terminal.
 4. Leave the proxy in the state specified by the instructor.
 
+## What ran where, and what we did not prove
+
+- The Gazebo server, ROS 2 graph, Edge Impulse model, and safety controller all ran on the VENTUNO Q Linux processor. The laptop only drew the picture.
+- The MCU ran the sketch and showed received /workshop/cmd_vel messages with its LED.
+- The detector log shows that the model loaded and produced results on the VENTUNO Q. It does not show which hardware executed the model. A .eim export can run on the CPU, and nothing in today's logs reports NPU use. To claim NPU acceleration you would need an NPU-capable export and runtime, plus a measurement such as inference time or NPU utilisation compared with a CPU-only run.
+
 ## You have completed the lab when
 
 - Gazebo is visible on the laptop and its clock advances.
