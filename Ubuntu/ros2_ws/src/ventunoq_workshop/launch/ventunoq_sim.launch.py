@@ -52,7 +52,7 @@ def generate_launch_description():
         name='ventunoq_classification_drive',
         parameters=[{
             'classification_topic': '/edgeimpulse_detector/classification',
-            'command_topic': '/workshop/cmd_vel',
+            'command_topic': '/arduino/cmd_vel',
             'cmd_vel_topic': '/model/vehicle_blue/cmd_vel',
             'obstacle_class': 'obstacle',
             'clear_class': 'clear',

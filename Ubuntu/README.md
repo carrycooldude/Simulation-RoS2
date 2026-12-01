@@ -13,7 +13,7 @@ This directory contains the Ubuntu-side files copied from the workshop VENTUNO Q
 
 The Edge Impulse ROS package's actual name is edgeimpulse_ros; this workspace does not contain a package named edgeimpulse_router_ros.
 
-The active controller listens on /workshop/cmd_vel and /edgeimpulse_detector/classification, then publishes /model/vehicle_blue/cmd_vel. It forwards fresh, speed-limited commands only when the latest class is clear. The separate RouterBridge exercise sends /workshop/cmd_vel through the Linux proxy to the MCU LED; that path does not drive the simulated vehicle.
+The active controller listens on /arduino/cmd_vel and /edgeimpulse_detector/classification, then publishes /model/vehicle_blue/cmd_vel. It forwards fresh, speed-limited commands only when the latest class is clear. The separate RouterBridge exercise sends /workshop/cmd_vel through the Linux proxy to the MCU LED; that path does not drive the simulated vehicle.
 
 ## Ubuntu 24.04 APT dependencies
 

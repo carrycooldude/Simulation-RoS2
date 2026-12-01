@@ -13,7 +13,7 @@ class ClassificationDrive(Node):
     def __init__(self):
         super().__init__('ventunoq_classification_drive')
         self.declare_parameter('classification_topic', '/edgeimpulse_detector/classification')
-        self.declare_parameter('command_topic', '/workshop/cmd_vel')
+        self.declare_parameter('command_topic', '/arduino/cmd_vel')
         self.declare_parameter('cmd_vel_topic', '/model/vehicle_blue/cmd_vel')
         self.declare_parameter('obstacle_class', 'obstacle')
         self.declare_parameter('clear_class', 'clear')
