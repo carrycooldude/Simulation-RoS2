@@ -97,4 +97,4 @@ App Lab 0.12.0; Arduino_RouterBridge_ROS 0.0.2; Ubuntu 24.04.5 arm64; ROS 2 Jazz
 
 ## Credits
 
-Based on Arduino's [VENTUNO Q ROS 2 tutorial](https://docs.arduino.cc/tutorials/ventuno-q/getting-started-ros2/). Site layout and turtlesim GIFs adapted from [unoq-ros2](https://github.com/salmanfarisvp/unoq-ros2).
+Based on Arduino's [VENTUNO Q ROS 2 tutorial](https://docs.arduino.cc/tutorials/ventuno-q/getting-started-ros2/).
