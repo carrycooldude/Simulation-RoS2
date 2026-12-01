@@ -4,9 +4,9 @@
 
 # Creating robots with the Arduino VENTUNO Q and ROS 2
 
-Hands-on workshop at [ROSCon India 2026](https://rosconindia.in/), presented by Arduino and Qualcomm Developer Relations: Wednesday 2 December 2026, 14:00–17:30, JN Tata Auditorium, IISc Bengaluru. [Session overview (PDF)](https://drive.google.com/file/d/1EdZmidR9OcRPYOWFnlLY1VjoRfJmmGNi/view).
+Hands-on workshop at [ROSCon India 2026](https://rosconindia.in/), presented by [Arduino](https://www.arduino.cc/) and [Qualcomm](https://www.qualcomm.com/): Wednesday 2 December 2026, 14:00–17:30, JN Tata Auditorium, IISc Bengaluru. [Session overview (PDF)](https://drive.google.com/file/d/1EdZmidR9OcRPYOWFnlLY1VjoRfJmmGNi/view).
 
-Build a small robot application on the VENTUNO Q: ROS 2 on the board, a Gazebo rover whose camera is classified by an on-board Edge Impulse model, a safety controller that only drives when the path is clear, and ROS 2 messages to the board's microcontroller through the Arduino ROS bridge library.
+Build a robot application on the VENTUNO Q: ROS 2 on the board, a Gazebo rover whose camera is classified by an on-board Edge Impulse model, a safety controller that only drives when the path is clear, and GPIO control of the board's microcontroller over ROS 2 through the Arduino ROS bridge library.
 
 **Workshop site: https://carrycooldude.github.io/Simulation-RoS2/**
 
@@ -18,7 +18,7 @@ Over SSH on the board:
 curl -fsSL https://raw.githubusercontent.com/carrycooldude/Simulation-RoS2/main/Ubuntu/install_ros2_jazzy.sh | bash
 ```
 
-What it does, in nine stages (following Arduino's [Getting Started with ROS 2 on VENTUNO Q](https://docs.arduino.cc/tutorials/ventuno-q/getting-started-ros2/)): checks the board, updates the system, fixes the audio libraries ROS 2 depends on, sets a UTF-8 locale, adds the ROS 2 package source, installs ROS 2 Jazzy with turtlesim and build tools, loads ROS 2 in every new terminal, adds a browser display for GUI apps at `http://<board-ip>:6080`, and tests the install with a talker/listener. Details: [Step 1: Install ROS 2](docs/guide/install-ros2.md).
+What it does, in nine stages (following Arduino's [Getting Started with ROS 2 on VENTUNO Q](https://docs.arduino.cc/tutorials/ventuno-q/getting-started-ros2/)): checks the board, checks internet access and updates the system, fixes the audio libraries ROS 2 depends on, sets a UTF-8 locale, adds the ROS 2 package source, installs ROS 2 Jazzy with turtlesim and build tools, loads ROS 2 in every new terminal, adds a browser display for GUI apps at `http://<board-ip>:6080`, and tests the install with a talker/listener. Details: [Step 1: Install ROS 2](docs/guide/install-ros2.md).
 
 ## Kit
 
@@ -26,6 +26,7 @@ What it does, in nine stages (following Arduino's [Getting Started with ROS 2 on
 |---|---|
 | Arduino VENTUNO Q | 1 |
 | Power adapter for the VENTUNO Q | 1 |
+| Camera | Optional (Gazebo provides a simulated camera) |
 
 Plus a Windows laptop; see [Before you begin](docs/guide/before-you-begin.md).
 
@@ -39,9 +40,9 @@ Plus a Windows laptop; see [Before you begin](docs/guide/before-you-begin.md).
 | [Manual setup](docs/manual-setup.md) | The installer's commands, typed by hand |
 | [Troubleshooting](docs/troubleshooting.md) | Known problems and fixes |
 | [Resources](docs/resources.md) | Reference guide, ROS 2 cheat sheet, further reading |
-| [Prep checklist](docs/organizers/prep-checklist.md) · [Facilitator guide](docs/organizers/facilitator-guide.md) | For organizers |
+| [Prep checklist](organizers/prep-checklist.md) · [Facilitator guide](organizers/facilitator-guide.md) | For organizers (on GitHub only, not on the site) |
 
-The same Markdown files in `docs/` are published to the workshop site by GitHub Actions (`mkdocs build --strict`), so they read the same on GitHub and on the site.
+The Markdown files in `docs/` are published to the workshop site by GitHub Actions (`mkdocs build --strict`), so they read the same on GitHub and on the site.
 
 ## Architecture
 
@@ -75,6 +76,7 @@ Two exported Linux ARM64 `.eim` variants are in `models/`. The organizer must pi
 | Path | What it is |
 |---|---|
 | `docs/` | Workshop site and participant guide (MkDocs Material) |
+| `organizers/` | Prep checklist and facilitator guide (GitHub only) |
 | `Ubuntu/install_ros2_jazzy.sh` | One-command ROS 2 Jazzy install, browser display, self-test |
 | `Ubuntu/run_ventunoq_sim.sh` | Starts Gazebo, bridges, detector, controller, and the RouterBridge proxy |
 | `Ubuntu/ros2_ws/src/` | ROS 2 workspace sources |
@@ -84,7 +86,7 @@ Two exported Linux ARM64 `.eim` variants are in `models/`. The organizer must pi
 
 ## Organizer notes
 
-- The Demo-RoS2 App Lab project contains a legacy `vision_to_cmd_vel.py` expecting `/edgeimpulse_detector/detections`. Do not launch it. Preload each board with a clean App Lab copy whose Python entrypoint has been reviewed (see the [prep checklist](docs/organizers/prep-checklist.md)).
+- The Demo-RoS2 App Lab project contains a legacy `vision_to_cmd_vel.py` expecting `/edgeimpulse_detector/detections`. Do not launch it. Preload each board with a clean App Lab copy whose Python entrypoint has been reviewed (see the [prep checklist](organizers/prep-checklist.md)).
 - App Lab **Run** launches the App Lab app on the board. It does not start the Gazebo GUI on Windows.
 - `Ubuntu/setup_ventunoq_ros_gazebo.sh` is the provisioning script captured from the prepared board. It contains an older controller generator that can overwrite the current source, and the Docker build context for a new RouterBridge proxy image was not in the archive. Review both before treating a fresh-board setup as one-command reproducible.
 

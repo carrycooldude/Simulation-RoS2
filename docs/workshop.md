@@ -4,7 +4,7 @@
 
 # About the workshop
 
-**Creating robots with the Arduino VENTUNO Q and ROS 2**, a hands-on workshop at [ROSCon India 2026](https://rosconindia.in/), presented by Arduino and Qualcomm Developer Relations.
+**Creating robots with the Arduino VENTUNO Q and ROS 2**, a hands-on workshop at [ROSCon India 2026](https://rosconindia.in/), presented by [Arduino](https://www.arduino.cc/) and [Qualcomm](https://www.qualcomm.com/).
 
 ## The event
 
@@ -14,11 +14,11 @@ ROSCon India 2026 is the fourth edition of the conference for the ROS community 
 
 | | |
 |---|---|
-| Date | Wednesday 2 December 2026, afternoon session 14:00–17:30 |
+| Date | Wednesday 2 December 2026, 14:00–17:30 |
 | Venue | JN Tata Auditorium, IISc Bengaluru |
 | Length | Three and a half hours |
-| Presented by | Arduino / Qualcomm Developer Relations |
-| Format | Hands-on: boards are provided and shared in small groups; you work from your own laptop |
+| Presented by | [Arduino](https://www.arduino.cc/) and [Qualcomm](https://www.qualcomm.com/) |
+| Format | A presentation, then hands-on: boards are provided and shared in small groups; you work from your own laptop |
 | Flyer | [Session overview (PDF)](https://drive.google.com/file/d/1EdZmidR9OcRPYOWFnlLY1VjoRfJmmGNi/view) |
 
 ## What the session covers
@@ -30,13 +30,16 @@ ROSCon India 2026 is the fourth edition of the conference for the ROS community 
 
 ## Schedule
 
-| Part | Guide | About |
-|---|---|---|
-| 1. Set up: connect, install ROS 2, turtlesim | [Steps 0–2](guide/connect.md) | 60 min |
-| 2. Arduino App Lab: the microcontroller sketch | [Step 3](guide/app-lab.md) | 15 min |
-| 3. Simulation and Edge AI: Gazebo rover, classifier, safety gate | [Steps 4–10](guide/simulation.md) | 75 min |
-| 4. ROS 2 to the microcontroller with the Arduino ROS bridge | [Step 11](guide/routerbridge.md) | 30 min |
-| 5. Wrap-up and questions | [Step 12](guide/wrap-up.md) | 30 min |
+Three and a half hours: a presentation first, then the hands-on session.
+
+| Part | What happens | Guide | Time |
+|---|---|---|---|
+| 1. Presentation | The VENTUNO Q, ROS 2, Edge AI with Edge Impulse, and the Arduino ROS bridge | | 14:00–14:30 |
+| 2. Set up | Connect to the board, install ROS 2, try turtlesim | [Steps 0–2](guide/connect.md) | 14:30–15:15 |
+| 3. Arduino App Lab | The sketch that runs on the microcontroller | [Step 3](guide/app-lab.md) | 15:15–15:30 |
+| 4. Simulation and Edge AI | Gazebo rover, Edge Impulse classifier, safety gate | [Steps 4–10](guide/simulation.md) | 15:30–16:40 |
+| 5. ROS 2 to the microcontroller | GPIO control over ROS 2 with the Arduino ROS bridge | [Step 11](guide/routerbridge.md) | 16:40–17:05 |
+| 6. Wrap-up | Review what ran where, questions | [Step 12](guide/wrap-up.md) | 17:05–17:30 |
 
 Times are approximate; the ROS 2 install time depends on the venue network.
 
@@ -54,6 +57,9 @@ Times are approximate; the ROS 2 install time depends on the venue network.
 |---|---|
 | Arduino VENTUNO Q | 1 |
 | Power adapter for the VENTUNO Q | 1 |
+| Camera | Optional |
+
+A camera is optional: the Gazebo simulation provides the rover's camera images.
 
 ## What you will learn
 
@@ -61,14 +67,14 @@ Times are approximate; the ROS 2 install time depends on the venue network.
 - Installing ROS 2 Jazzy on the board and using the core tools: nodes, topics, services.
 - Running a Gazebo simulation on the board and viewing it from your laptop.
 - Using an Edge Impulse model inside ROS 2, and gating robot motion on its result.
-- Driving a microcontroller from ROS 2 with the Arduino ROS bridge library, instead of micro-ROS.
+- Controlling the microcontroller's GPIO from ROS 2 with the Arduino ROS bridge library, instead of micro-ROS.
 
 ## Who is running it
 
 | | |
 |---|---|
-| **Shivay Lamba** | Lead Engineer, Developer Relations, Qualcomm Technologies, India |
-| **Kartikey Rawat** | Senior Engineer, Developer Relations, Qualcomm Technologies, India |
+| **Shivay Lamba** | Qualcomm |
+| **Kartikey Rawat** | Qualcomm |
 
 ## Software stack
 

@@ -10,7 +10,7 @@ The participant guide now lives in [`docs/`](docs/index.md) and is published as 
 | Step 2 | [Turtlesim over SSH, in the browser](docs/guide/turtlesim.md) |
 | Step 3 | [Inspect the App Lab sketch](docs/guide/app-lab.md) |
 | Steps 4–10 | [Gazebo rover, Edge Impulse, safety gate](docs/guide/simulation.md) |
-| Step 11 | [ROS 2 to the microcontroller with RouterBridge](docs/guide/routerbridge.md) |
+| Step 11 | [GPIO control over ROS 2](docs/guide/routerbridge.md) |
 | Step 12 | [Stop and wrap up](docs/guide/wrap-up.md) |
 
 Problems: [Troubleshooting](docs/troubleshooting.md). Further reading: [Resources](docs/resources.md).

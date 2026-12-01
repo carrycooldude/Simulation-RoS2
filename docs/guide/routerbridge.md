@@ -1,12 +1,12 @@
-# Step 11: ROS 2 to the microcontroller with RouterBridge
+# Step 11: GPIO control over ROS 2
 
-This verifies a path that is separate from the Gazebo rover: a ROS 2 topic on the Linux side reaches the Arduino sketch running on the MCU, which lights the built-in LED.
+Control a GPIO pin of the board's microcontroller (MCU) from ROS 2. A ROS 2 topic on the Linux side reaches the Arduino sketch on the MCU through the Arduino ROS bridge, and the sketch drives a GPIO output: the built-in LED, so you can see it. This path is separate from the Gazebo rover.
 
 ```mermaid
 flowchart LR
   PUB["ros2 topic pub<br/>/workshop/cmd_vel"] --> PX["arduino_router_ros proxy<br/>(Linux, Docker)"]
   PX -- "Arduino Router RPC" --> SK["sketch.ino on the MCU<br/>Arduino_RouterBridge_ROS"]
-  SK --> LED["Built-in LED"]
+  SK --> LED["GPIO output<br/>(built-in LED)"]
 ```
 
 ## Run the sketch
@@ -20,7 +20,7 @@ VENTUNO Q Arduino ROS drive subscriber ready
 
 If it keeps printing `Waiting for the ROS 2 proxy`, the proxy container is not running; tell the facilitator.
 
-## Check the proxy and light the LED
+## Check the proxy and drive the GPIO
 
 ### VENTUNO Q, Terminal B
 
