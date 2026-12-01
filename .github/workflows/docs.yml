@@ -21,7 +21,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: ShellCheck board scripts
-        run: shellcheck -S warning Ubuntu/install_ros2_jazzy.sh Ubuntu/run_ventunoq_sim.sh
+        run: shellcheck -S warning Ubuntu/install_ros2_jazzy.sh Ubuntu/setup_workshop.sh Ubuntu/run_ventunoq_sim.sh
 
   build:
     runs-on: ubuntu-latest

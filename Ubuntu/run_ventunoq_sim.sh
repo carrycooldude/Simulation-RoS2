@@ -41,30 +41,42 @@ fi
 echo "Using GZ_IP=${GZ_IP:-unset} GZ_RELAY=${GZ_RELAY:-unset}"
 PROXY_NAME=ventunoq-arduino-ros-proxy
 PROXY_IMAGE=ventunoq/arduino-router-ros-proxy:jazzy
-ROUTER_GID="$(getent group arduino-router | cut -d: -f3)"
-if ! docker image inspect "$PROXY_IMAGE" >/dev/null 2>&1; then
-  docker build --network=host -f "$HOME/ros2_ws/docker/arduino-router-proxy.Dockerfile" \
-    -t "$PROXY_IMAGE" "$HOME/ros2_ws/docker"
+ROUTER_GID="$(getent group arduino-router | cut -d: -f3 || true)"
+DOCKERFILE="$HOME/ros2_ws/docker/arduino-router-proxy.Dockerfile"
+if ! docker image inspect "$PROXY_IMAGE" >/dev/null 2>&1 && [[ -f "$DOCKERFILE" ]]; then
+  docker build --network=host -f "$DOCKERFILE" -t "$PROXY_IMAGE" "$HOME/ros2_ws/docker"
 fi
-# Recreate the proxy if it was created for a different ROS domain.
-if docker container ls -a --format '{{.Names}}' | grep -qx "$PROXY_NAME"; then
-  PROXY_DOMAIN="$(docker inspect -f '{{range .Config.Env}}{{println .}}{{end}}' "$PROXY_NAME" | sed -n 's/^ROS_DOMAIN_ID=//p')"
-  if [[ "$PROXY_DOMAIN" != "$ROS_DOMAIN_ID" ]]; then
-    echo "Recreating $PROXY_NAME for ROS_DOMAIN_ID=$ROS_DOMAIN_ID (was ${PROXY_DOMAIN:-unset})"
-    docker rm -f "$PROXY_NAME" >/dev/null
-  fi
-fi
-if ! docker ps --format '{{.Names}}' | grep -qx "$PROXY_NAME"; then
+if docker image inspect "$PROXY_IMAGE" >/dev/null 2>&1; then
+  # Prepared boards: run the RouterBridge proxy in its Docker container.
+  # Recreate the proxy if it was created for a different ROS domain.
   if docker container ls -a --format '{{.Names}}' | grep -qx "$PROXY_NAME"; then
-    docker start "$PROXY_NAME" >/dev/null
-  else
-    docker run -d --name "$PROXY_NAME" --restart unless-stopped \
-      --network host --user 1000:1000 --group-add "$ROUTER_GID" \
-      -e HOME=/tmp -e ROS_DOMAIN_ID="$ROS_DOMAIN_ID" -e ROS_AUTOMATIC_DISCOVERY_RANGE=SUBNET \
-      -v /var/run/arduino-router.sock:/var/run/arduino-router.sock \
-      -v "$HOME/ros2_ws:/home/arduino/ros2_ws:ro" \
-      "$PROXY_IMAGE" \
-      bash -lc 'source /opt/ros/jazzy/setup.bash; source /home/arduino/ros2_ws/install/setup.bash; exec ros2 run arduino_router_ros arduino_proxy' >/dev/null
+    PROXY_DOMAIN="$(docker inspect -f '{{range .Config.Env}}{{println .}}{{end}}' "$PROXY_NAME" | sed -n 's/^ROS_DOMAIN_ID=//p')"
+    if [[ "$PROXY_DOMAIN" != "$ROS_DOMAIN_ID" ]]; then
+      echo "Recreating $PROXY_NAME for ROS_DOMAIN_ID=$ROS_DOMAIN_ID (was ${PROXY_DOMAIN:-unset})"
+      docker rm -f "$PROXY_NAME" >/dev/null
+    fi
   fi
+  if ! docker ps --format '{{.Names}}' | grep -qx "$PROXY_NAME"; then
+    if docker container ls -a --format '{{.Names}}' | grep -qx "$PROXY_NAME"; then
+      docker start "$PROXY_NAME" >/dev/null
+    else
+      docker run -d --name "$PROXY_NAME" --restart unless-stopped \
+        --network host --user 1000:1000 --group-add "$ROUTER_GID" \
+        -e HOME=/tmp -e ROS_DOMAIN_ID="$ROS_DOMAIN_ID" -e ROS_AUTOMATIC_DISCOVERY_RANGE=SUBNET \
+        -v /var/run/arduino-router.sock:/var/run/arduino-router.sock \
+        -v "$HOME/ros2_ws:/home/arduino/ros2_ws:ro" \
+        "$PROXY_IMAGE" \
+        bash -lc 'source /opt/ros/jazzy/setup.bash; source /home/arduino/ros2_ws/install/setup.bash; exec ros2 run arduino_router_ros arduino_proxy' >/dev/null
+    fi
+  fi
+else
+  # Boards set up from GitHub (setup_workshop.sh) have no proxy image:
+  # run the proxy natively from the workspace, and stop it when the simulation stops.
+  echo "No $PROXY_IMAGE image: starting the RouterBridge proxy natively."
+  setsid ros2 run arduino_router_ros arduino_proxy &
+  NATIVE_PROXY=$!
+  trap 'kill -INT -- "-$NATIVE_PROXY" 2>/dev/null || true' EXIT
+  ros2 launch ventunoq_workshop ventunoq_sim.launch.py
+  exit $?
 fi
 exec ros2 launch ventunoq_workshop ventunoq_sim.launch.py
