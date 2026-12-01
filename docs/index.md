@@ -42,9 +42,6 @@ Times are approximate.
 |---|---|
 | Arduino VENTUNO Q | 1 |
 | Power adapter for the VENTUNO Q | 1 |
-| Camera | Optional |
-
-A camera is optional: the Gazebo simulation provides the rover's camera images, so the whole workshop runs without one.
 
 ## Get started
 

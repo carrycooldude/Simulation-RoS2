@@ -2,15 +2,18 @@
 
 This is the whole ROS 2 installation: **one command, over SSH, no display, no Docker**. The script follows Arduino's [Getting Started with ROS 2 on VENTUNO Q](https://docs.arduino.cc/tutorials/ventuno-q/getting-started-ros2/) tutorial step by step, then checks that ROS 2 works.
 
+> [!NOTE]
+> Your board may already have ROS 2 preinstalled by the organizers. Run the installer anyway: it checks every stage, and on a preinstalled board it finishes in a few minutes with the same "installed and working" result.
+
 ## Run the installer
 
-### VENTUNO Q, Terminal A
+### VENTUNO Q, Terminal A (one person per board)
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/carrycooldude/Simulation-RoS2/main/Ubuntu/install_ros2_jazzy.sh | bash
 ```
 
-Type the board password once when `sudo` asks. Then leave it running: the script needs no further input. It needs internet on the board and takes several minutes, depending on the network. The facilitator will tell you how long it took in rehearsal.
+Type the board password once when `sudo` asks. Then leave it running: the script needs no further input. If your team shares a board, only one person runs the installer; two installers at once would block each other. It needs internet on the board and takes several minutes, depending on the network. The facilitator will tell you how long it took in rehearsal.
 
 > [!TIP]
 > If `curl` is not found, or you prefer to keep a copy of the workshop files on the board, clone the repository and run the script from it:
@@ -48,7 +51,7 @@ Prefer to install ROS 2 by hand, one command at a time? See [Manual ROS 2 instal
 ============================================================
 ```
 
-If it stops with `ERROR`, read the message: it says what to fix. Then run the same command again; finished stages are skipped. The full log is in `~/ros2_install.log`. See also [Troubleshooting](../troubleshooting.md#install-script-stops-with-error).
+If it stops with `ERROR`, read the message: it says what to fix. Then run the same command again; stages that already completed run again quickly and change nothing. The full log is in `~/ros2_install.log`. See also [Troubleshooting](../troubleshooting.md#install-script-stops-with-error).
 
 ## Load ROS 2 into your terminals
 

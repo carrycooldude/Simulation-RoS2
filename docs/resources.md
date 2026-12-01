@@ -81,9 +81,11 @@ The commands used in this workshop:
 | File | What it is |
 |---|---|
 | [Ubuntu/install_ros2_jazzy.sh](https://github.com/carrycooldude/Simulation-RoS2/blob/main/Ubuntu/install_ros2_jazzy.sh) | One-command ROS 2 installer |
+| [Ubuntu/setup_workshop.sh](https://github.com/carrycooldude/Simulation-RoS2/blob/main/Ubuntu/setup_workshop.sh) | Builds the workshop workspace from GitHub on a board that is not preloaded |
 | [Ubuntu/run_ventunoq_sim.sh](https://github.com/carrycooldude/Simulation-RoS2/blob/main/Ubuntu/run_ventunoq_sim.sh) | Starts the simulation, detector, controller, and proxy |
 | [Ubuntu/ros2_ws/src](https://github.com/carrycooldude/Simulation-RoS2/tree/main/Ubuntu/ros2_ws/src) | ROS 2 workspace: world, launch, safety controller |
 | [AppLab/Demo-RoS2](https://github.com/carrycooldude/Simulation-RoS2/tree/main/AppLab/Demo-RoS2) | App Lab project and MCU sketch |
+| [AppLab/Demo-RoS2.zip](https://github.com/carrycooldude/Simulation-RoS2/raw/main/AppLab/Demo-RoS2.zip) | The same App, ready to import into App Lab |
 | [models](https://github.com/carrycooldude/Simulation-RoS2/tree/main/models) | Edge Impulse `.eim` exports |
 | [scripts/Start-GazeboViewer.ps1](https://github.com/carrycooldude/Simulation-RoS2/blob/main/scripts/Start-GazeboViewer.ps1) | Windows Gazebo viewer launcher |
 

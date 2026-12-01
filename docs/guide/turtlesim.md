@@ -10,6 +10,8 @@ turtlesim is ROS 2's classic first example: a turtle on a 2D canvas that moves w
 
 ## Start turtlesim
 
+If your team shares a board, one person starts turtlesim in Terminal A; everyone can open the browser display and drive the turtle from their own Terminal B.
+
 ### Laptop browser (browser display only)
 
 Open `http://<VENTUNO_Q_IP>:6080`. You see an empty black screen: that is the board's virtual display `:99`, waiting for a window. Over USB, run `adb forward tcp:6080 tcp:6080` and open `http://localhost:6080` instead.
@@ -157,7 +159,7 @@ ros2 service call /spawn turtlesim/srv/Spawn "{x: 5.5, y: 2.0, theta: 0.0, name:
 ros2 run turtlesim mimic --ros-args -r input/pose:=turtle1/pose -r output/cmd_vel:=turtle2/cmd_vel
 ```
 
-Then drive `turtle1` from another SSH terminal with the circle command.
+Mimic keeps running in Terminal B, so open a third SSH session to the board (Terminal C, same `ssh` command as Step 0), run `export ROS_DOMAIN_ID=<GROUP_ID>`, and drive `turtle1` there with the circle command.
 
 ![turtle2 mimicking turtle1](../assets/turtlesim/06-mimic.gif)
 

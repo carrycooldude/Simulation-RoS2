@@ -10,9 +10,32 @@ flowchart LR
   SC -- "/model/vehicle_blue/cmd_vel" --> ROVER["Gazebo rover"]
 ```
 
-## Step 4: Source ROS 2 and the workshop workspace
+## Step 4: Get the workshop workspace
+
+The simulation, the Edge Impulse model, and the microcontroller bridge live in a ROS 2 workspace at `~/ros2_ws`. It comes from the [workshop repository](https://github.com/carrycooldude/Simulation-RoS2/tree/main/Ubuntu/ros2_ws/src). The organizers usually preload it on the boards.
 
 ### VENTUNO Q, Terminal A
+
+Check whether it is there:
+
+```bash
+test -f ~/ros2_ws/install/setup.bash && echo "Workshop workspace found" || echo "Workshop workspace missing"
+```
+
+If it says **found**, go on to "Load the workspace" below.
+
+If it says **missing**, set it up from GitHub. One person per board runs this; it installs Gazebo and the workshop packages and builds the workspace, so it takes a while:
+
+```bash
+git clone https://github.com/carrycooldude/Simulation-RoS2.git ~/Simulation-RoS2
+bash ~/Simulation-RoS2/Ubuntu/setup_workshop.sh
+```
+
+If `git clone` says the folder already exists, skip that line. When the script ends with "Workshop workspace is ready", log out (`exit`) and connect again with `ssh` so the new settings apply.
+
+### Load the workspace
+
+In Terminal A:
 
 ```bash
 source /opt/ros/jazzy/setup.bash
@@ -22,22 +45,13 @@ export ROS_LOCALHOST_ONLY=0
 export GZ_PARTITION=ventunoq_group<GROUP_ID>
 ```
 
-Check the setup files:
-
-```bash
-test -f /opt/ros/jazzy/setup.bash && echo "ROS 2 found"
-test -f ~/ros2_ws/install/setup.bash && echo "Workshop workspace found"
-```
-
-Expected: both confirmation lines. If either file is missing, ask the instructor to restore the prepared image.
-
 `ROS_LOCALHOST_ONLY` may print a deprecation warning. `ROS_DOMAIN_ID` is for ROS discovery; `GZ_PARTITION` is for Gazebo Transport. They are separate, and both must match in every terminal of your group.
 
 ## Step 5: Start the Gazebo simulation on the VENTUNO Q
 
-The prepared board image includes `~/run_ventunoq_sim.sh`. It starts headless Gazebo, the ROS-Gazebo bridges, the simulated camera, the Edge Impulse node, and the safety controller.
+`~/run_ventunoq_sim.sh` starts headless Gazebo, the ROS-Gazebo bridges, the simulated camera, the Edge Impulse node, the safety controller, and the microcontroller bridge proxy.
 
-### VENTUNO Q, Terminal A
+### VENTUNO Q, Terminal A (one person per board)
 
 Replace the IPs, then run:
 
@@ -47,39 +61,44 @@ export GZ_RELAY=<LAPTOP_IP>
 ~/run_ventunoq_sim.sh
 ```
 
-Leave the terminal open. Headless mode is expected on the board: physics, world state, and inference all run there.
+Leave the terminal open. Headless mode is expected on the board: physics, world state, and inference all run there. Only one simulation can run on a board, so if your team shares a board, only this person starts it.
 
 Expected logs: the `diff_drive` world loads; the camera bridge is active; the Edge Impulse model loads with labels `clear` and `obstacle`; the safety controller says it forwards fresh commands only for clear scenes and applies velocity caps.
 
 > [!WARNING]
 > If the script exits or cannot load a model, stop and see [Troubleshooting](../troubleshooting.md). Do not repair packages during the workshop.
 
-## Step 6: Display the simulation on the laptop
+## Step 6: View the simulation on your laptop
 
-### Laptop PowerShell (the third window, not connected by SSH)
+Every laptop on the team can open its own view; each one points at the board.
+
+### Laptop terminal (the third window, not connected by SSH)
+
+**Windows (PowerShell):**
 
 ```powershell
 Set-Location "$env:USERPROFILE\gz-harmonic-gui"
-```
-
-Set your values:
-
-```powershell
 $env:GZ_PARTITION = "ventunoq_group<GROUP_ID>"
 $env:GZ_RELAY = "<VENTUNO_Q_IP>"
 $env:GZ_IP = "<LAPTOP_IP>"
-```
-
-Start the GUI client only:
-
-```powershell
 & "$env:USERPROFILE\.pixi\bin\pixi.exe" run gz sim -g
 ```
 
-Expected: a window with the `diff_drive` world, ground, blue and green vehicles, and the red `training_obstacle`. Confirm the simulation clock advances. The laptop window is the display; the server stays on the VENTUNO Q.
+**macOS or Linux:**
+
+```bash
+export GZ_PARTITION=ventunoq_group<GROUP_ID>
+export GZ_RELAY=<VENTUNO_Q_IP>
+export GZ_IP=<LAPTOP_IP>
+gz sim -g
+```
+
+`gz sim -g` starts the Gazebo window only; the simulation keeps running on the VENTUNO Q.
+
+Expected: a window with the `diff_drive` world, ground, blue and green vehicles, and the red `training_obstacle`. Confirm the simulation clock advances.
 
 > [!TIP]
-> If the facilitator copied this repository to your laptop, you can instead open PowerShell in the repository folder and run `.\scripts\Start-GazeboViewer.ps1 -VentunoQIp <VENTUNO_Q_IP> -LaptopIp <LAPTOP_IP> -Partition ventunoq_group<GROUP_ID>`. If PowerShell refuses to run scripts, put `powershell -ExecutionPolicy Bypass -File` in front of it.
+> On Windows, if you downloaded the repository to your laptop, `.\scripts\Start-GazeboViewer.ps1 -VentunoQIp <VENTUNO_Q_IP> -LaptopIp <LAPTOP_IP> -Partition ventunoq_group<GROUP_ID>` does the same. If PowerShell refuses to run scripts, put `powershell -ExecutionPolicy Bypass -File` in front of it.
 
 ## Step 7: Check the ROS graph
 

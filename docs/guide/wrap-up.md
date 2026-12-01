@@ -10,7 +10,7 @@
 
 2. Close the Gazebo GUI, or press `Ctrl+C` in its PowerShell window.
 3. Press `Ctrl+C` in Terminal A (the simulation).
-4. Leave the proxy in the state specified by the instructor.
+4. Leave the board powered on unless the facilitator says otherwise.
 
 ## What ran where, and what we did not prove
 

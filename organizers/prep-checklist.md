@@ -39,6 +39,8 @@ A preconfigured board is recommended. Installing everything live is not suitable
 - [ ] No stale duplicate Gazebo/controller processes remain.
 
 ## Fresh VENTUNO Q software setup (only when building a new board image)
+
+Quickest path: run `Ubuntu/install_ros2_jazzy.sh`, then `Ubuntu/setup_workshop.sh` (the same two scripts participants use in guide Steps 1 and 4). The manual steps below are the reference.
 Participants use a prepared VENTUNO Q. Use this section only to build a fresh image. The supported target is Ubuntu 24.04 Noble arm64, ROS 2 Jazzy, Gazebo Harmonic. These are Ubuntu APT .deb package names; Debian itself is not validated for this workshop.
 
 1. SSH to the board. Configure the official [ROS 2 Jazzy Ubuntu APT source](https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html) and [Gazebo Harmonic APT source](https://gazebosim.org/docs/harmonic/install_ubuntu/).
@@ -106,7 +108,8 @@ Two exported Linux ARM64 .eim variants are included under models/. Select the ar
 - [ ] Arduino_RouterBridge_ROS library is installed; board target is VENTUNO Q.
 - [ ] Review sketch/sketch.ino and confirm /workshop/cmd_vel and its command timeout.
 - [ ] Clean workshop copy has a reviewed Python entrypoint. The current tree includes a legacy vision_to_cmd_vel.py; it expects /edgeimpulse_detector/detections and must not be launched for this workbook.
-- [ ] The prepared Demo-RoS2 project on each board is the clean copy, so participants can click Run without choosing an entrypoint.
+- [ ] The workshop App (Simulation-RoS2) is on each board, or participants import `AppLab/Demo-RoS2.zip` (clean copy without the legacy script) as in guide Step 3.
+- [ ] Tell participants to skip App Lab and board update prompts during the session.
 - [ ] Run/upload the clean App Lab app; serial monitor says RouterBridge subscriber is ready.
 - [ ] Router service and arduino_proxy start; proxy log reports /workshop/cmd_vel geometry_msgs/msg/Twist.
 - [ ] Send a short /workshop/cmd_vel and observe onboard LED.
@@ -114,7 +117,10 @@ Two exported Linux ARM64 .eim variants are included under models/. Select the ar
 
 Pin versions of the RouterBridge library, router ROS proxy, ROS, and App Lab. The Arduino library repository currently labels itself work in progress and lists VENTUNO Q as the supported board.
 
-## Prepare Windows Gazebo GUI
+## Participant laptops
+- [ ] Send participants the [laptop checklist](../docs/guide/before-you-begin.md#laptop-install-before-you-arrive) before the event: App Lab and the Gazebo Harmonic GUI must be installed in advance, on Windows, macOS, or Linux. No ROS 2 is needed on laptops.
+
+## Prepare Windows Gazebo GUI (spare/demo laptops)
 - [ ] Install Gazebo Harmonic in a single Pixi environment using the official Windows guide.
 - [ ] Confirm GUI is Gazebo Sim 8.x and launches with gz sim -g.
 - [ ] Keep Gazebo protobuf/plugins inside one Pixi environment to avoid descriptor mismatch.

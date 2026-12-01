@@ -3,7 +3,7 @@
 > [!NOTE]
 > **There is no monitor, keyboard, or mouse on the board in this workshop.** You reach the board only from your laptop, the same way you would work on a real robot.
 
-Plug the power adapter into the VENTUNO Q and wait about a minute for it to boot. Then choose **one** of the two options below. You need two terminals on the board (Terminal A and Terminal B), so connect from two PowerShell windows.
+Plug the power adapter into the VENTUNO Q and wait about a minute for it to boot. Then choose **one** of the two options below. You need two terminals on the board (Terminal A and Terminal B), so connect from two terminal windows on your laptop. If your team shares a board, each person connects the same way.
 
 | | Option A: SSH over the network | Option B: USB-C cable |
 |---|---|---|
@@ -13,44 +13,41 @@ Plug the power adapter into the VENTUNO Q and wait about a minute for it to boot
 
 ## Option A: SSH over Wi-Fi/Ethernet (recommended)
 
-### Laptop PowerShell, in both Terminal A and Terminal B
+### Laptop terminal, in both Terminal A and Terminal B
 
-```powershell
+```bash
 ssh arduino@<VENTUNO_Q_IP>
 ```
 
 If the facilitator gives you a board name instead of an IP, use `ssh arduino@<boardname>.local`.
 
-The first time, SSH asks `Are you sure you want to continue connecting (yes/no)?`. Type `yes` and press Enter. Then type the board password. Characters do not appear as you type.
+The username is always `arduino`. The first time, SSH asks `Are you sure you want to continue connecting (yes/no)?`. Type `yes` and press Enter. Then type the board password. Characters do not appear as you type.
 
 ## Option B: over the USB-C cable
 
 Connect the VENTUNO Q to the laptop with a USB-C **data** cable.
 
-### Laptop PowerShell
+### Laptop terminal
 
 Check that the laptop sees the board:
 
-```powershell
+```bash
 adb devices
 ```
 
 Expected: one line ending in `device`. If it says `unauthorized` or nothing is listed, see [Troubleshooting](../troubleshooting.md#usb-adb-devices-lists-nothing-or-says-unauthorized).
 
-Then **either** open a direct shell on the board:
+Then carry SSH over the USB cable. This gives the same `arduino` login and prompt as Option A, and is the recommended way to use USB:
 
-```powershell
-adb shell
-```
-
-**or** carry SSH over the USB cable, which gives the same login and prompt as Option A:
-
-```powershell
+```bash
 adb forward tcp:2222 tcp:22
 ssh -p 2222 arduino@localhost
 ```
 
 Run the `ssh` line in both Terminal A and Terminal B; the `adb forward` line is needed only once.
+
+> [!WARNING]
+> `adb shell` also opens a shell on the board, but it may log you in as `root` instead of `arduino`. The installer refuses to run as root, and files would end up in the wrong home folder. Use `adb shell` only to join Wi-Fi (below); for the workshop steps use SSH over USB as shown above.
 
 > [!TIP]
 > To see the turtlesim browser display over USB too, also forward its port with `adb forward tcp:6080 tcp:6080`, then open `http://localhost:6080` on the laptop.

@@ -50,16 +50,13 @@ Times are approximate; the ROS 2 install time depends on the venue network.
 
 ## What to bring
 
-- A laptop set up as in the [laptop checklist](guide/before-you-begin.md#laptop-checklist), including **Arduino App Lab** installed before you arrive.
+- A laptop set up as in the [laptop checklist](guide/before-you-begin.md#laptop-install-before-you-arrive), including **Arduino App Lab** installed before you arrive.
 - You do not need to bring a board. Each group gets a kit:
 
 | Item | Qty |
 |---|---|
 | Arduino VENTUNO Q | 1 |
 | Power adapter for the VENTUNO Q | 1 |
-| Camera | Optional |
-
-A camera is optional: the Gazebo simulation provides the rover's camera images.
 
 ## What you will learn
 

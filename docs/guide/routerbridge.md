@@ -11,7 +11,7 @@ flowchart LR
 
 ## Run the sketch
 
-In App Lab, open the prepared **Demo-RoS2** project and click **Run**. Open the **Sketch Serial Monitor**. Expected lines:
+In App Lab, open the workshop App **Simulation-RoS2** (see [Step 3](app-lab.md); import it there if it is missing) and click **Run**. If App Lab offers updates, skip them. Open the **Sketch Serial Monitor**. Expected lines:
 
 ```text
 Subscribed to /workshop/cmd_vel

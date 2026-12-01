@@ -45,7 +45,8 @@ These ros-jazzy-* names and repository instructions target Ubuntu 24.04 Noble. D
 ## Included source
 
 - install_ros2_jazzy.sh — one-command ROS 2 Jazzy install for VENTUNO Q, following Arduino's [Getting Started with ROS 2](https://docs.arduino.cc/tutorials/ventuno-q/getting-started-ros2/) tutorial (ALSA alignment, ROS repository, ros-jazzy-desktop, turtlesim, colcon, rosdep, ~/.bashrc, talker/listener self-test). It does not install the Gazebo and Edge Impulse workshop dependencies listed above.
-- run_ventunoq_sim.sh — board-side Gazebo/ROS launch wrapper.
+- setup_workshop.sh — builds the workshop workspace from this repository on a board that is not preloaded: Gazebo source and packages, renderer shaders, Python SDKs, workspace build, model, launcher, and arduino-router group access. Run it after install_ros2_jazzy.sh.
+- run_ventunoq_sim.sh — board-side Gazebo/ROS launch wrapper. Runs the RouterBridge proxy in Docker when the prepared image exists, otherwise natively from the workspace.
 - setup_ventunoq_ros_gazebo.sh — captured board provisioning script.
 - ros2_ws/src/ventunoq_workshop/ — Gazebo world, launch file, classification safety controller, and dataset helpers.
 - ros2_ws/src/edgeimpulse-ros/ — Edge Impulse ROS package source and upstream license.

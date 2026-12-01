@@ -26,7 +26,6 @@ What it does, in nine stages (following Arduino's [Getting Started with ROS 2 on
 |---|---|
 | Arduino VENTUNO Q | 1 |
 | Power adapter for the VENTUNO Q | 1 |
-| Camera | Optional (Gazebo provides a simulated camera) |
 
 Plus a Windows laptop; see [Before you begin](docs/guide/before-you-begin.md).
 
@@ -78,9 +77,11 @@ Two exported Linux ARM64 `.eim` variants are in `models/`. The organizer must pi
 | `docs/` | Workshop site and participant guide (MkDocs Material) |
 | `organizers/` | Prep checklist and facilitator guide (GitHub only) |
 | `Ubuntu/install_ros2_jazzy.sh` | One-command ROS 2 Jazzy install, browser display, self-test |
+| `Ubuntu/setup_workshop.sh` | Builds the workshop workspace from GitHub on a board that is not preloaded |
 | `Ubuntu/run_ventunoq_sim.sh` | Starts Gazebo, bridges, detector, controller, and the RouterBridge proxy |
 | `Ubuntu/ros2_ws/src/` | ROS 2 workspace sources |
 | `AppLab/Demo-RoS2/` | App Lab project snapshot and MCU sketch |
+| `AppLab/Demo-RoS2.zip` | The App packaged for App Lab's **Import or install App** |
 | `models/` | Edge Impulse `.eim` exports and checksums |
 | `scripts/Start-GazeboViewer.ps1` | Windows Gazebo GUI launcher |
 

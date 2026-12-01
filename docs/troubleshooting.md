@@ -145,6 +145,14 @@ Two groups are using the same `ROS_DOMAIN_ID` or `GZ_PARTITION`. Stop publishing
 
 ## App Lab and RouterBridge
 
+### App Lab says updates are available
+
+Skip them during the workshop (choose skip or later). App Lab and board updates take a long time and can interrupt the session.
+
+### The workshop App is not in App Lab
+
+Import it from the repository: download [`Demo-RoS2.zip`](https://github.com/carrycooldude/Simulation-RoS2/raw/main/AppLab/Demo-RoS2.zip), then in App Lab select **Apps**, **Create new App +**, **Import or install App**, and choose the zip. Full steps: [Step 3](guide/app-lab.md#if-the-app-is-missing-import-it). The App is named **Simulation-RoS2**.
+
 ### App Lab starts the wrong Python node
 
 Stop the App Lab app. The Demo-RoS2 project contains a legacy `vision_to_cmd_vel.py` expecting `/edgeimpulse_detector/detections`. The workshop graph uses `/edgeimpulse_detector/classification` and `/ventunoq_classification_drive`. Use the organizer's cleaned App Lab copy. App Lab **Run** does not start the Gazebo GUI.
