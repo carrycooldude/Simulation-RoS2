@@ -1,67 +1,93 @@
-# ROSCon India: VENTUNO Q + ROS 2 + Gazebo + Edge Impulse
+# ROS 2 on Arduino VENTUNO Q: Gazebo + Edge Impulse workshop
 
-Beginner-first workshop kit for the Demo-RoS2 simulated rover. The Arduino VENTUNO Q runs simulation and perception; a Windows laptop shows Gazebo.
+Hands-on, beginner-first ROS 2 workshop for the Arduino VENTUNO Q, prepared for ROSCon India. Install ROS 2 with one command, drive turtlesim in your browser, then run a simulated rover whose camera is classified on the board by an Edge Impulse model, so it only drives when the path is clear. **Headless: SSH or USB-C only, no monitor.**
 
-## Start here
-1. Organizer: PREP_CHECKLIST.md and FACILITATOR_GUIDE.md.
-2. Participant: WORKSHOP.md from Step 0. Kit: 1x VENTUNO Q and 1x power adapter; the board is used headless over SSH or USB.
-3. ROS 2 install: participants run Ubuntu/install_ros2_jazzy.sh, a one-command version of Arduino's [Getting Started with ROS 2 on VENTUNO Q](https://docs.arduino.cc/tutorials/ventuno-q/getting-started-ros2/).
-4. Errors: TROUBLESHOOTING.md.
+**Workshop site: https://carrycooldude.github.io/Simulation-RoS2/**
 
-## Verified architecture
-- Gazebo Sim server, ROS 2 Jazzy, simulated camera, Edge Impulse inference, and safety controller run on the VENTUNO Q (Ubuntu 24.04 arm64, Gazebo Harmonic).
-- The laptop runs the Gazebo GUI client and Arduino App Lab.
-- The classifier publishes /edgeimpulse_detector/classification with labels clear and obstacle.
-- /ventunoq_classification_drive subscribes to /arduino/cmd_vel and the classifier, then publishes /model/vehicle_blue/cmd_vel.
-- The RouterBridge sketch subscribes to /workshop/cmd_vel and uses the built-in LED to show a fresh nonzero command. This is a separate MCU I/O demonstration; it does not drive Gazebo in the current sketch.
-- The simulated camera comes from the Gazebo world; no physical camera, arm, or rover is required.
+![Turtlesim drawing a circle](docs/assets/turtlesim/01-circle.gif)
+
+## Install ROS 2 on the VENTUNO Q
+
+Over SSH on the board:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/carrycooldude/Simulation-RoS2/main/Ubuntu/install_ros2_jazzy.sh | bash
+```
+
+One script performs every step of Arduino's [Getting Started with ROS 2 on VENTUNO Q](https://docs.arduino.cc/tutorials/ventuno-q/getting-started-ros2/): system update, ALSA alignment, ROS 2 Jazzy desktop, turtlesim, colcon, rosdep. It also adds a browser display for GUI apps at `http://<board-ip>:6080` and finishes with a talker/listener self-test. No Docker, no custom image.
+
+## Kit
+
+| Item | Qty |
+|---|---|
+| Arduino VENTUNO Q | 1 |
+| Power adapter for the VENTUNO Q | 1 |
+
+Plus a Windows laptop; see [Before you begin](docs/guide/before-you-begin.md).
+
+## Documentation
+
+| | |
+|---|---|
+| [Home](docs/index.md) | Overview, architecture, why ROS 2 on VENTUNO Q is easy |
+| [About the workshop](docs/workshop.md) | Audience, outcomes, agenda, software stack |
+| [Participant guide](docs/guide/before-you-begin.md) | Steps 0–12, from connecting to the rover safety gate |
+| [Manual setup](docs/manual-setup.md) | The installer's commands, typed by hand |
+| [Troubleshooting](docs/troubleshooting.md) | Known problems and fixes |
+| [Resources](docs/resources.md) | Reference guide, ROS 2 cheat sheet, further reading |
+| [Prep checklist](docs/organizers/prep-checklist.md) · [Facilitator guide](docs/organizers/facilitator-guide.md) | For organizers |
+
+The same Markdown files in `docs/` are published to the workshop site by GitHub Actions (`mkdocs build --strict`), so they read the same on GitHub and on the site.
+
+## Architecture
+
+- The Gazebo Sim server, ROS 2 Jazzy, the simulated camera, Edge Impulse inference, and the safety controller run on the VENTUNO Q (Ubuntu 24.04 arm64, Gazebo Harmonic).
+- The laptop runs the Gazebo GUI client, SSH terminals, a browser, and Arduino App Lab.
+- The classifier publishes `/edgeimpulse_detector/classification` with labels `clear` and `obstacle`.
+- `/ventunoq_classification_drive` subscribes to `/arduino/cmd_vel` and the classifier, then publishes `/model/vehicle_blue/cmd_vel`.
+- The RouterBridge sketch subscribes to `/workshop/cmd_vel` and uses the built-in LED to show a fresh nonzero command. This is a separate MCU I/O demonstration; it does not drive Gazebo.
+- The camera comes from the Gazebo world; no physical camera, arm, or rover is needed.
 
 ## ROS packages and Arduino bridge layers
-The VENTUNO Q workspace contains three ROS 2 packages:
 
-- ventunoq_workshop — Gazebo world, launch pipeline, and classification-gated rover controller.
-- edgeimpulse_ros — Edge Impulse image inference node. Its package name is edgeimpulse_ros, not edgeimpulse_router_ros.
-- arduino_router_ros — Arduino Linux-side ROS proxy that exposes MCU Router RPC endpoints to ROS 2.
+The VENTUNO Q workspace (`Ubuntu/ros2_ws/src`) contains three ROS 2 packages:
 
-Arduino_RouterBridge_ROS is a separate MCU sketch library. It works with the Linux-side arduino_router_ros proxy. Here it controls an indicator LED; simulated rover motion is handled by the ventunoq_workshop safety controller.
+- `ventunoq_workshop`: Gazebo world, launch pipeline, and classification-gated rover controller.
+- `edgeimpulse_ros`: Edge Impulse image inference node (the package name is `edgeimpulse_ros`, not `edgeimpulse_router_ros`).
+- `arduino_router_ros`: Arduino Linux-side ROS proxy that exposes MCU Router RPC endpoints to ROS 2.
 
-## Ubuntu / Debian package prerequisites
-The tested target is Ubuntu 24.04 Noble arm64 on VENTUNO Q, with ROS 2 Jazzy and Gazebo Harmonic. The ROS 2 Jazzy packages documented here are Ubuntu .deb packages installed through APT; Debian itself is not a tested target.
+`Arduino_RouterBridge_ROS` is a separate MCU sketch library that works with the Linux-side `arduino_router_ros` proxy. Here it controls an indicator LED.
 
-See [Ubuntu/README.md](Ubuntu/README.md) for the grouped package list, pip SDKs, and workspace build steps. Build a fresh board with [PREP_CHECKLIST.md](PREP_CHECKLIST.md); participants follow [WORKSHOP.md](WORKSHOP.md).
+See [Ubuntu/README.md](Ubuntu/README.md) for the workshop's APT package list, Python SDKs, and workspace build steps.
 
-## Model, NPU, and participant access
-The logs confirm that the VENTUNO Q ran Edge Impulse inference. They do not prove NPU utilization. Do not call this NPU-accelerated without an NPU-capable export/runtime and a measurement.
+## Model and NPU
 
-The model seen in the board logs was carrycooldude/Demo-RoS2-VentunoQ-Simulation. Participants do not need an AI coding assistant or Edge Impulse Studio login if the organizer preloads the model or provides a target-compatible .eim file. Two exported Linux ARM64 .eim variants are included under models/. The organizer must select the artifact compatible with the VENTUNO Q's installed Edge Impulse runtime and verify model loading before the workshop.
+The board logs confirm that the VENTUNO Q ran Edge Impulse inference. They do not prove NPU use. Do not call this NPU-accelerated without an NPU-capable export/runtime and a measurement.
 
-## Files
-- WORKSHOP.md — complete participant workbook and terminal-specific commands.
-- PREP_CHECKLIST.md — organizer's preflight.
-- FACILITATOR_GUIDE.md — agenda, narration, and checkpoints.
-- TROUBLESHOOTING.md — known failure symptoms.
-- scripts/Start-GazeboViewer.ps1 — optional Windows viewer launcher.
-- Ubuntu/install_ros2_jazzy.sh — one-command ROS 2 Jazzy install and self-test on the VENTUNO Q.
-
-## Observed versions
-App Lab 0.12.0; Arduino_RouterBridge_ROS 0.0.2; Ubuntu 24.04.5 arm64; ROS 2 Jazzy; Gazebo Harmonic / gz-sim 8.x; ROS_DOMAIN_ID=0; GZ_PARTITION=ventunoq_demo_ros2 (single-board defaults; the workbook sets per-group values).
-
-Windows Gazebo support is experimental. Use matching Gazebo major versions and rehearse on the venue network.
-
-## App Lab project notes (organizers)
-The Demo-RoS2 App Lab project also contains a legacy vision_to_cmd_vel.py expecting /edgeimpulse_detector/detections. The verified demo uses /edgeimpulse_detector/classification and /ventunoq_classification_drive. Do not launch the legacy file for this workshop. Preload each board with a clean App Lab copy whose Python entrypoint has been reviewed (see PREP_CHECKLIST.md).
-
-App Lab Run launches the App Lab app on the board. It does not start the Gazebo GUI on Windows. The Gazebo server launcher runs on the VENTUNO Q; the GUI launcher runs on the laptop.
-
+Two exported Linux ARM64 `.eim` variants are in `models/`. The organizer must pick the one compatible with the board's installed Edge Impulse runtime and verify model loading before the workshop. Participants need no Edge Impulse account.
 
 ## Repository contents
-- `AppLab/Demo-RoS2/` contains the App Lab project source snapshot.
-- `models/` contains two exported Edge Impulse .eim variants for the workshop model.
-- `scripts/Start-GazeboViewer.ps1` starts the Windows Gazebo GUI client.
 
-The App Lab snapshot includes a legacy `vision_to_cmd_vel.py` demo and an `App.run()` starter. The verified Gazebo controller runs as a ROS 2 package on the VENTUNO Q; the RouterBridge sketch is a separate MCU LED exercise. See `AppLab/Demo-RoS2/SOURCE_NOTES.md` before choosing an entry point.
+| Path | What it is |
+|---|---|
+| `docs/` | Workshop site and participant guide (MkDocs Material) |
+| `Ubuntu/install_ros2_jazzy.sh` | One-command ROS 2 Jazzy install, browser display, self-test |
+| `Ubuntu/run_ventunoq_sim.sh` | Starts Gazebo, bridges, detector, controller, and the RouterBridge proxy |
+| `Ubuntu/ros2_ws/src/` | ROS 2 workspace sources |
+| `AppLab/Demo-RoS2/` | App Lab project snapshot and MCU sketch |
+| `models/` | Edge Impulse `.eim` exports and checksums |
+| `scripts/Start-GazeboViewer.ps1` | Windows Gazebo GUI launcher |
 
-## Ubuntu-side source and setup limits
-The transferred VENTUNO Q workspace, three ROS 2 packages, Gazebo world, and board launch/setup scripts are now included under `Ubuntu/`. See [Ubuntu/README.md](Ubuntu/README.md) for the package map and rebuild notes.
+## Organizer notes
 
-This is the source from the prepared board, but it is not yet a completely clean-from-zero installer: the captured setup script contains an older controller generator that can overwrite the included current source, and the Dockerfile/build context for a brand-new Arduino RouterBridge proxy image was not in the archive. The prepared VQ already had that proxy image/container. Review those two items before advertising a fresh-board setup as one-command reproducible.
+- The Demo-RoS2 App Lab project contains a legacy `vision_to_cmd_vel.py` expecting `/edgeimpulse_detector/detections`. Do not launch it. Preload each board with a clean App Lab copy whose Python entrypoint has been reviewed (see the [prep checklist](docs/organizers/prep-checklist.md)).
+- App Lab **Run** launches the App Lab app on the board. It does not start the Gazebo GUI on Windows.
+- `Ubuntu/setup_ventunoq_ros_gazebo.sh` is the provisioning script captured from the prepared board. It contains an older controller generator that can overwrite the current source, and the Docker build context for a new RouterBridge proxy image was not in the archive. Review both before treating a fresh-board setup as one-command reproducible.
+
+## Observed versions
+
+App Lab 0.12.0; Arduino_RouterBridge_ROS 0.0.2; Ubuntu 24.04.5 arm64; ROS 2 Jazzy; Gazebo Harmonic / gz-sim 8.x. Windows Gazebo support is experimental: use matching Gazebo major versions and rehearse on the venue network.
+
+## Credits
+
+Based on Arduino's [VENTUNO Q ROS 2 tutorial](https://docs.arduino.cc/tutorials/ventuno-q/getting-started-ros2/). Site layout and turtlesim GIFs adapted from [unoq-ros2](https://github.com/salmanfarisvp/unoq-ros2). ROS is a trademark of Open Source Robotics Foundation; this project is not affiliated with Arduino or OSRF.

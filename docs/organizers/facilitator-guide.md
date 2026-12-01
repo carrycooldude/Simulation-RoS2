@@ -1,7 +1,7 @@
 # Facilitator Guide
 
 ## Workshop promise
-Participants follow WORKSHOP.md without prior ROS, Linux, Gazebo, or ML knowledge and without an AI coding assistant. The organizer supplies a prepared VENTUNO Q image and model.
+Participants follow the [participant guide](../guide/before-you-begin.md) without prior ROS, Linux, Gazebo, or ML knowledge and without an AI coding assistant. The organizer supplies a prepared VENTUNO Q image and model.
 
 ## Suggested agenda
 
@@ -9,16 +9,16 @@ Times assume the install script takes about 20 minutes. Measure it on the venue 
 
 | Time | Activity | Workbook | Checkpoint |
 |---|---|---|---|
-| 0–10 min | Kit check, power on, connect headless over SSH or USB | Step 0 | Two board terminals open |
-| 10–30 min | Start the ROS 2 install script; explain MPU/MCU, ROS 2 nodes/topics while it runs | Step 1 | Script ends with "installed and working" |
-| 30–45 min | Run turtlesim headless, drive it, read its pose | Step 2 | Pose changes after the Twist command |
-| 45–55 min | Inspect App Lab sketch and RouterBridge library | Step 3 | Find /workshop/cmd_vel |
-| 55–70 min | Start the VQ simulation; open Windows GUI | Steps 4–6 | World appears and clock advances |
-| 70–80 min | Inspect ROS graph and Edge Impulse result | Steps 7–8 | clear and obstacle labels appear |
-| 80–95 min | Clear path, publish safe command, compare odometry | Step 9 | X position changes only when clear |
-| 95–105 min | Move obstacle and demonstrate gate | Step 10 | Obstacle blocks motion |
-| 105–115 min | Check proxy and MCU LED | Step 11 | RouterBridge path responds |
-| 115–125 min | Stop, review architecture and limitations | Step 12 | Participants explain compute/display split |
+| 0–10 min | Kit check, power on, connect headless over SSH or USB | [Step 0](../guide/connect.md) | Two board terminals open |
+| 10–30 min | Start the ROS 2 install script; explain MPU/MCU, ROS 2 nodes/topics while it runs | [Step 1](../guide/install-ros2.md) | Script ends with "installed and working" |
+| 30–45 min | Run turtlesim headless, drive it, read its pose | [Step 2](../guide/turtlesim.md) | Pose changes after the Twist command |
+| 45–55 min | Inspect App Lab sketch and RouterBridge library | [Step 3](../guide/app-lab.md) | Find /workshop/cmd_vel |
+| 55–70 min | Start the VQ simulation; open Windows GUI | [Steps 4–6](../guide/simulation.md) | World appears and clock advances |
+| 70–80 min | Inspect ROS graph and Edge Impulse result | [Steps 7–8](../guide/simulation.md#step-7-check-the-ros-graph) | clear and obstacle labels appear |
+| 80–95 min | Clear path, publish safe command, compare odometry | [Step 9](../guide/simulation.md#step-9-clear-the-path-and-move-the-simulated-rover) | X position changes only when clear |
+| 95–105 min | Move obstacle and demonstrate gate | [Step 10](../guide/simulation.md#step-10-prove-the-obstacle-gate) | Obstacle blocks motion |
+| 105–115 min | Check proxy and MCU LED | [Step 11](../guide/routerbridge.md) | RouterBridge path responds |
+| 115–125 min | Stop, review architecture and limitations | [Step 12](../guide/wrap-up.md) | Participants explain compute/display split |
 
 ## Package roles
 
@@ -27,7 +27,7 @@ Times assume the install script takes about 20 minutes. Measure it on the venue 
 - arduino_router_ros: Linux-side Arduino Router ROS proxy node.
 - Arduino_RouterBridge_ROS: MCU sketch library used by the App Lab project; it is distinct from the Linux ROS package.
 
-The Ubuntu APT and Python dependency list is in Ubuntu/README.md. The fresh-board install path is in PREP_CHECKLIST.md. Review the captured board installer before using it on a new image.
+The Ubuntu APT and Python dependency list is in [Ubuntu/README.md](https://github.com/carrycooldude/Simulation-RoS2/blob/main/Ubuntu/README.md). The fresh-board install path is in the [prep checklist](prep-checklist.md). Review the captured board installer before using it on a new image.
 
 ## State the topology accurately
 1. VENTUNO Q Linux: ROS 2 Jazzy, Gazebo physics/server, simulated camera pipeline, Edge Impulse ROS inference, safety controller.
@@ -38,10 +38,10 @@ The Ubuntu APT and Python dependency list is in Ubuntu/README.md. The fresh-boar
 6. Inference was observed on the VQ; logs alone do not show NPU use.
 
 ## Cold-boot rehearsal
-Complete PREP_CHECKLIST.md, then rehearse:
+Complete the [prep checklist](prep-checklist.md), then rehearse:
 1. Boot VQ headless (no monitor); obtain board and laptop IPs; connect over SSH and over USB (adb).
-2. Run Ubuntu/install_ros2_jazzy.sh from a fresh clone of main and time it. Run turtlesim headless and drive it.
-3. SSH in, source ROS/workspace, set ROS_DOMAIN_ID=<GROUP_ID> and GZ_PARTITION=ventunoq_group<GROUP_ID>. Rehearse with at least two boards on the venue LAN to confirm groups do not see each other.
+2. Run `Ubuntu/install_ros2_jazzy.sh` from a fresh clone of main and time it. Run turtlesim and drive it, both in the browser display (`http://<board-ip>:6080`) and headless.
+3. SSH in, source ROS/workspace, set `ROS_DOMAIN_ID=<GROUP_ID>` and `GZ_PARTITION=ventunoq_group<GROUP_ID>`. Rehearse with at least two boards on the venue LAN to confirm groups do not see each other.
 4. Start ~/run_ventunoq_sim.sh and keep terminal open.
 5. Start the Windows GUI with matching partition and opposite relay IP.
 6. Confirm the world is visible and Gazebo clock advances.

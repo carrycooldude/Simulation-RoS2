@@ -1,6 +1,6 @@
 # VENTUNO Q Ubuntu ROS 2 workspace
 
-This directory contains the Ubuntu-side files copied from the workshop VENTUNO Q. The VQ runs the Gazebo server, simulated camera, ROS bridges, Edge Impulse detector, and gated rover controller. Start at the repository root with [WORKSHOP.md](../WORKSHOP.md).
+This directory contains the Ubuntu-side files copied from the workshop VENTUNO Q. The VQ runs the Gazebo server, simulated camera, ROS bridges, Edge Impulse detector, and gated rover controller. Start with the [participant guide](../docs/guide/before-you-begin.md).
 
 ## ROS package roles
 
@@ -86,4 +86,4 @@ export GZ_PARTITION=ventunoq_group<GROUP_ID>
 
 If unset, the script falls back to ROS_DOMAIN_ID=0 and GZ_PARTITION=ventunoq_demo_ros2. With several boards on one LAN, give every board a different value.
 
-For the laptop display, ROS checks, movement command, and obstacle-gating exercise, follow [WORKSHOP.md](../WORKSHOP.md).
+For the laptop display, ROS checks, movement command, and obstacle-gating exercise, follow the [rover simulation guide](../docs/guide/simulation.md).

@@ -9,17 +9,18 @@ A preconfigured board is recommended. Installing everything live is not suitable
 - [ ] VQ and laptop on the same LAN; verify peer-to-peer traffic is allowed.
 - [ ] Projector and backup power/network cables.
 - [ ] Share event IPs and SSH access privately; do not print a shared password.
-- [ ] Assign each group a unique number from 1 to 101 (<GROUP_ID>). Participants use it as ROS_DOMAIN_ID and in GZ_PARTITION=ventunoq_group<GROUP_ID>. Never give two boards on the same LAN the same number.
+- [ ] Assign each group a unique number from 1 to 101 (`<GROUP_ID>`). Participants use it as `ROS_DOMAIN_ID` and in `GZ_PARTITION=ventunoq_group<GROUP_ID>`. Never give two boards on the same LAN the same number.
 - [ ] If several participants share one board, decide who runs ~/run_ventunoq_sim.sh. Only one simulation may run per board; everyone else uses only Terminal B commands.
 
-## Participant ROS 2 install (workbook Step 1)
-- [ ] Merge the workshop branch to main before the event: participants clone main and run Ubuntu/install_ros2_jazzy.sh from it.
+## Participant ROS 2 install (guide Step 1)
+- [ ] Merge the workshop branch to main before the event: participants download `Ubuntu/install_ros2_jazzy.sh` from main, and the GitHub Pages site deploys from main.
 - [ ] Each board has finished App Lab first-time setup, has SSH enabled, and joins the venue Wi-Fi automatically.
-- [ ] git is installed on the board image (the workbook clones the repository).
+- [ ] `curl` is on the board image (the guide pipes the installer from GitHub); `git` too, for the clone alternative.
 - [ ] Run the script on a board image identical to the participants' and record how long it takes. It downloads ros-jazzy-desktop, which is large; many boards downloading at once can saturate venue internet. For more than a few boards, consider a local apt cache (for example apt-cacher-ng) or pre-installing ROS 2 so the script only verifies.
 - [ ] Confirm the script ends with "installed and working" and that a second run is quick and makes no changes.
 - [ ] Confirm the script's full apt upgrade does not break the prepared workshop workspace: after it, rebuild ~/ros2_ws and run the Gazebo steps. Use SKIP_UPGRADE=1 if the upgrade causes problems.
-- [ ] Headless turtlesim works: QT_QPA_PLATFORM=offscreen ros2 run turtlesim turtlesim_node over SSH, and /turtle1/pose changes after a Twist.
+- [ ] Turtlesim works over SSH both ways: in the browser display (`http://<board-ip>:6080`, `DISPLAY=:99`) and with `QT_QPA_PLATFORM=offscreen`; `/turtle1/pose` changes after a Twist.
+- [ ] The browser display service (`ros2-web-display`) starts after a reboot, and port 6080 is reachable from laptops on the venue network. It is an unauthenticated view of the virtual display, so use it only on the workshop LAN.
 
 ## Prepare the VENTUNO Q image
 - [ ] Ubuntu 24.04 arm64 boots and SSH works.
@@ -54,7 +55,7 @@ sudo apt install -y curl software-properties-common git ros-dev-tools ros-jazzy-
 python3 -m pip install --user --break-system-packages edge_impulse_linux arduino-router-bridge
 ~~~
 
-The APT list supplies pyaudio as python3-pyaudio. If installing pyaudio with pip instead, install portaudio19-dev first. See [Ubuntu/README.md](Ubuntu/README.md) for dependency roles, Debian support limits, and upstream package links.
+The APT list supplies pyaudio as python3-pyaudio. If installing pyaudio with pip instead, install portaudio19-dev first. See [Ubuntu/README.md](https://github.com/carrycooldude/Simulation-RoS2/blob/main/Ubuntu/README.md) for dependency roles, Debian support limits, and upstream package links.
 
 4. Initialise rosdep (once per board; skip `rosdep init` if /etc/ros/rosdep/sources.list.d already exists), clone the repo, and build the ROS workspace:
 
@@ -81,7 +82,7 @@ install -m 755 ~/Simulation-RoS2/models/demo-ros2-ventunoq-simulation-linux-aarc
 
 The launch file loads /home/arduino/ros2_ws/models/edgeimpulse/ventunoq_obstacle_cpu.eim by default; set VENTUNOQ_EI_MODEL to use another path. Confirm the detector log reports a successful model load.
 
-The checked-in Ubuntu/setup_ventunoq_ros_gazebo.sh is the copy captured from the prepared board. It still generates an older detections-based controller, so it can overwrite the classification controller above; do not run it on a fresh board without reviewing it first. The archive also did not include the Docker build context for a new RouterBridge proxy image. A prepared VQ with the existing proxy image/container is still required for the Arduino MCU exercise. Full details are in [Ubuntu/README.md](Ubuntu/README.md).
+The checked-in Ubuntu/setup_ventunoq_ros_gazebo.sh is the copy captured from the prepared board. It still generates an older detections-based controller, so it can overwrite the classification controller above; do not run it on a fresh board without reviewing it first. The archive also did not include the Docker build context for a new RouterBridge proxy image. A prepared VQ with the existing proxy image/container is still required for the Arduino MCU exercise. Full details are in [Ubuntu/README.md](https://github.com/carrycooldude/Simulation-RoS2/blob/main/Ubuntu/README.md).
 
 ## Edge Impulse model: offline participant path
 Participants do not train a model or sign in to Studio during this workbook. The organizer must supply a working artifact or preloaded board.
@@ -126,5 +127,5 @@ Pin versions of the RouterBridge library, router ROS proxy, ROS, and App Lab. Th
 - [ ] Record board image date, versions, checksums, IP placeholders, and model labels.
 - [ ] Update VENTUNO_Q_IP, LAPTOP_IP, and GROUP_ID per venue.
 - [ ] Copy the updated Ubuntu/run_ventunoq_sim.sh to ~/run_ventunoq_sim.sh on every board. It honours ROS_DOMAIN_ID/GZ_PARTITION from the shell and recreates the proxy container for that domain.
-- [ ] Print the quick start and retain TROUBLESHOOTING.md for the facilitator.
+- [ ] Share the GitHub Pages link with participants, print the quick start, and keep the [troubleshooting page](../troubleshooting.md) open for the facilitator.
 - [ ] Run a cold-boot rehearsal without internet and without AI assistant access.
