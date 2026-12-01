@@ -5,8 +5,9 @@
 # "Getting Started with ROS 2 on VENTUNO Q":
 #   https://docs.arduino.cc/tutorials/ventuno-q/getting-started-ros2/
 #
-#   1. Check the board (arm64, Ubuntu 24.04, internet).
-#   2. Update the system (and repair the known qcom-adreno-common1 upgrade error).
+#   1. Check the board (arm64, Ubuntu 24.04).
+#   2. Check internet access and update the system (and repair the known
+#      qcom-adreno-common1 upgrade error).
 #   3. Align and hold the ALSA packages to the Ubuntu 24.04 version ROS 2 needs.
 #   4. Configure a UTF-8 locale.
 #   5. Add the ROS 2 apt repository and signing key.
@@ -64,14 +65,14 @@ check_board() {
   while true; do sudo -n true; sleep 50; kill -0 "$$" 2>/dev/null || exit; done 2>/dev/null &
   SUDO_KEEPALIVE=$!
   trap 'kill "$SUDO_KEEPALIVE" 2>/dev/null || true' EXIT
-  if ! getent hosts packages.ros.org >/dev/null 2>&1; then
-    fail "No internet/DNS on the board. Connect Wi-Fi first (sudo nmtui) and run the script again."
-  fi
-  ok "Internet reachable"
 }
 
 update_system() {
   say "Updating the system"
+  if ! getent hosts packages.ros.org >/dev/null 2>&1; then
+    fail "No internet/DNS on the board. Connect Wi-Fi first (sudo nmtui) and run the script again."
+  fi
+  ok "Internet reachable"
   "${APT[@]}" update
   if [[ "${SKIP_UPGRADE:-0}" == "1" ]]; then
     info "SKIP_UPGRADE=1: skipping apt upgrade"

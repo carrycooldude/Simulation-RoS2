@@ -26,8 +26,8 @@ It installs ROS 2 Jazzy on the board's Ubuntu and checks that it works. It print
 
 | Stage | What it does | Why | Arduino tutorial section |
 |---|---|---|---|
-| 1/9 Check the board | Confirms a VENTUNO Q (arm64) on Ubuntu 24.04 with internet | ROS 2 Jazzy is built for Ubuntu 24.04 | Software Requirements |
-| 2/9 Update the system | Installs the latest Ubuntu updates; fixes the known `qcom-adreno-common1` update error | Avoids version conflicts during the install | Setting Up the System, Troubleshooting |
+| 1/9 Check the board | Confirms a VENTUNO Q (arm64) running Ubuntu 24.04 | ROS 2 Jazzy is built for Ubuntu 24.04 | Software Requirements |
+| 2/9 Update the system | Checks internet access, installs the latest Ubuntu updates, and fixes the known `qcom-adreno-common1` update error | Avoids version conflicts during the install | Setting Up the System, Troubleshooting |
 | 3/9 Fix the audio libraries | Sets the ALSA packages to the Ubuntu 24.04 version and holds them there | The board's newer ALSA would block the ROS 2 install | Aligning the ALSA Packages |
 | 4/9 Set language settings | Makes sure the system locale is UTF-8 | Required by ROS 2 | Installing ROS 2 Jazzy |
 | 5/9 Add the ROS 2 package source | Adds the official ROS 2 apt repository and its signing key | Tells Ubuntu where to download ROS 2 from | Installing ROS 2 Jazzy |
