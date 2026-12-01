@@ -4,8 +4,9 @@ Beginner-first workshop kit for the Demo-RoS2 simulated rover. The Arduino VENTU
 
 ## Start here
 1. Organizer: PREP_CHECKLIST.md and FACILITATOR_GUIDE.md.
-2. Participant: WORKSHOP.md from Step 0.
-3. Errors: TROUBLESHOOTING.md.
+2. Participant: WORKSHOP.md from Step 0. Kit: 1x VENTUNO Q and 1x power adapter; the board is used headless over SSH or USB.
+3. ROS 2 install: participants run Ubuntu/install_ros2_jazzy.sh, a one-command version of Arduino's [Getting Started with ROS 2 on VENTUNO Q](https://docs.arduino.cc/tutorials/ventuno-q/getting-started-ros2/).
+4. Errors: TROUBLESHOOTING.md.
 
 ## Verified architecture
 - Gazebo Sim server, ROS 2 Jazzy, simulated camera, Edge Impulse inference, and safety controller run on the VENTUNO Q (Ubuntu 24.04 arm64, Gazebo Harmonic).
@@ -40,6 +41,7 @@ The model seen in the board logs was carrycooldude/Demo-RoS2-VentunoQ-Simulation
 - FACILITATOR_GUIDE.md — agenda, narration, and checkpoints.
 - TROUBLESHOOTING.md — known failure symptoms.
 - scripts/Start-GazeboViewer.ps1 — optional Windows viewer launcher.
+- Ubuntu/install_ros2_jazzy.sh — one-command ROS 2 Jazzy install and self-test on the VENTUNO Q.
 
 ## Observed versions
 App Lab 0.12.0; Arduino_RouterBridge_ROS 0.0.2; Ubuntu 24.04.5 arm64; ROS 2 Jazzy; Gazebo Harmonic / gz-sim 8.x; ROS_DOMAIN_ID=0; GZ_PARTITION=ventunoq_demo_ros2 (single-board defaults; the workbook sets per-group values).

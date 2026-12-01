@@ -3,18 +3,22 @@
 ## Workshop promise
 Participants follow WORKSHOP.md without prior ROS, Linux, Gazebo, or ML knowledge and without an AI coding assistant. The organizer supplies a prepared VENTUNO Q image and model.
 
-## Suggested 90-minute agenda
+## Suggested agenda
 
-| Time | Activity | Checkpoint |
-|---|---|---|
-| 0–10 min | Explain VENTUNO Q MPU/MCU, App Lab, ROS 2, Gazebo | Board and laptop roles are clear |
-| 10–20 min | Inspect App Lab sketch and RouterBridge library | Find /workshop/cmd_vel |
-| 20–35 min | Start the VQ simulation; open Windows GUI | World appears and clock advances |
-| 35–45 min | Inspect ROS graph and Edge Impulse result | clear and obstacle labels appear |
-| 45–60 min | Publish safe command and compare odometry | X position changes only when clear |
-| 60–70 min | Move obstacle and demonstrate gate | Obstacle blocks motion |
-| 70–80 min | Check proxy and MCU LED | RouterBridge path responds |
-| 80–90 min | Review architecture and limitations | Participants explain compute/display split |
+Times assume the install script takes about 20 minutes. Measure it on the venue network in rehearsal and adjust; use the waiting time to teach ROS 2 concepts.
+
+| Time | Activity | Workbook | Checkpoint |
+|---|---|---|---|
+| 0–10 min | Kit check, power on, connect headless over SSH or USB | Step 0 | Two board terminals open |
+| 10–30 min | Start the ROS 2 install script; explain MPU/MCU, ROS 2 nodes/topics while it runs | Step 1 | Script ends with "installed and working" |
+| 30–45 min | Run turtlesim headless, drive it, read its pose | Step 2 | Pose changes after the Twist command |
+| 45–55 min | Inspect App Lab sketch and RouterBridge library | Step 3 | Find /workshop/cmd_vel |
+| 55–70 min | Start the VQ simulation; open Windows GUI | Steps 4–6 | World appears and clock advances |
+| 70–80 min | Inspect ROS graph and Edge Impulse result | Steps 7–8 | clear and obstacle labels appear |
+| 80–95 min | Clear path, publish safe command, compare odometry | Step 9 | X position changes only when clear |
+| 95–105 min | Move obstacle and demonstrate gate | Step 10 | Obstacle blocks motion |
+| 105–115 min | Check proxy and MCU LED | Step 11 | RouterBridge path responds |
+| 115–125 min | Stop, review architecture and limitations | Step 12 | Participants explain compute/display split |
 
 ## Package roles
 
@@ -35,21 +39,24 @@ The Ubuntu APT and Python dependency list is in Ubuntu/README.md. The fresh-boar
 
 ## Cold-boot rehearsal
 Complete PREP_CHECKLIST.md, then rehearse:
-1. Boot VQ; obtain board and laptop IPs.
-2. SSH in, source ROS/workspace, set ROS_DOMAIN_ID=<GROUP_ID> and GZ_PARTITION=ventunoq_group<GROUP_ID>. Rehearse with at least two boards on the venue LAN to confirm groups do not see each other.
-3. Start ~/run_ventunoq_sim.sh and keep terminal open.
-4. Start the Windows GUI with matching partition and opposite relay IP.
-5. Confirm the world is visible and Gazebo clock advances.
-6. Check ros2 node list and ros2 node info /ventunoq_classification_drive.
-7. Read one classification.
-8. Move training_obstacle away, wait for clear, publish brief /arduino/cmd_vel, and compare odometry.
-9. Put obstacle back; verify the gate blocks motion.
-10. Run the cleaned App Lab copy; check proxy log and MCU LED with /workshop/cmd_vel.
-11. Stop all processes and repeat after cold boot.
+1. Boot VQ headless (no monitor); obtain board and laptop IPs; connect over SSH and over USB (adb).
+2. Run Ubuntu/install_ros2_jazzy.sh from a fresh clone of main and time it. Run turtlesim headless and drive it.
+3. SSH in, source ROS/workspace, set ROS_DOMAIN_ID=<GROUP_ID> and GZ_PARTITION=ventunoq_group<GROUP_ID>. Rehearse with at least two boards on the venue LAN to confirm groups do not see each other.
+4. Start ~/run_ventunoq_sim.sh and keep terminal open.
+5. Start the Windows GUI with matching partition and opposite relay IP.
+6. Confirm the world is visible and Gazebo clock advances.
+7. Check ros2 node list and ros2 node info /ventunoq_classification_drive.
+8. Read one classification.
+9. Move training_obstacle away, wait for clear, publish brief /arduino/cmd_vel, and compare odometry.
+10. Put obstacle back; verify the gate blocks motion.
+11. Run the cleaned App Lab copy; check proxy log and MCU LED with /workshop/cmd_vel.
+12. Stop all processes and repeat after cold boot.
 
 If the model currently downloads from a hosted project, test with internet disconnected. Replace that dependency with a local .eim asset or prepared image before promising an offline workshop.
 
 ## Suggested narration
+- “There is no monitor on this board. Everything we do is over SSH, the same way you would work on a robot.”
+- “Installing ROS 2 here is one script of standard Ubuntu packages: no cross-compiling, no custom image.”
 - “The rover and camera are simulated. The VENTUNO Q runs the simulation and the ROS graph.”
 - “The laptop draws the view; the server and model run on the board.”
 - “The classifier provides labels and scores. The safety node forwards velocity only for a fresh clear result.”

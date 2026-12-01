@@ -2,6 +2,26 @@
 
 First identify where the failing process runs. Execute commands only in the named terminal.
 
+## USB: adb devices lists nothing or says unauthorized
+Use a USB-C data cable (some cables are charge-only) and try another laptop port. Confirm adb is installed (adb version). If the board shows as unauthorized, unplug and reconnect, then accept any prompt; run adb kill-server and adb devices again. If ssh -p 2222 arduino@localhost is refused, run adb forward tcp:2222 tcp:22 again; the forward ends when the cable is unplugged.
+
+## Install script stops with ERROR
+Read the last lines on screen; the script names the problem. The full log is ~/ros2_install.log. After fixing the cause, run the same command again: finished stages are skipped.
+- "No internet/DNS on the board": join Wi-Fi with sudo nmtui, check with ping -c 3 packages.ros.org, then rerun.
+- "Run this script as the normal user": do not prefix it with sudo.
+- An apt error mentioning qcom-adreno-common1: the script already retries with sudo apt --fix-broken install. If it still fails, run that command by hand, then sudo apt-get check, then rerun.
+- "unmet dependencies ... libasound2-dev": the ALSA packages are newer than ROS 2 Jazzy expects. Rerun the script; stage 3/8 aligns and holds them. See Aligning the ALSA Packages in Arduino's ROS 2 tutorial.
+- "Could not get lock /var/lib/dpkg/lock": another update is running in the background. Wait a few minutes and rerun.
+
+## ros2: command not found
+The current terminal was opened before installation. Run source ~/.bashrc, or source /opt/ros/jazzy/setup.bash, then printenv ROS_DISTRO should print jazzy.
+
+## turtlesim: could not connect to display / Qt platform plugin error
+There is no display over SSH. In the turtlesim terminal run export QT_QPA_PLATFORM=offscreen, then start ros2 run turtlesim turtlesim_node again.
+
+## turtlesim: ros2 topic list does not show /turtle1/pose
+Terminal A and Terminal B must use the same ROS_DOMAIN_ID. Run export ROS_DOMAIN_ID=<GROUP_ID> in both, and check turtlesim is still running in Terminal A. A turtle that moves without your commands means another group shares your domain number.
+
 ## PowerShell: export is not recognized
 PowerShell uses assignments:
 

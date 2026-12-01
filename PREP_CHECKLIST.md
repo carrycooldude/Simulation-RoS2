@@ -3,13 +3,23 @@
 A preconfigured board is recommended. Installing everything live is not suitable for a first-time audience.
 
 ## Hardware and room
-- [ ] VENTUNO Q with approved supply, per group or a shared instructor board.
+- [ ] Participant kit per group: 1x VENTUNO Q and 1x power adapter. No monitor, keyboard, or mouse; everything is done headless over SSH.
+- [ ] Spare USB-C data cables for the USB/ADB fallback, and adb (Android SDK Platform-Tools) on participant laptops.
 - [ ] Windows laptop with admin rights, plus a spare.
 - [ ] VQ and laptop on the same LAN; verify peer-to-peer traffic is allowed.
 - [ ] Projector and backup power/network cables.
 - [ ] Share event IPs and SSH access privately; do not print a shared password.
 - [ ] Assign each group a unique number from 1 to 101 (<GROUP_ID>). Participants use it as ROS_DOMAIN_ID and in GZ_PARTITION=ventunoq_group<GROUP_ID>. Never give two boards on the same LAN the same number.
 - [ ] If several participants share one board, decide who runs ~/run_ventunoq_sim.sh. Only one simulation may run per board; everyone else uses only Terminal B commands.
+
+## Participant ROS 2 install (workbook Step 1)
+- [ ] Merge the workshop branch to main before the event: participants clone main and run Ubuntu/install_ros2_jazzy.sh from it.
+- [ ] Each board has finished App Lab first-time setup, has SSH enabled, and joins the venue Wi-Fi automatically.
+- [ ] git is installed on the board image (the workbook clones the repository).
+- [ ] Run the script on a board image identical to the participants' and record how long it takes. It downloads ros-jazzy-desktop, which is large; many boards downloading at once can saturate venue internet. For more than a few boards, consider a local apt cache (for example apt-cacher-ng) or pre-installing ROS 2 so the script only verifies.
+- [ ] Confirm the script ends with "installed and working" and that a second run is quick and makes no changes.
+- [ ] Confirm the script's full apt upgrade does not break the prepared workshop workspace: after it, rebuild ~/ros2_ws and run the Gazebo steps. Use SKIP_UPGRADE=1 if the upgrade causes problems.
+- [ ] Headless turtlesim works: QT_QPA_PLATFORM=offscreen ros2 run turtlesim turtlesim_node over SSH, and /turtle1/pose changes after a Twist.
 
 ## Prepare the VENTUNO Q image
 - [ ] Ubuntu 24.04 arm64 boots and SSH works.
