@@ -15,7 +15,7 @@
 ## What ran where, and what we did not prove
 
 - The Gazebo server, the ROS 2 graph, the Edge Impulse model, and the safety controller all ran on the VENTUNO Q Linux processor. The laptop only drew the picture.
-- The MCU ran the sketch and set a GPIO output (the built-in LED) from `/workshop/cmd_vel` messages.
+- The MCU ran the sketch and set an IO output (the built-in LED) from `/workshop/cmd_vel` messages.
 - The detector log shows that the model loaded and produced results on the VENTUNO Q. It does not show which hardware executed the model. A `.eim` export can run on the CPU, and nothing in today's logs reports NPU use. To claim NPU acceleration you would need an NPU-capable export and runtime, plus a measurement such as inference time or NPU utilisation compared with a CPU-only run. Arduino's [NPU guide](https://docs.arduino.cc/tutorials/ventuno-q/npu-guide/) explains the options.
 
 ## You have completed the lab when
@@ -26,7 +26,7 @@
 - [ ] The ROS simulation and model run on the VENTUNO Q.
 - [ ] You can read the clear/obstacle classification.
 - [ ] The simulated rover moves only on `clear`, and odometry changes.
-- [ ] You controlled the MCU's GPIO (the built-in LED) from ROS 2.
+- [ ] You controlled the MCU's IO (the built-in LED) from ROS 2.
 - [ ] You can explain why the logs do not establish NPU use.
 
 ## Keep going
@@ -35,4 +35,4 @@ See [Resources](../resources.md) for the next tutorials: ROS 2 perception with r
 
 ---
 
-Previous: [Step 11: GPIO control over ROS 2](routerbridge.md) · Back to [Home](../index.md)
+Previous: [Step 11: IO control over ROS 2](routerbridge.md) · Back to [Home](../index.md)

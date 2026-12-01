@@ -6,7 +6,7 @@
 
 Hands-on workshop at [ROSCon India 2026](https://rosconindia.in/), presented by [Arduino](https://www.arduino.cc/) and [Qualcomm](https://www.qualcomm.com/): Wednesday 2 December 2026, 14:00–17:30, JN Tata Auditorium, IISc Bengaluru. [Session overview (PDF)](https://drive.google.com/file/d/1EdZmidR9OcRPYOWFnlLY1VjoRfJmmGNi/view).
 
-Build a robot application on the VENTUNO Q: ROS 2 on the board, a Gazebo rover whose camera is classified by an on-board Edge Impulse model, a safety controller that only drives when the path is clear, and GPIO control of the board's microcontroller over ROS 2 through the Arduino ROS bridge library.
+Build a robot application on the VENTUNO Q: ROS 2 on the board, a Gazebo rover whose camera is classified by an on-board Edge Impulse model, a safety controller that only drives when the path is clear, and IO control of the board's microcontroller over ROS 2 through the Arduino ROS bridge library.
 
 **Workshop site: https://carrycooldude.github.io/Simulation-RoS2/**
 

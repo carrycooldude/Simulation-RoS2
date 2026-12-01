@@ -49,7 +49,7 @@ nav:
       - "Step 2: Turtlesim": guide/turtlesim.md
       - "Step 3: App Lab sketch": guide/app-lab.md
       - "Steps 4-10: Rover simulation": guide/simulation.md
-      - "Step 11: GPIO control over ROS 2": guide/routerbridge.md
+      - "Step 11: IO control over ROS 2": guide/routerbridge.md
       - "Step 12: Wrap-up": guide/wrap-up.md
   - Troubleshooting: troubleshooting.md
   - Resources: resources.md

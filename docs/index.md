@@ -31,7 +31,7 @@ Build a robot application on the Arduino VENTUNO Q, from first boot to a running
 | 2. Set up | Connect to the board, install ROS 2, try turtlesim | [Steps 0–2](guide/connect.md) | 14:30–15:15 |
 | 3. Arduino App Lab | Look at the sketch that runs on the microcontroller | [Step 3](guide/app-lab.md) | 15:15–15:30 |
 | 4. Simulation and Edge AI | Run the Gazebo rover, read the Edge Impulse result, drive it through the safety gate | [Steps 4–10](guide/simulation.md) | 15:30–16:40 |
-| 5. ROS 2 to the microcontroller | GPIO control over ROS 2 | [Step 11](guide/routerbridge.md) | 16:40–17:05 |
+| 5. ROS 2 to the microcontroller | IO control over ROS 2 | [Step 11](guide/routerbridge.md) | 16:40–17:05 |
 | 6. Wrap-up | Review what ran where, questions | [Step 12](guide/wrap-up.md) | 17:05–17:30 |
 
 Times are approximate.

@@ -224,4 +224,4 @@ timeout --signal=INT 2s ros2 topic pub --rate 10 /arduino/cmd_vel geometry_msgs/
 
 ---
 
-Previous: [Step 3: App Lab sketch](app-lab.md) · Next: [Step 11: GPIO control over ROS 2](routerbridge.md)
+Previous: [Step 3: App Lab sketch](app-lab.md) · Next: [Step 11: IO control over ROS 2](routerbridge.md)

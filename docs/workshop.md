@@ -38,7 +38,7 @@ Three and a half hours: a presentation first, then the hands-on session.
 | 2. Set up | Connect to the board, install ROS 2, try turtlesim | [Steps 0–2](guide/connect.md) | 14:30–15:15 |
 | 3. Arduino App Lab | The sketch that runs on the microcontroller | [Step 3](guide/app-lab.md) | 15:15–15:30 |
 | 4. Simulation and Edge AI | Gazebo rover, Edge Impulse classifier, safety gate | [Steps 4–10](guide/simulation.md) | 15:30–16:40 |
-| 5. ROS 2 to the microcontroller | GPIO control over ROS 2 with the Arduino ROS bridge | [Step 11](guide/routerbridge.md) | 16:40–17:05 |
+| 5. ROS 2 to the microcontroller | IO control over ROS 2 with the Arduino ROS bridge | [Step 11](guide/routerbridge.md) | 16:40–17:05 |
 | 6. Wrap-up | Review what ran where, questions | [Step 12](guide/wrap-up.md) | 17:05–17:30 |
 
 Times are approximate; the ROS 2 install time depends on the venue network.
@@ -67,7 +67,7 @@ A camera is optional: the Gazebo simulation provides the rover's camera images.
 - Installing ROS 2 Jazzy on the board and using the core tools: nodes, topics, services.
 - Running a Gazebo simulation on the board and viewing it from your laptop.
 - Using an Edge Impulse model inside ROS 2, and gating robot motion on its result.
-- Controlling the microcontroller's GPIO from ROS 2 with the Arduino ROS bridge library, instead of micro-ROS.
+- Controlling the microcontroller's IO from ROS 2 with the Arduino ROS bridge library, instead of micro-ROS.
 
 ## Who is running it
 

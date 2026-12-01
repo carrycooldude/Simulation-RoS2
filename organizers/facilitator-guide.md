@@ -17,7 +17,7 @@ ROSCon India 2026 workshop day, Wednesday 2 December, 14:00–17:30 (3.5 hours):
 | 15:30–15:50 | 4. Simulation and Edge AI | Start the board simulation; open the laptop Gazebo view | [Steps 4–6](../docs/guide/simulation.md) | World appears and clock advances |
 | 15:50–16:05 | 4. Simulation and Edge AI | ROS graph and Edge Impulse classification | [Steps 7–8](../docs/guide/simulation.md#step-7-check-the-ros-graph) | `clear` and `obstacle` labels appear |
 | 16:05–16:40 | 4. Simulation and Edge AI | Clear the path, drive, prove the obstacle gate | [Steps 9–10](../docs/guide/simulation.md#step-9-clear-the-path-and-move-the-simulated-rover) | Rover moves only when clear |
-| 16:40–17:05 | 5. ROS 2 to the microcontroller | GPIO control over ROS 2: proxy log, drive the built-in LED | [Step 11](../docs/guide/routerbridge.md) | LED responds to `/workshop/cmd_vel` |
+| 16:40–17:05 | 5. ROS 2 to the microcontroller | IO control over ROS 2: proxy log, drive the built-in LED | [Step 11](../docs/guide/routerbridge.md) | LED responds to `/workshop/cmd_vel` |
 | 17:05–17:30 | 6. Wrap-up | Stop, review what ran where, NPU discussion, questions | [Step 12](../docs/guide/wrap-up.md) | Participants explain the compute/display split |
 
 ## Package roles
