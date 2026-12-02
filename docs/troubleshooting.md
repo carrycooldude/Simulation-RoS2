@@ -65,21 +65,6 @@ Terminal A and Terminal B must use the same `ROS_DOMAIN_ID`. Run `export ROS_DOM
 
 ## Gazebo display
 
-### macOS: brew install gz-harmonic fails with "Too many open files"
-
-macOS limits how many files a Terminal window may have open (often 256), and the Gazebo install opens more. Raise the limit for that window, then install again, in the same window:
-
-```bash
-ulimit -n 4096
-brew install gz-harmonic
-```
-
-This only affects that Terminal window. If Homebrew instead refuses to install from the Gazebo source, run `brew trust osrf/simulation` first.
-
-### gz: command not found, or Gazebo is not installed on the laptop
-
-Install the viewer first: [Install the Gazebo viewer](guide/install-gazebo.md). On Windows, run it through Pixi from the `gz-harmonic-gui` folder (`pixi run gz sim -g`), not as plain `gz`.
-
 ### gz: command not found (laptop)
 
 The Gazebo viewer is not installed on the laptop, or not in this terminal's PATH. Install it with [Install the Gazebo viewer](guide/install-gazebo.md). On Windows, run it through Pixi from the `gz-harmonic-gui` folder (`pixi run gz sim -g`), not as plain `gz`.
@@ -90,7 +75,14 @@ Homebrew needs you to trust the Gazebo package source once: `brew trust osrf/sim
 
 ### macOS: The maximum number of open files on this system has been reached
 
-Raise the limit for that Terminal window, then rerun the install in the same window: `ulimit -n 4096` then `brew install gz-harmonic`. Downloads already completed are reused.
+Also shown as "Too many open files". macOS limits how many files a Terminal window may have open (often 256), and the Gazebo install opens more. Raise the limit for that window, then rerun the install in the same window:
+
+```bash
+ulimit -n 4096
+brew install gz-harmonic
+```
+
+This only affects that Terminal window. Downloads already completed are reused.
 
 ### Gazebo opens but the world is missing
 
