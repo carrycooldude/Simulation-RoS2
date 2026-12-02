@@ -49,6 +49,7 @@ info() { printf '      %s\n' "$*"; }
 ok()   { printf '      \033[1;32mOK\033[0m %s\n' "$*"; }
 warn() { printf '      \033[1;33m!!\033[0m %s\n' "$*"; }
 fail() { printf '\n\033[1;31mERROR:\033[0m %s\n' "$*" >&2; printf 'Full log: %s\n' "$LOG_FILE" >&2; exit 1; }
+on_error() { local rc=$?; fail "Stopped unexpectedly at line $1 (exit code $rc). Run the same command again; if it repeats, share the log."; }
 board_ip() { hostname -I 2>/dev/null | awk '{print $1}'; }
 
 check_board() {
@@ -88,10 +89,13 @@ update_system() {
 
 align_alsa() {
   say "Aligning ALSA audio packages with Ubuntu 24.04"
-  local alsa_version="$ALSA_DEFAULT_VERSION" needs_alsa=0 pkg installed
-  if ! apt-cache madison libasound2t64 | awk -F'|' '{gsub(/ /,"",$2); print $2}' | grep -qx "$alsa_version"; then
+  local alsa_version="$ALSA_DEFAULT_VERSION" needs_alsa=0 pkg installed madison
+  # Read the version list once; parsing it from a variable avoids pipes that
+  # end early (SIGPIPE), which pipefail would turn into a silent exit.
+  madison="$(apt-cache madison libasound2t64)"
+  if ! awk -F'|' -v want="$alsa_version" '{gsub(/ /,"",$2)} $2 == want {found=1} END {exit !found}' <<<"$madison"; then
     # Ubuntu published a newer update: use the noble-updates version from ports.ubuntu.com.
-    alsa_version="$(apt-cache madison libasound2t64 | awk -F'|' '/ports\.ubuntu\.com/ && /noble-updates/ {gsub(/ /,"",$2); print $2; exit}')"
+    alsa_version="$(awk -F'|' '/ports\.ubuntu\.com/ && /noble-updates/ && !done {gsub(/ /,"",$2); print $2; done=1}' <<<"$madison")"
     [[ -n "$alsa_version" ]] || fail "Could not find the Ubuntu noble-updates version of libasound2t64."
   fi
   info "Target ALSA version: $alsa_version"
@@ -260,6 +264,9 @@ EOF
 main() {
   # Keep a full log for the facilitator while still showing progress on screen.
   exec > >(tee -a "$LOG_FILE") 2>&1
+  # Never stop silently: report the failing line if any command fails unexpectedly.
+  set -E
+  trap 'on_error $LINENO' ERR
   echo "=== ROS 2 ${ROS_DISTRO_NAME} install started $(date) ==="
   check_board
   update_system
