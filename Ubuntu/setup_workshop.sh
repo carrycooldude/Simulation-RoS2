@@ -35,6 +35,7 @@ info() { printf '      %s\n' "$*"; }
 ok()   { printf '      \033[1;32mOK\033[0m %s\n' "$*"; }
 warn() { printf '      \033[1;33m!!\033[0m %s\n' "$*"; }
 fail() { printf '\n\033[1;31mERROR:\033[0m %s\n' "$*" >&2; printf 'Full log: %s\n' "$LOG_FILE" >&2; exit 1; }
+on_error() { local rc=$?; fail "Stopped unexpectedly at line $1 (exit code $rc). Run the same command again; if it repeats, share the log."; }
 
 check_ros() {
   say "Checking ROS 2"
@@ -152,6 +153,9 @@ setup_router_access() {
 
 main() {
   exec > >(tee -a "$LOG_FILE") 2>&1
+  # Never stop silently: report the failing line if any command fails unexpectedly.
+  set -E
+  trap 'on_error $LINENO' ERR
   echo "=== Workshop workspace setup started $(date) ==="
   check_ros
   add_gazebo_source
