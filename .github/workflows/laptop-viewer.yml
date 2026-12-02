@@ -1,0 +1,77 @@
+name: laptop-viewer
+
+# Runs the participant laptop steps from docs/guide/install-gazebo.md on clean
+# Windows, macOS and Ubuntu machines, and checks that Gazebo Harmonic (8.x) works.
+# Keep the commands here identical to the ones in that page.
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - docs/guide/install-gazebo.md
+      - .github/workflows/laptop-viewer.yml
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - name: Install Pixi (docs step 1)
+        run: |
+          powershell -ExecutionPolicy ByPass -c "irm -useb https://pixi.sh/install.ps1 | iex"
+          # A new PowerShell window would pick this up from PATH; add it for the next CI steps.
+          "$env:USERPROFILE\.pixi\bin" | Out-File -FilePath $env:GITHUB_PATH -Append
+      - name: Create the project and add Gazebo (docs steps 2-3)
+        run: |
+          cd $env:USERPROFILE
+          mkdir gz-harmonic-gui
+          cd gz-harmonic-gui
+          pixi init
+          pixi add "gz-sim=8"
+      - name: Check (docs step 4)
+        run: |
+          cd "$env:USERPROFILE\gz-harmonic-gui"
+          pixi run gz sim --versions
+          $v = (pixi run gz sim --versions) -join " "
+          if ($v -notmatch '(^|\s)8\.') { throw "Expected Gazebo 8.x, got: $v" }
+
+  macos:
+    runs-on: macos-15
+    timeout-minutes: 90
+    steps:
+      - name: Install Gazebo Harmonic (docs step 2)
+        run: |
+          brew tap osrf/simulation
+          brew trust osrf/simulation
+          brew install gz-harmonic
+      - name: Check (docs step 3)
+        run: |
+          gz sim --versions
+          gz sim --versions | grep -E '(^|[[:space:]])8\.'
+
+  ubuntu:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    steps:
+      - name: Install Gazebo Harmonic (docs step 1)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y curl lsb-release gnupg
+          sudo curl https://packages.osrfoundation.org/gazebo.gpg --output /usr/share/keyrings/pkgs-osrf-archive-keyring.gpg
+          echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/pkgs-osrf-archive-keyring.gpg] https://packages.osrfoundation.org/gazebo/ubuntu-stable $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/gazebo-stable.list > /dev/null
+          sudo apt-get update
+          sudo apt-get install -y gz-harmonic
+      - name: Check (docs step 2)
+        run: |
+          gz sim --versions
+          gz sim --versions | grep -E '(^|[[:space:]])8\.'

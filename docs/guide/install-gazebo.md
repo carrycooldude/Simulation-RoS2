@@ -5,7 +5,7 @@ The rover simulation runs on the VENTUNO Q. To **see** it, your laptop needs the
 > [!IMPORTANT]
 > **Install this before the workshop.** It is a large download, and on some systems it builds from source. Doing it on venue Wi-Fi during the session will not finish in time.
 
-Follow the section for your laptop, then do the check at the end of it. These steps follow the official [Gazebo Harmonic install guides](https://gazebosim.org/docs/harmonic/install/).
+Follow the section for your laptop, then do the check at the end of it. These steps follow the official [Gazebo Harmonic install guides](https://gazebosim.org/docs/harmonic/install/), and the repository's `laptop-viewer` check runs exactly these commands on clean Windows, macOS and Ubuntu machines.
 
 ## Windows 10/11
 
@@ -26,27 +26,17 @@ Gazebo on Windows uses the [Pixi](https://pixi.sh/) package manager. Windows sup
     mkdir gz-harmonic-gui
     cd gz-harmonic-gui
     pixi init
-    notepad pixi.toml
     ```
 
-3. In Notepad, find the `[dependencies]` line and make that section read:
-
-    ```toml
-    [dependencies]
-    gz-sim = "8.*"
-    ```
-
-    Save and close Notepad.
-
-4. Download and install Gazebo (this takes a while):
+3. Add Gazebo Harmonic (Gazebo Sim 8) to the project. This downloads and installs it, so it takes a while:
 
     ```powershell
-    pixi install
+    pixi add "gz-sim=8"
     ```
 
-    Expected: `✔ The default environment has been installed.`
+    Expected: `✔ Added gz-sim` with a version starting with `8.`.
 
-5. Check it:
+4. Check it:
 
     ```powershell
     pixi run gz sim --versions
@@ -86,11 +76,11 @@ Gazebo on macOS uses [Homebrew](https://brew.sh/). Ready-made packages exist for
 
     ```bash
     sudo apt-get update
-    sudo apt-get install curl lsb-release gnupg
+    sudo apt-get install -y curl lsb-release gnupg
     sudo curl https://packages.osrfoundation.org/gazebo.gpg --output /usr/share/keyrings/pkgs-osrf-archive-keyring.gpg
     echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/pkgs-osrf-archive-keyring.gpg] https://packages.osrfoundation.org/gazebo/ubuntu-stable $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/gazebo-stable.list > /dev/null
     sudo apt-get update
-    sudo apt-get install gz-harmonic
+    sudo apt-get install -y gz-harmonic
     ```
 
 2. Check it:
