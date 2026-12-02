@@ -6,7 +6,7 @@ turtlesim is ROS 2's classic first example: a turtle on a 2D canvas that moves w
 |---|---|---|
 | How you see the turtle | In your web browser at `http://<VENTUNO_Q_IP>:6080` | By reading its `/turtle1/pose` topic |
 | Set in Terminal A | `export DISPLAY=:99` | `export QT_QPA_PLATFORM=offscreen` |
-| Needs | Stage 8/9 of the installer (on by default) | Nothing extra |
+| Needs | Stage 9/11 of the installer (on by default) | Nothing extra |
 
 ## Start turtlesim
 
@@ -14,7 +14,7 @@ If your team shares a board, one person starts turtlesim in Terminal A; everyone
 
 ### Open the browser display (laptop browser)
 
-The installer (stage 8/9) starts a virtual screen on the board, display `:99`, and serves it to your web browser on port **6080**. Open it in any browser on your laptop:
+The installer (stage 9/11) starts a virtual screen on the board, display `:99`, and serves it to your web browser on port **6080**. Open it in any browser on your laptop:
 
 | How you connect to the board | Open this address |
 |---|---|

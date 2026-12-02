@@ -18,7 +18,7 @@ Over SSH on the board:
 curl -fsSL https://raw.githubusercontent.com/carrycooldude/Simulation-RoS2/main/Ubuntu/install_ros2_jazzy.sh | bash
 ```
 
-What it does, in nine stages (following Arduino's [Getting Started with ROS 2 on VENTUNO Q](https://docs.arduino.cc/tutorials/ventuno-q/getting-started-ros2/)): checks the board, checks internet access and updates the system, fixes the audio libraries ROS 2 depends on, sets a UTF-8 locale, adds the ROS 2 package source, installs ROS 2 Jazzy with turtlesim and build tools, loads ROS 2 in every new terminal, adds a browser display for GUI apps at `http://<board-ip>:6080`, and tests the install with a talker/listener. Details: [Step 1: Install ROS 2](docs/guide/install-ros2.md).
+What it does, in eleven stages: it installs ROS 2 following Arduino's [Getting Started with ROS 2 on VENTUNO Q](https://docs.arduino.cc/tutorials/ventuno-q/getting-started-ros2/) (board check, system update, audio library fix, UTF-8 locale, ROS 2 package source, ROS 2 Jazzy with turtlesim and build tools, ROS 2 in every new terminal), downloads the workshop files to `~/Simulation-RoS2`, adds a browser display for GUI apps at `http://<board-ip>:6080`, tests ROS 2 with a talker/listener, and finally sets up the workshop simulation (Gazebo, Edge Impulse, `~/ros2_ws`) unless the board is preloaded. Details: [Step 1](docs/guide/install-ros2.md).
 
 ## Kit
 

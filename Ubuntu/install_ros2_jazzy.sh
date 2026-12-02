@@ -13,9 +13,14 @@
 #   5. Add the ROS 2 apt repository and signing key.
 #   6. Install ros-jazzy-desktop, turtlesim, colcon, and rosdep.
 #   7. Source ROS 2 automatically in every new terminal (~/.bashrc).
-#   8. Add a browser display, so GUI apps such as turtlesim can be seen without
+#   8. Download the workshop files (this repository) to ~/Simulation-RoS2,
+#      or update them if they are already there.
+#   9. Add a browser display, so GUI apps such as turtlesim can be seen without
 #      a monitor at http://<board-ip>:6080 (export DISPLAY=:99).
-#   9. Verify the install with the talker/listener demo.
+#  10. Verify the install with the talker/listener demo.
+#  11. Set up the workshop workspace (Gazebo Harmonic, bridges, Edge Impulse,
+#      ~/ros2_ws build, model, simulation launcher) by running
+#      Ubuntu/setup_workshop.sh, unless ~/ros2_ws is already preloaded.
 #
 # ROS 2 runs natively on the board's Ubuntu: no Docker container is needed.
 # Works headless over SSH or the USB-C (ADB) shell. Safe to run again.
@@ -27,6 +32,7 @@
 #   SKIP_UPGRADE=1   skip the full "apt upgrade" (faster on an already up-to-date board)
 #   WEB_DISPLAY=0    do not set up the browser display
 #   WEB_PORT=6080    port for the browser display
+#   WORKSHOP=0       install ROS 2 only; skip the workshop workspace (stage 11)
 
 set -euo pipefail
 
@@ -35,10 +41,14 @@ ALSA_DEFAULT_VERSION=1.2.11-1ubuntu0.3
 ALSA_PACKAGES=(libasound2t64 libasound2-data libasound2-dev)
 LOG_FILE="$HOME/ros2_install.log"
 WEB_DISPLAY="${WEB_DISPLAY:-1}"
+WORKSHOP="${WORKSHOP:-1}"
+WORKSPACE_STATUS="not set up"
 WEB_PORT="${WEB_PORT:-6080}"
 WEB_DISPLAY_NUM=99
 WEB_DIR=/opt/ros2-web-display
-TOTAL_STEPS=9
+REPO_URL=https://github.com/carrycooldude/Simulation-RoS2.git
+REPO_DIR="${REPO_DIR:-$HOME/Simulation-RoS2}"
+TOTAL_STEPS=11
 
 APT=(sudo env DEBIAN_FRONTEND=noninteractive apt-get -y
      -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold)
@@ -127,7 +137,7 @@ configure_locale() {
 
 add_ros_repository() {
   say "Adding the ROS 2 apt repository"
-  "${APT[@]}" install software-properties-common curl
+  "${APT[@]}" install software-properties-common curl git
   sudo add-apt-repository -y universe
   # A board prepared with the newer ros2-apt-source package already has the repository
   # in another file; adding a second entry with a different key makes apt fail.
@@ -167,6 +177,23 @@ persist_environment() {
   else
     echo "$source_line" >> "$HOME/.bashrc"
     ok "Added '$source_line' to ~/.bashrc"
+  fi
+}
+
+get_workshop_files() {
+  say "Getting the workshop files"
+  if [[ -d "$REPO_DIR/.git" ]]; then
+    if git -C "$REPO_DIR" pull --ff-only; then
+      ok "Workshop files updated in $REPO_DIR"
+    else
+      warn "Could not update $REPO_DIR (local changes or no network); keeping the existing copy."
+    fi
+  elif [[ -e "$REPO_DIR" ]]; then
+    warn "$REPO_DIR exists but is not a git checkout; leaving it unchanged."
+  elif git clone --depth 1 "$REPO_URL" "$REPO_DIR"; then
+    ok "Workshop files downloaded to $REPO_DIR"
+  else
+    warn "Could not download the workshop files. Later, run: git clone $REPO_URL $REPO_DIR"
   fi
 }
 
@@ -244,6 +271,29 @@ verify_install() {
   ok "Listener received: ${heard#*: }"
 }
 
+setup_workspace() {
+  say "Setting up the workshop workspace (Gazebo, Edge Impulse, ~/ros2_ws)"
+  if [[ "$WORKSHOP" == "0" ]]; then
+    info "WORKSHOP=0: skipping"
+    WORKSPACE_STATUS="skipped (WORKSHOP=0)"
+    return
+  fi
+  if [[ -f "$HOME/ros2_ws/install/setup.bash" ]]; then
+    ok "Workshop workspace already present in ~/ros2_ws (preloaded); skipping"
+    WORKSPACE_STATUS="ready (preloaded) in ~/ros2_ws"
+    return
+  fi
+  [[ -f "$REPO_DIR/Ubuntu/setup_workshop.sh" ]] \
+    || fail "Workshop files are missing, so the workspace cannot be set up. Check the network and run this installer again."
+  info "Running $REPO_DIR/Ubuntu/setup_workshop.sh (its own steps are numbered 1-8; this is the second long step)"
+  export REPO_DIR
+  if ! bash "$REPO_DIR/Ubuntu/setup_workshop.sh"; then
+    fail "ROS 2 is installed and working, but the workshop workspace setup failed (see above and ~/workshop_setup.log). Run this installer again to retry."
+  fi
+  ok "Workshop workspace ready in ~/ros2_ws"
+  WORKSPACE_STATUS="ready in ~/ros2_ws (log out and back in once before Step 5)"
+}
+
 finish() {
   local web_line=" Browser display: not installed (WEB_DISPLAY=0)"
   if [[ "$WEB_DISPLAY" != "0" ]]; then
@@ -255,6 +305,8 @@ finish() {
  ROS 2 ${ROS_DISTRO_NAME^} is installed and working on $(hostname).
 ${web_line}
  Open a NEW terminal (or run: source ~/.bashrc) to use ros2.
+ Workshop files: $REPO_DIR
+ Workshop workspace: ${WORKSPACE_STATUS}
  Next: workbook Step 2 - run turtlesim.
  Log saved to $LOG_FILE
 ============================================================
@@ -275,8 +327,10 @@ main() {
   add_ros_repository
   install_ros
   persist_environment
+  get_workshop_files
   setup_web_display
   verify_install
+  setup_workspace
   finish
 }
 

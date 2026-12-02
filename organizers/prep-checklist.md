@@ -40,7 +40,7 @@ A preconfigured board is recommended. Installing everything live is not suitable
 
 ## Fresh VENTUNO Q software setup (only when building a new board image)
 
-Quickest path: run `Ubuntu/install_ros2_jazzy.sh`, then `Ubuntu/setup_workshop.sh` (the same two scripts participants use in guide Steps 1 and 4). The manual steps below are the reference.
+Quickest path: run `Ubuntu/install_ros2_jazzy.sh`, the same one-command installer participants use in guide Step 1. It installs ROS 2, downloads the repository to `~/Simulation-RoS2`, and runs `Ubuntu/setup_workshop.sh` as its last stage. The manual steps below are the reference.
 Participants use a prepared VENTUNO Q. Use this section only to build a fresh image. The supported target is Ubuntu 24.04 Noble arm64, ROS 2 Jazzy, Gazebo Harmonic. These are Ubuntu APT .deb package names; Debian itself is not validated for this workshop.
 
 1. SSH to the board. Configure the official [ROS 2 Jazzy Ubuntu APT source](https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html) and [Gazebo Harmonic APT source](https://gazebosim.org/docs/harmonic/install_ubuntu/).

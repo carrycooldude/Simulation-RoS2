@@ -10,9 +10,9 @@ flowchart LR
   SC -- "/model/vehicle_blue/cmd_vel" --> ROVER["Gazebo rover"]
 ```
 
-## Step 4: Get the workshop workspace
+## Step 4: Check the workshop workspace
 
-The simulation, the Edge Impulse model, and the microcontroller bridge live in a ROS 2 workspace at `~/ros2_ws`. It comes from the [workshop repository](https://github.com/carrycooldude/Simulation-RoS2/tree/main/Ubuntu/ros2_ws/src). The organizers usually preload it on the boards.
+The simulation, the Edge Impulse model, and the microcontroller bridge live in a ROS 2 workspace at `~/ros2_ws`. It comes from the [workshop repository](https://github.com/carrycooldude/Simulation-RoS2/tree/main/Ubuntu/ros2_ws/src). The installer in [Step 1](install-ros2.md) set it up (stage 11), or the organizers preloaded it.
 
 ### VENTUNO Q, Terminal A
 
@@ -24,14 +24,13 @@ test -f ~/ros2_ws/install/setup.bash && echo "Workshop workspace found" || echo 
 
 If it says **found**, go on to "Load the workspace" below.
 
-If it says **missing**, set it up from GitHub. One person per board runs this; it installs Gazebo and the workshop packages and builds the workspace, so it takes a while:
+If it says **missing**, the installer's stage 11 did not finish (or was skipped with `WORKSHOP=0`). Run the workshop setup on its own. One person per board runs this; it installs Gazebo and the workshop packages and builds the workspace, so it takes a while:
 
 ```bash
-git clone https://github.com/carrycooldude/Simulation-RoS2.git ~/Simulation-RoS2
 bash ~/Simulation-RoS2/Ubuntu/setup_workshop.sh
 ```
 
-If `git clone` says the folder already exists, skip that line. When the script ends with "Workshop workspace is ready", log out (`exit`) and connect again with `ssh` so the new settings apply.
+When it ends with "Workshop workspace is ready", log out (`exit`) and connect again with `ssh` so the new settings apply.
 
 ### Load the workspace
 

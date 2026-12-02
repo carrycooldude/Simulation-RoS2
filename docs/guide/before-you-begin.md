@@ -49,12 +49,12 @@ Everything is in the GitHub repository **[carrycooldude/Simulation-RoS2](https:/
 | What | Where in the repository | Used in |
 |---|---|---|
 | ROS 2 installer | [`Ubuntu/install_ros2_jazzy.sh`](https://github.com/carrycooldude/Simulation-RoS2/blob/main/Ubuntu/install_ros2_jazzy.sh) | [Step 1](install-ros2.md) |
-| Workshop workspace setup | [`Ubuntu/setup_workshop.sh`](https://github.com/carrycooldude/Simulation-RoS2/blob/main/Ubuntu/setup_workshop.sh) | [Step 4](simulation.md#step-4-get-the-workshop-workspace), only if the board is not preloaded |
+| Workshop workspace setup | [`Ubuntu/setup_workshop.sh`](https://github.com/carrycooldude/Simulation-RoS2/blob/main/Ubuntu/setup_workshop.sh) | Run by the installer in Step 1 (stage 11); on its own in [Step 4](simulation.md#step-4-check-the-workshop-workspace) if needed |
 | ROS 2 workspace (Gazebo world, launch, safety controller, Edge Impulse node, Arduino proxy) | [`Ubuntu/ros2_ws/src`](https://github.com/carrycooldude/Simulation-RoS2/tree/main/Ubuntu/ros2_ws/src) | Steps 4–11 |
 | Edge Impulse model | [`models/`](https://github.com/carrycooldude/Simulation-RoS2/tree/main/models) | Step 5 |
 | App Lab project (to import) | [`AppLab/Demo-RoS2.zip`](https://github.com/carrycooldude/Simulation-RoS2/raw/main/AppLab/Demo-RoS2.zip) | [Step 3](app-lab.md) |
 
-The board does not need the files in advance: the steps download what they need.
+The board does not need the files in advance: the installer in Step 1 downloads them to `~/Simulation-RoS2`.
 
 ## Terminals
 

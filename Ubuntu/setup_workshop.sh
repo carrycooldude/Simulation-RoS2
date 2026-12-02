@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Set up the workshop's ROS 2 workspace on an Arduino VENTUNO Q from this GitHub repository.
 #
-# Run it after install_ros2_jazzy.sh, on a board where ~/ros2_ws is not preloaded:
+# install_ros2_jazzy.sh runs this as its last stage when ~/ros2_ws is not preloaded.
+# It can also be run on its own, after ROS 2 is installed:
 #   1. Check that ROS 2 Jazzy is installed.
 #   2. Add the Gazebo package source (packages.osrfoundation.org).
 #   3. Install Gazebo Harmonic, the ROS-Gazebo bridges, and the workshop's packages.
