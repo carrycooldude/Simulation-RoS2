@@ -80,9 +80,23 @@ This only affects that Terminal window. If Homebrew instead refuses to install f
 
 Install the viewer first: [Install the Gazebo viewer](guide/install-gazebo.md). On Windows, run it through Pixi from the `gz-harmonic-gui` folder (`pixi run gz sim -g`), not as plain `gz`.
 
+### gz: command not found (laptop)
+
+The Gazebo viewer is not installed on the laptop, or not in this terminal's PATH. Install it with [Install the Gazebo viewer](guide/install-gazebo.md). On Windows, run it through Pixi from the `gz-harmonic-gui` folder (`pixi run gz sim -g`), not as plain `gz`.
+
+### macOS: Refusing to load formula from untrusted tap osrf/simulation
+
+Homebrew needs you to trust the Gazebo package source once: `brew trust osrf/simulation`, then `brew install gz-harmonic` again.
+
+### macOS: The maximum number of open files on this system has been reached
+
+Raise the limit for that Terminal window, then rerun the install in the same window: `ulimit -n 4096` then `brew install gz-harmonic`. Downloads already completed are reused.
+
 ### Gazebo opens but the world is missing
 
-Check that:
+Most often the three settings were not set in the terminal that started `gz sim -g` (for example, it was typed in a new window). Close Gazebo and run the settings and `gz sim -g` together in one window, as in [Step 6](guide/simulation.md#step-6-view-the-simulation-on-your-laptop). To test without the window, run `gz topic -e -t /world/diff_drive/stats -n 1` in that terminal; it should print the board's `sim_time`.
+
+Otherwise, check that:
 
 - the VENTUNO Q simulation terminal is still open;
 - `GZ_PARTITION` matches on both sides;

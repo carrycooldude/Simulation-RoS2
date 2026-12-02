@@ -92,9 +92,25 @@ export GZ_IP=<LAPTOP_IP>
 gz sim -g
 ```
 
+For example, for group 1 with the board at `192.168.1.14` and the laptop at `192.168.1.24`: `GZ_PARTITION=ventunoq_group1`, `GZ_RELAY=192.168.1.14`, `GZ_IP=192.168.1.24`.
+
+> [!IMPORTANT]
+> Run the three settings and `gz sim -g` **in the same terminal window**, in that order. A new window, or `gz sim -g` typed on its own, starts without them: Gazebo then opens but stays empty, because it is looking for a simulation on your laptop instead of on the board. If that happens, close Gazebo and run all four lines again in one window.
+
 `gz sim -g` starts the Gazebo window only; the simulation keeps running on the VENTUNO Q.
 
-Expected: a window with the `diff_drive` world, ground, blue and green vehicles, and the red `training_obstacle`. Confirm the simulation clock advances.
+Expected: a window with the `diff_drive` world, ground, blue and green vehicles, and the red `training_obstacle`. Confirm the simulation clock (bottom right) advances.
+
+**Check the connection without the window.** In the same terminal (with the three settings), this prints the board's simulation time once:
+
+```bash
+gz topic -e -t /world/diff_drive/stats -n 1
+```
+
+Expected: a message with `sim_time` that is larger each time you run it. If it waits and prints nothing, the laptop cannot reach the board's simulation; see [Troubleshooting](../troubleshooting.md#gazebo-opens-but-the-world-is-missing).
+
+> [!NOTE]
+> **The simulation runs slower than real time.** The board renders the rover's camera in software and runs the Edge Impulse model at the same time, so Gazebo reports a real-time factor of about 0.25 (a quarter of real speed). Everything works, but the rover moves slowly and the Gazebo clock advances slower than a wall clock. In Step 9 the 3-second drive moves the rover only a short distance; that is expected.
 
 > [!TIP]
 > On Windows, if you downloaded the repository to your laptop, `.\scripts\Start-GazeboViewer.ps1 -VentunoQIp <VENTUNO_Q_IP> -LaptopIp <LAPTOP_IP> -Partition ventunoq_group<GROUP_ID>` does the same. If PowerShell refuses to run scripts, put `powershell -ExecutionPolicy Bypass -File` in front of it.
