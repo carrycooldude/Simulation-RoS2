@@ -54,13 +54,17 @@ The first time the viewer connects to the board, Windows Firewall may ask about 
 Gazebo on macOS uses [Homebrew](https://brew.sh/). Ready-made packages exist for macOS Sequoia on Apple Silicon (M1 and later); on other macOS versions Homebrew compiles Gazebo, which can take hours, so start early.
 
 1. Install Homebrew if you do not have it, following [brew.sh](https://brew.sh/).
-2. Install Gazebo Harmonic:
+2. Install Gazebo Harmonic. Run all four lines in the **same Terminal window**:
 
     ```bash
     brew tap osrf/simulation
     brew trust osrf/simulation
+    ulimit -n 4096
     brew install gz-harmonic
     ```
+
+    - `brew trust` marks the Gazebo package source as trusted; Homebrew will not install from it otherwise.
+    - `ulimit -n 4096` raises the number of files this Terminal window may have open at once. macOS often allows only 256, and the Gazebo install opens more, which otherwise fails with a "Too many open files" error. It only affects this window and does not change your system permanently.
 
 3. Check it:
 

@@ -49,6 +49,7 @@ jobs:
         run: |
           brew tap osrf/simulation
           brew trust osrf/simulation
+          ulimit -n 4096
           brew install gz-harmonic
       - name: Check (docs step 3)
         run: |
