@@ -51,6 +51,8 @@ Prefer to install ROS 2 by hand, one command at a time? See [Manual ROS 2 instal
 ============================================================
 ```
 
+The "Browser display" line is the address you open in your laptop browser in [Step 2](turtlesim.md#open-the-browser-display-laptop-browser) to watch turtlesim, for example `http://192.168.1.14:6080`.
+
 If it stops with `ERROR`, read the message: it says what to fix. Then run the same command again; stages that already completed run again quickly and change nothing. The full log is in `~/ros2_install.log`. See also [Troubleshooting](../troubleshooting.md#install-script-stops-with-error).
 
 ## Load ROS 2 into your terminals

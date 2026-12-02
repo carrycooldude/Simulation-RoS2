@@ -12,9 +12,24 @@ turtlesim is ROS 2's classic first example: a turtle on a 2D canvas that moves w
 
 If your team shares a board, one person starts turtlesim in Terminal A; everyone can open the browser display and drive the turtle from their own Terminal B.
 
-### Laptop browser (browser display only)
+### Open the browser display (laptop browser)
 
-Open `http://<VENTUNO_Q_IP>:6080`. You see an empty black screen: that is the board's virtual display `:99`, waiting for a window. Over USB, run `adb forward tcp:6080 tcp:6080` and open `http://localhost:6080` instead.
+The installer (stage 8/9) starts a virtual screen on the board, display `:99`, and serves it to your web browser on port **6080**. Open it in any browser on your laptop:
+
+| How you connect to the board | Open this address |
+|---|---|
+| Wi-Fi/Ethernet, by IP address | `http://<VENTUNO_Q_IP>:6080`, for example `http://192.168.1.14:6080` |
+| Wi-Fi/Ethernet, by board name | `http://<boardname>.local:6080`, for example `http://Arduino01.local:6080` |
+| USB-C cable | First run `adb forward tcp:6080 tcp:6080` in a laptop terminal, then open `http://localhost:6080` |
+
+The installer also prints your board's exact address at the end ("Browser display: http://…:6080"). To find it again, run `hostname -I` on the board and use the first address.
+
+What you see:
+
+- The page connects by itself. If it shows a **Connect** button instead, click it.
+- Until a program opens a window, the screen is **black**. That is normal.
+- When you start turtlesim with `DISPLAY=:99` (below), its window appears in the top-left corner of the page.
+- Keep the tab open. Everyone on your team can open the same address and watch the same screen.
 
 ### VENTUNO Q, Terminal A
 
@@ -43,7 +58,9 @@ Expected in the terminal:
 [INFO] [turtlesim]: Spawning turtle [turtle1] at x=[5.544445], y=[5.544445], theta=[0.000000]
 ```
 
-With the browser display, the turtlesim window with the turtle in the middle appears in your browser. Leave it running.
+With the browser display, the turtlesim window appears in your browser tab, with the turtle in the middle. Leave it running. After you drive it in a circle (item 3 below), it looks like this, captured from a VENTUNO Q's browser display:
+
+![Turtlesim in the VENTUNO Q browser display after a circle command](../assets/turtlesim/browser-display.png)
 
 ## Drive the turtle
 
