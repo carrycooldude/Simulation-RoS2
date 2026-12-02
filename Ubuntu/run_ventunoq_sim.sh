@@ -73,7 +73,16 @@ else
   # Boards set up from GitHub (setup_workshop.sh) have no proxy image:
   # run the proxy natively from the workspace, and stop it when the simulation stops.
   echo "No $PROXY_IMAGE image: starting the RouterBridge proxy natively."
-  setsid ros2 run arduino_router_ros arduino_proxy &
+  if [[ -n "$ROUTER_GID" ]] && ! id -G | tr ' ' '\n' | grep -qx "$ROUTER_GID"; then
+    # Added to arduino-router by the installer, but this shell started before that:
+    # apply the group to the proxy only, instead of requiring a new login.
+    echo "This shell is not in the arduino-router group yet; starting the proxy with 'sg arduino-router'."
+    echo "(Log out and back in once to make this permanent.)"
+    # sg is setgid, so the loader drops LD_LIBRARY_PATH: source ROS again inside it.
+    setsid sg arduino-router -c "exec bash -c 'source /opt/ros/jazzy/setup.bash && source \"\$HOME/ros2_ws/install/setup.bash\" && exec ros2 run arduino_router_ros arduino_proxy'" &
+  else
+    setsid ros2 run arduino_router_ros arduino_proxy &
+  fi
   NATIVE_PROXY=$!
   trap 'kill -INT -- "-$NATIVE_PROXY" 2>/dev/null || true' EXIT
   ros2 launch ventunoq_workshop ventunoq_sim.launch.py
