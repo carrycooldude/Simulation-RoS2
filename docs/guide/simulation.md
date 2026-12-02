@@ -69,7 +69,7 @@ Expected logs: the `diff_drive` world loads; the camera bridge is active; the Ed
 
 ## Step 6: View the simulation on your laptop
 
-Every laptop on the team can open its own view; each one points at the board.
+Every laptop on the team can open its own view; each one points at the board. This needs the Gazebo viewer installed on the laptop beforehand: see [Install the Gazebo viewer](install-gazebo.md).
 
 ### Laptop terminal (the third window, not connected by SSH)
 

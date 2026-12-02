@@ -65,6 +65,10 @@ Terminal A and Terminal B must use the same `ROS_DOMAIN_ID`. Run `export ROS_DOM
 
 ## Gazebo display
 
+### gz: command not found, or Gazebo is not installed on the laptop
+
+Install the viewer first: [Install the Gazebo viewer](guide/install-gazebo.md). On Windows, run it through Pixi from the `gz-harmonic-gui` folder (`pixi run gz sim -g`), not as plain `gz`.
+
 ### Gazebo opens but the world is missing
 
 Check that:

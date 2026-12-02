@@ -118,7 +118,7 @@ Two exported Linux ARM64 .eim variants are included under models/. Select the ar
 Pin versions of the RouterBridge library, router ROS proxy, ROS, and App Lab. The Arduino library repository currently labels itself work in progress and lists VENTUNO Q as the supported board.
 
 ## Participant laptops
-- [ ] Send participants the [laptop checklist](../docs/guide/before-you-begin.md#laptop-install-before-you-arrive) before the event: App Lab and the Gazebo Harmonic GUI must be installed in advance, on Windows, macOS, or Linux. No ROS 2 is needed on laptops.
+- [ ] Send participants the [laptop checklist](../docs/guide/before-you-begin.md#laptop-install-before-you-arrive) before the event: App Lab and the Gazebo Harmonic viewer must be installed in advance, on Windows, macOS, or Linux, following [Install the Gazebo viewer](../docs/guide/install-gazebo.md). No ROS 2 is needed on laptops.
 
 ## Prepare Windows Gazebo GUI (spare/demo laptops)
 - [ ] Install Gazebo Harmonic in a single Pixi environment using the official Windows guide.

@@ -44,6 +44,7 @@ nav:
   - About the workshop: workshop.md
   - Participant guide:
       - Before you begin: guide/before-you-begin.md
+      - Install the Gazebo viewer: guide/install-gazebo.md
       - "Step 0: Connect (headless)": guide/connect.md
       - "Step 1: Install ROS 2": guide/install-ros2.md
       - "Step 2: Turtlesim": guide/turtlesim.md

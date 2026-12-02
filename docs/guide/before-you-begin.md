@@ -28,17 +28,12 @@ ROS 2 runs on the VENTUNO Q, not on your laptop, so you do **not** need ROS 2 on
 
 - [ ] **A terminal with `ssh`**: PowerShell on Windows 10/11, Terminal on macOS or Linux.
 - [ ] **[Arduino App Lab](https://www.arduino.cc/en/software/#app-lab-section)**, following the [App Lab setup guide](https://docs.arduino.cc/software/app-lab/setup/overview/) for your system.
-- [ ] **Gazebo Harmonic**, only to view the simulation (the simulation itself runs on the board):
-    - Windows: a Pixi project at `%USERPROFILE%\gz-harmonic-gui`, following the [Gazebo Windows guide](https://gazebosim.org/docs/harmonic/install_windows/).
-    - macOS: the [Gazebo macOS guide](https://gazebosim.org/docs/harmonic/install_osx/).
-    - Linux (Ubuntu): the [Gazebo Ubuntu guide](https://gazebosim.org/docs/harmonic/install_ubuntu/).
+- [ ] **The Gazebo Harmonic viewer**, only to view the simulation (the simulation itself runs on the board). Step-by-step for Windows, macOS and Linux: **[Install the Gazebo viewer](install-gazebo.md)**.
 - [ ] **A web browser**, for the turtlesim display.
 - [ ] Only for the USB-C option: Android SDK Platform-Tools (`adb`), from the [official download page](https://developer.android.com/tools/releases/platform-tools), with `adb` on the PATH.
 
 > [!IMPORTANT]
 > **Skip App Lab updates during the workshop.** When App Lab opens, it may say that updates are available for App Lab or the board. Choose skip / later every time: an update takes a long time and can interrupt the session.
-
-On Windows, allow Gazebo through Windows Firewall when it asks (**Allow** for private networks).
 
 To find your laptop IP (`<LAPTOP_IP>`): on Windows run `ipconfig` and use the **IPv4 Address** of the adapter on the workshop network; on macOS run `ipconfig getifaddr en0`; on Linux run `hostname -I`.
 
@@ -97,4 +92,4 @@ The two command paths are deliberately separate: `/arduino/cmd_vel` goes to the 
 
 ---
 
-Next: [Step 0: Connect](connect.md)
+Next: [Install the Gazebo viewer](install-gazebo.md)

@@ -71,4 +71,4 @@ The board IP for later steps (`<VENTUNO_Q_IP>`) is the address you used in the `
 
 ---
 
-Previous: [Before you begin](before-you-begin.md) · Next: [Step 1: Install ROS 2](install-ros2.md)
+Previous: [Install the Gazebo viewer](install-gazebo.md) · Next: [Step 1: Install ROS 2](install-ros2.md)

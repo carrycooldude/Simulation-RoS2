@@ -50,7 +50,7 @@ Times are approximate; the ROS 2 install time depends on the venue network.
 
 ## What to bring
 
-- A laptop set up as in the [laptop checklist](guide/before-you-begin.md#laptop-install-before-you-arrive), including **Arduino App Lab** installed before you arrive.
+- A laptop set up as in the [laptop checklist](guide/before-you-begin.md#laptop-install-before-you-arrive), including **Arduino App Lab** and the **[Gazebo viewer](guide/install-gazebo.md)** installed before you arrive. No ROS 2 is needed on the laptop.
 - You do not need to bring a board. Each group gets a kit:
 
 | Item | Qty |
