@@ -13,7 +13,7 @@ ROSCon India 2026 workshop day, Wednesday 2 December, 14:00–17:30 (3.5 hours):
 | 14:30–14:40 | 2. Set up | Kit check, power on, connect over SSH or USB | [Step 0](../docs/guide/connect.md) | Two board terminals open |
 | 14:40–15:00 | 2. Set up | Run the ROS 2 install script; recap ROS 2 concepts while it runs | [Step 1](../docs/guide/install-ros2.md) | Script ends with "installed and working" |
 | 15:00–15:15 | 2. Set up | Turtlesim in the browser: topics, services, pose | [Step 2](../docs/guide/turtlesim.md) | Turtle moves after the Twist command |
-| 15:15–15:30 | 3. Arduino App Lab | Inspect the sketch and RouterBridge library | [Step 3](../docs/guide/app-lab.md) | Find `/workshop/cmd_vel` |
+| 15:15–15:30 | 3. Arduino App Lab | Bridge Message demo (Python to MCU over the Bridge), then inspect the workshop sketch and RouterBridge library | [Step 3](../docs/guide/app-lab.md) | Find `/workshop/cmd_vel` |
 | 15:30–15:50 | 4. Simulation and Edge AI | Start the board simulation; open the laptop Gazebo view | [Steps 4–6](../docs/guide/simulation.md) | World appears and clock advances |
 | 15:50–16:05 | 4. Simulation and Edge AI | ROS graph and Edge Impulse classification | [Steps 7–8](../docs/guide/simulation.md#step-7-check-the-ros-graph) | `clear` and `obstacle` labels appear |
 | 16:05–16:40 | 4. Simulation and Edge AI | Clear the path, drive, prove the obstacle gate | [Steps 9–10](../docs/guide/simulation.md#step-9-clear-the-path-and-move-the-simulated-rover) | Rover moves only when clear |

@@ -205,4 +205,4 @@ Stop turtlesim with `Ctrl+C` in Terminal A before continuing; Terminal A is need
 
 ---
 
-Previous: [Step 1: Install ROS 2](install-ros2.md) · Next: [Step 3: App Lab sketch](app-lab.md)
+Previous: [Step 1: Install ROS 2](install-ros2.md) · Next: [Step 3: App Lab and the Bridge](app-lab.md)

@@ -36,7 +36,7 @@ Three and a half hours: a presentation first, then the hands-on session.
 |---|---|---|---|
 | 1. Presentation | The VENTUNO Q, ROS 2, Edge AI with Edge Impulse, and the Arduino ROS bridge | | 14:00–14:30 |
 | 2. Set up | Connect to the board, install ROS 2, try turtlesim | [Steps 0–2](guide/connect.md) | 14:30–15:15 |
-| 3. Arduino App Lab | The sketch that runs on the microcontroller | [Step 3](guide/app-lab.md) | 15:15–15:30 |
+| 3. Arduino App Lab | Bridge demo (Linux to microcontroller message) and the workshop sketch | [Step 3](guide/app-lab.md) | 15:15–15:30 |
 | 4. Simulation and Edge AI | Gazebo rover, Edge Impulse classifier, safety gate | [Steps 4–10](guide/simulation.md) | 15:30–16:40 |
 | 5. ROS 2 to the microcontroller | IO control over ROS 2 with the Arduino ROS bridge | [Step 11](guide/routerbridge.md) | 16:40–17:05 |
 | 6. Wrap-up | Review what ran where, questions | [Step 12](guide/wrap-up.md) | 17:05–17:30 |
