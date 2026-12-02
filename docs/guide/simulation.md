@@ -83,6 +83,8 @@ $env:GZ_IP = "<LAPTOP_IP>"
 & "$env:USERPROFILE\.pixi\bin\pixi.exe" run gz sim -g
 ```
 
+If you created the Gazebo folder as `C:\gz-harmonic-gui` (user folder with a space), use `Set-Location C:\gz-harmonic-gui` in the first line instead.
+
 **macOS or Linux:**
 
 ```bash
@@ -106,6 +108,8 @@ Expected: a window with the `diff_drive` world, ground, blue and green vehicles,
 ```bash
 gz topic -e -t /world/diff_drive/stats -n 1
 ```
+
+On Windows, run it through Pixi in the same PowerShell window: `pixi run gz topic -e -t /world/diff_drive/stats -n 1`.
 
 Expected: a message with `sim_time` that is larger each time you run it. If it waits and prints nothing, the laptop cannot reach the board's simulation; see [Troubleshooting](../troubleshooting.md#gazebo-opens-but-the-world-is-missing).
 
@@ -211,7 +215,7 @@ All commands in this step run in **VENTUNO Q, Terminal B**.
 
     The rover in the Gazebo window should roll forward. The timeout stops publishing after three seconds; exit code `124` is expected. The safety controller caps speed and stops forwarding stale commands.
 
-5. Read the position again with the command from item 3. `pose.pose.position.x` should have increased, typically by a few tenths of a metre.
+5. Read the position again with the command from item 3. `pose.pose.position.x` should have increased by about 0.1 m. That is small because the simulation runs at about a quarter of real time (see the note in Step 6), so a 3-second drive is under 1 second of simulated driving.
 
 6. Send an explicit stop:
 
